@@ -1,0 +1,319 @@
+.sa-app .sa-media {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-3);
+	border-radius: var(--sa-radius);
+}
+
+.sa-app .sa-media.is-dropping {
+	background: var(--sa-accent-soft);
+	outline: 2px dashed var(--sa-accent);
+	outline-offset: 8px;
+}
+
+.sa-app .sa-media-muted {
+	color: var(--sa-text-muted);
+	font-size: var(--sa-font-size-sm);
+}
+
+.sa-app .sa-media__tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+	gap: var(--sa-space-3);
+}
+
+.sa-app .sa-media-tile {
+	position: relative;
+	display: grid;
+	align-content: start;
+	gap: var(--sa-space-1);
+	min-inline-size: 0;
+}
+
+.sa-app .sa-media-tile[draggable="true"] {
+	cursor: grab;
+}
+
+.sa-app .sa-media-tile.is-over .sa-media-tile__image {
+	outline: 2px dashed var(--sa-accent);
+	outline-offset: 2px;
+}
+
+.sa-app .sa-media-tile__image {
+	display: block;
+	inline-size: 100%;
+	aspect-ratio: 1;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-surface-sunken);
+	cursor: zoom-in;
+}
+
+.sa-app .sa-media-tile__image img {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: cover;
+}
+
+.sa-app .sa-media-tile__main {
+	position: absolute;
+	inset-block-start: 6px;
+	inset-inline-start: 6px;
+	pointer-events: none;
+}
+
+.sa-app .sa-media-tile__actions {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.sa-app .sa-media-tile__actions .sa-iconbutton {
+	inline-size: 32px;
+	block-size: 32px;
+}
+
+.sa-app .sa-media-tile__actions .sa-iconbutton[aria-disabled="true"] {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.sa-app .sa-media-tile__alt {
+	overflow: hidden;
+	font-size: var(--sa-font-size-sm);
+	font-weight: 400;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sa-app .sa-media-icon {
+	inline-size: 20px;
+	block-size: 20px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.5;
+}
+
+[dir="rtl"] .sa-app .sa-media-icon.is-directional {
+	transform: scaleX(-1);
+}
+
+.sa-app .sa-media__add {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sa-space-2);
+}
+
+/* The upload area. */
+.sa-app .sa-media:not(.sa-media--single) .sa-media__add {
+	justify-content: center;
+	padding: var(--sa-space-5);
+	border: 1px dashed var(--sa-border-strong);
+	border-radius: var(--sa-radius);
+}
+
+.sa-app .sa-media__jobs {
+	display: grid;
+	gap: var(--sa-space-2);
+}
+
+.sa-app .sa-media__jobs li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sa-space-2);
+	padding: var(--sa-space-2);
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius);
+}
+
+.sa-app .sa-media__jobs li.is-error {
+	border-color: var(--sa-danger);
+	color: var(--sa-danger);
+}
+
+.sa-app .sa-media__jobs img {
+	inline-size: 32px;
+	block-size: 32px;
+	border-radius: var(--sa-radius-sm);
+	object-fit: cover;
+}
+
+.sa-app .sa-media__job-text {
+	display: grid;
+	flex: 1 1 120px;
+	min-inline-size: 0;
+	font-size: var(--sa-font-size-sm);
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-media--single {
+	gap: var(--sa-space-1);
+	inline-size: 88px;
+}
+
+.sa-app .sa-media--single .sa-media__tiles {
+	grid-template-columns: 88px;
+}
+
+.sa-app .sa-media--single .sa-media-tile__actions {
+	position: absolute;
+	inset-block-start: 2px;
+	inset-inline-end: 2px;
+}
+
+.sa-app .sa-media--single .sa-media-tile__actions .sa-iconbutton {
+	inline-size: 28px;
+	block-size: 28px;
+	background: var(--sa-surface);
+}
+
+.sa-app .sa-media--single .sa-media__add {
+	gap: var(--sa-space-1);
+}
+
+/* The kit's dialog is sized for short forms. */
+.sa-app .sa-layer--dialog:has(.sa-media-library) {
+	inline-size: min(820px, 100%);
+}
+
+.sa-app .sa-layer--dialog:has(.sa-media-viewer) {
+	inline-size: min(1040px, 100%);
+}
+
+.sa-app .sa-media-library {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-3);
+	padding-block-start: 2px;
+}
+
+.sa-app .sa-media-library__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+	gap: var(--sa-space-3);
+}
+
+.sa-app .sa-media-library__more {
+	display: flex;
+	justify-content: center;
+}
+
+.sa-app .sa-media-pick {
+	position: relative;
+	display: grid;
+	gap: var(--sa-space-1);
+	inline-size: 100%;
+	padding: 4px;
+	border: 2px solid transparent;
+	border-radius: var(--sa-radius);
+	background: var(--sa-surface-hover);
+	color: var(--sa-text);
+	text-align: start;
+	cursor: pointer;
+}
+
+.sa-app .sa-media-pick:hover {
+	background: var(--sa-surface-sunken);
+}
+
+.sa-app .sa-media-pick[aria-pressed="true"] {
+	border-color: var(--sa-accent);
+	background: var(--sa-accent-soft);
+}
+
+.sa-app .sa-media-pick:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.sa-app .sa-media-pick img {
+	inline-size: 100%;
+	aspect-ratio: 1;
+	border-radius: var(--sa-radius-sm);
+	object-fit: cover;
+}
+
+.sa-app .sa-media-pick__name {
+	overflow: hidden;
+	font-size: var(--sa-font-size-sm);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sa-app .sa-media-pick__used {
+	font-size: var(--sa-font-size-sm);
+	font-weight: 550;
+}
+
+.sa-app .sa-media-pick__mark {
+	position: absolute;
+	inset-block-start: 8px;
+	inset-inline-end: 8px;
+	display: grid;
+	place-items: center;
+	min-inline-size: 22px;
+	block-size: 22px;
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-accent);
+	color: var(--sa-on-accent);
+	font-size: var(--sa-font-size-sm);
+	font-weight: 600;
+}
+
+.sa-app .sa-media-viewer {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-3);
+}
+
+.sa-app .sa-media-viewer__stage {
+	display: grid;
+	place-items: center;
+	block-size: min(62dvh, 720px);
+	border-radius: var(--sa-radius);
+	background: var(--sa-surface-sunken);
+}
+
+.sa-app .sa-media-viewer__stage img {
+	max-inline-size: 100%;
+	max-block-size: min(62dvh, 720px);
+	object-fit: contain;
+}
+
+.sa-app .sa-media-viewer__nav {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--sa-space-3);
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-app .sa-media-alt {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: var(--sa-space-2);
+}
+
+.sa-app .sa-media-alt .sa-field {
+	flex: 1 1 220px;
+}
+
+/* On top of a photo a status needs its own ground. */
+.sa-app .sa-media-item .sa-badge,
+.sa-app [class*="sa-media"] > .sa-badge {
+	padding: 1px 8px;
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-surface);
+	font-weight: 600;
+}
+
+.sa-app [class*="sa-media"] > .sa-badge::before {
+	content: none;
+}

@@ -1,0 +1,130 @@
+/* On screen: a sheet of paper, so staff see what will come out. */
+.sa-app .sa-print-sheet {
+	max-inline-size: 800px;
+	margin-block: var(--sa-space-4);
+	padding: var(--sa-space-6);
+	border: 1px solid var(--sa-border);
+	background: #fff;
+	color: #000;
+}
+
+.sa-app .sa-print-sheet > * + * {
+	margin-block-start: var(--sa-space-5);
+}
+
+.sa-app .sa-print-sheet > header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--sa-space-4);
+}
+
+.sa-app .sa-print-sheet > header dl > div {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--sa-space-4);
+}
+
+.sa-app .sa-print-sheet :is(h2, h3, dt, dd, th, td, p, address, small) {
+	color: #000;
+}
+
+.sa-app .sa-print-sheet address {
+	font-style: normal;
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-print-addresses {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: var(--sa-space-4);
+}
+
+.sa-app .sa-print-sheet table {
+	inline-size: 100%;
+	border-collapse: collapse;
+}
+
+.sa-app .sa-print-sheet :is(th, td) {
+	padding: var(--sa-space-2) var(--sa-space-2) var(--sa-space-2) 0;
+	padding-inline: 0 var(--sa-space-2);
+	border-block-end: 1px solid #999;
+	text-align: start;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-print-sheet .is-end {
+	padding-inline: var(--sa-space-2) 0;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	overflow-wrap: normal;
+}
+
+.sa-app .sa-print-sheet small {
+	display: block;
+}
+
+.sa-app .sa-print-totals {
+	max-inline-size: 360px;
+	margin-inline-start: auto;
+}
+
+@media (max-width: 600px) {
+
+	.sa-app .sa-print-sheet {
+		padding: var(--sa-space-4);
+	}
+}
+
+@media print {
+
+	@page {
+		margin: 15mm;
+	}
+
+	.sa-topbar,
+	.sa-shell__aside,
+	.sa-toasts,
+	.sa-print-hide,
+	.sa-skip {
+		display: none !important;
+	}
+
+	html,
+	body,
+	body.store-admin-screen,
+	.sa-app.sa-shell {
+		background: #fff !important;
+		color: #000 !important;
+	}
+
+	.sa-app.sa-shell {
+		display: block;
+		min-block-size: 0;
+	}
+
+	.sa-app .sa-shell__main {
+		max-inline-size: none;
+		padding: 0;
+	}
+
+	.sa-app .sa-print-sheet {
+		max-inline-size: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.sa-app .sa-print-sheet + .sa-print-sheet {
+		break-before: page;
+	}
+
+	.sa-app .sa-print-sheet :is(tr, .sa-print-totals, .sa-print-addresses) {
+		break-inside: avoid;
+	}
+
+	.sa-app .sa-print-sheet thead {
+		display: table-header-group;
+	}
+}

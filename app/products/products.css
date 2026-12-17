@@ -1,0 +1,297 @@
+.sa-app .sa-product-rowactions {
+	display: flex;
+	white-space: nowrap;
+}
+
+/* Editor layout: the parts of the form are listed beside it once there is room. */
+.sa-app .sa-product {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: var(--sa-space-6);
+	min-inline-size: 0;
+}
+
+.sa-app .sa-product__main,
+.sa-app .sa-product-stack {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: start;
+	gap: var(--sa-space-5);
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.sa-app .sa-product-section {
+	min-inline-size: 0;
+	scroll-margin-block-start: calc(var(--sa-topbar) + var(--sa-space-4));
+}
+
+.sa-app .sa-product-section:focus {
+	outline: none;
+}
+
+.sa-app .sa-product-sections {
+	position: sticky;
+	inset-block-start: calc(var(--sa-topbar) + var(--sa-space-4));
+	display: none;
+}
+
+.sa-app .sa-product-sections button {
+	inline-size: 100%;
+	min-block-size: 38px;
+	padding: 0 var(--sa-space-3);
+	border: 0;
+	border-radius: var(--sa-radius);
+	background: none;
+	color: var(--sa-text-muted);
+	font-weight: 500;
+	text-align: start;
+	cursor: pointer;
+}
+
+.sa-app .sa-product-sections button:hover {
+	background: var(--sa-surface-sunken);
+	color: var(--sa-text);
+}
+
+@media (min-width: 1100px) {
+	.sa-app .sa-product {
+		grid-template-columns: 196px minmax(0, 1fr);
+	}
+
+	.sa-app .sa-product-sections {
+		display: block;
+	}
+}
+
+.sa-app .sa-product-pair,
+.sa-app .sa-product-sizes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+	align-items: start;
+	gap: var(--sa-space-4);
+}
+
+.sa-app .sa-product-sizes {
+	grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+
+.sa-app .sa-product-inline {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sa-space-2) var(--sa-space-5);
+}
+
+.sa-app .sa-product-labelrow {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: var(--sa-space-2);
+}
+
+.sa-app .sa-product-labelrow > .sa-field {
+	flex: 1 1 auto;
+}
+
+.sa-app .sa-input.sa-product-textarea {
+	padding-block: 10px;
+	line-height: var(--sa-line);
+	resize: vertical;
+}
+
+.sa-app .sa-product-textarea[hidden] {
+	display: none;
+}
+
+/* Product pages are light, so the preview is too. */
+.sa-app .sa-product-preview {
+	inline-size: 100%;
+	block-size: 220px;
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius);
+	background: #fff;
+	resize: vertical;
+}
+
+.sa-app .sa-product-check {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	min-inline-size: 0;
+}
+
+.sa-app .sa-product-check label {
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-product-checklist {
+	display: grid;
+	gap: var(--sa-space-2);
+	max-block-size: 240px;
+	padding: var(--sa-space-3);
+	overflow-y: auto;
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius);
+}
+
+.sa-app .sa-product-addrow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: var(--sa-space-2);
+}
+
+.sa-app .sa-product-addrow > .sa-field {
+	flex: 1 1 160px;
+}
+
+.sa-app .sa-product-stock {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sa-space-2) var(--sa-space-3);
+}
+
+.sa-app .sa-product-stock > .sa-product-hint {
+	flex-basis: 100%;
+}
+
+.sa-app .sa-product-quantity {
+	font-size: var(--sa-font-size-lg);
+	font-variant-numeric: tabular-nums;
+}
+
+.sa-app .sa-product-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sa-space-1);
+}
+
+.sa-app .sa-product-chips li {
+	display: inline-flex;
+	align-items: center;
+	max-inline-size: 100%;
+	padding-inline-start: var(--sa-space-3);
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-surface-sunken);
+	font-size: 14px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-product-chips button {
+	flex: none;
+	inline-size: 28px;
+	block-size: 28px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--sa-text-muted);
+	font-size: var(--sa-font-size-lg);
+	cursor: pointer;
+}
+
+.sa-app .sa-product-chips button:hover {
+	color: var(--sa-danger);
+}
+
+.sa-app .sa-product-attribute {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-3);
+	padding-block-end: var(--sa-space-4);
+	border-block-end: 1px solid var(--sa-border);
+}
+
+/* Variants */
+.sa-app .sa-variants {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-3);
+}
+
+.sa-app .sa-variant {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-4);
+	padding: var(--sa-space-4);
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius);
+}
+
+.sa-app .sa-variant.is-failed {
+	border-color: #f3b9b4;
+	background: var(--sa-danger-soft);
+}
+
+.sa-app .sa-variant__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sa-space-2) var(--sa-space-3);
+}
+
+.sa-app .sa-variant__head > strong {
+	flex: 1 1 100px;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-variant__body {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--sa-space-4);
+}
+
+.sa-app .sa-variant__fields {
+	display: grid;
+	flex: 1 1 0;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 118px), 1fr));
+	align-items: start;
+	gap: var(--sa-space-3);
+	min-inline-size: 0;
+}
+
+.sa-app .sa-variant-bulk {
+	align-items: end;
+}
+
+.sa-app .sa-variant-bulk > .sa-field {
+	inline-size: 140px;
+}
+
+/* Along the foot of the window. */
+.sa-app .sa-product-savebar {
+	position: sticky;
+	inset-block-end: 0;
+	z-index: var(--sa-z-sticky);
+	margin-inline: calc(-1 * var(--sa-gutter));
+	padding: 14px var(--sa-gutter);
+	border-block-start: 1px solid var(--sa-border);
+	background: var(--sa-surface);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-2);
+}
+
+.sa-app .sa-product-savebar__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--sa-space-2);
+}
+
+.sa-app .sa-product-savebar__row > [role="status"] {
+	flex: 1 1 120px;
+	color: var(--sa-text-muted);
+}
+
+.sa-app .sa-product-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sa-space-3);
+}

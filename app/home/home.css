@@ -1,0 +1,273 @@
+.sa-home {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-8);
+}
+
+.sa-home p {
+	margin: 0;
+}
+
+.sa-home small {
+	color: var(--sa-text-muted);
+	font-size: var(--sa-font-size-sm);
+}
+
+.sa-home-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	gap: var(--sa-space-5);
+}
+
+/* A plain heading above a white frame. */
+.sa-home-section > h2 {
+	margin-block-end: var(--sa-space-4);
+	font-size: 24px;
+	font-weight: 400;
+}
+
+.sa-home-stats {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--sa-space-6);
+	padding: var(--sa-space-6);
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius) var(--sa-radius) 0 0;
+	background: var(--sa-surface);
+}
+
+.sa-home-week {
+	padding: var(--sa-space-5) var(--sa-space-6);
+	border: 1px solid var(--sa-border);
+	border-block-start: 0;
+	border-radius: 0 0 var(--sa-radius) var(--sa-radius);
+	background: var(--sa-surface);
+}
+
+@media (max-width: 1080px) {
+	.sa-home-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1080px) {
+	.sa-home-columns:has(> :nth-child(2)) {
+		grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+	}
+}
+
+.sa-home-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--sa-space-4);
+}
+
+.sa-home-list,
+.sa-home-chart__bars {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sa-home-list li {
+	margin: 0;
+}
+
+.sa-home-clear {
+	font-size: var(--sa-font-size-lg);
+}
+
+/* One strip: what waits for you, most urgent first. */
+.sa-home-queue {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	margin: 0;
+	padding: 0;
+	gap: 1px;
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius);
+	background: var(--sa-border);
+	list-style: none;
+	overflow: hidden;
+}
+
+.sa-home-queue li {
+	margin: 0;
+}
+
+.sa-app .sa-home-queue a {
+	display: grid;
+	align-content: start;
+	block-size: 100%;
+	padding: 18px var(--sa-space-5);
+	background: var(--sa-surface);
+	color: var(--sa-text);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.sa-app .sa-home-queue a:hover {
+	background: var(--sa-surface-hover);
+}
+
+.sa-home-queue strong {
+	margin-block-end: var(--sa-space-2);
+	color: var(--sa-accent);
+	font-size: 34px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 300;
+	line-height: 1.1;
+}
+
+.sa-home-queue small {
+	display: block;
+	font-weight: 400;
+}
+
+.sa-home-chart__day:focus-visible {
+	outline: 2px solid var(--sa-focus);
+	outline-offset: 2px;
+}
+
+.sa-home-list li {
+	display: flex;
+	align-items: center;
+	gap: var(--sa-space-3);
+	padding-block: 10px;
+}
+
+.sa-home-list li + li {
+	border-block-start: 1px solid var(--sa-border);
+}
+
+.sa-home-list__main {
+	display: grid;
+	flex: 1;
+	min-inline-size: 0;
+	overflow-wrap: anywhere;
+}
+
+.sa-home-list li:first-child {
+	padding-block-start: 0;
+}
+
+.sa-home-list li:last-child {
+	padding-block-end: 0;
+}
+
+.sa-home-list__total {
+	min-inline-size: 72px;
+	font-weight: 600;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.sa-home-chart {
+	margin: 0;
+}
+
+.sa-home-chart__readout {
+	display: block;
+	min-block-size: 1.6em;
+	margin-block-end: var(--sa-space-3);
+	color: var(--sa-text-muted);
+}
+
+.sa-home-chart__bars {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: 6px;
+}
+
+.sa-home-chart__bars li {
+	margin: 0;
+}
+
+.sa-home-chart__day {
+	border-radius: var(--sa-radius-sm);
+	text-align: center;
+}
+
+.sa-home-chart__track {
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	block-size: 168px;
+	border-block-end: 1px solid var(--sa-border-strong);
+}
+
+.sa-home-chart__bar {
+	inline-size: 100%;
+	min-block-size: 2px;
+	background: #a9bbf6;
+}
+
+/* Today, still counting. */
+.sa-home-chart__bars li:last-child .sa-home-chart__bar {
+	background: var(--sa-accent);
+}
+
+.sa-home-chart__bars li:last-child .sa-home-chart__label {
+	color: var(--sa-text);
+	font-weight: 650;
+}
+
+.sa-home-chart__day:hover .sa-home-chart__bar,
+.sa-home-chart__day:focus-visible .sa-home-chart__bar {
+	background: var(--sa-accent-hover);
+}
+
+.sa-home-chart__label {
+	display: block;
+	padding-block-start: var(--sa-space-2);
+	font-weight: 500;
+	color: var(--sa-text-muted);
+	font-size: var(--sa-font-size-sm);
+}
+
+@media (max-width: 640px) {
+	.sa-app .sa-home-stats .sa-stat__value {
+		font-size: 24px;
+	}
+
+	.sa-home-stats,
+	.sa-home-week {
+		gap: var(--sa-space-5) var(--sa-space-3);
+		padding: var(--sa-space-4);
+	}
+
+	.sa-home-chart__bars {
+		gap: 6px;
+	}
+
+	/* Rows, so the numbers stay on the first screen. */
+	.sa-home-queue {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sa-app .sa-home-queue a {
+		grid-template-columns: 52px minmax(0, 1fr);
+		align-items: center;
+		padding: var(--sa-space-3) var(--sa-space-4);
+	}
+
+	.sa-home-queue strong {
+		margin: 0;
+		font-size: 24px;
+	}
+
+	/* The status goes under the name. */
+	.sa-home-list li:has(> .sa-home-list__total) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 6px var(--sa-space-3);
+	}
+
+	.sa-home-list li:has(> .sa-home-list__total) > .sa-badge {
+		grid-row: 2;
+		justify-self: start;
+	}
+}

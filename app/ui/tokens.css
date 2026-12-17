@@ -1,0 +1,158 @@
+/* Source Sans 3. The browser only loads the alphabets a page uses. */
+@font-face {
+	font-family: "Store Admin";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: url("./fonts/source-sans-3-cyrillic-ext-wght-normal.woff2") format("woff2");
+	unicode-range: U+0460-052f, U+1c80-1c8a, U+20b4, U+2de0-2dff, U+a640-a69f, U+fe2e-fe2f;
+}
+
+@font-face {
+	font-family: "Store Admin";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: url("./fonts/source-sans-3-cyrillic-wght-normal.woff2") format("woff2");
+	unicode-range: U+0301, U+0400-045f, U+0490-0491, U+04b0-04b1, U+2116;
+}
+
+@font-face {
+	font-family: "Store Admin";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: url("./fonts/source-sans-3-greek-ext-wght-normal.woff2") format("woff2");
+	unicode-range: U+1f00-1fff;
+}
+
+@font-face {
+	font-family: "Store Admin";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: url("./fonts/source-sans-3-greek-wght-normal.woff2") format("woff2");
+	unicode-range: U+0370-0377, U+037a-037f, U+0384-038a, U+038c, U+038e-03a1, U+03a3-03ff;
+}
+
+@font-face {
+	font-family: "Store Admin";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: url("./fonts/source-sans-3-vietnamese-wght-normal.woff2") format("woff2");
+	unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01a0-01a1, U+01af-01b0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1ea0-1ef9, U+20ab;
+}
+
+@font-face {
+	font-family: "Store Admin";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: url("./fonts/source-sans-3-latin-ext-wght-normal.woff2") format("woff2");
+	unicode-range: U+0100-02ba, U+02bd-02c5, U+02c7-02cc, U+02ce-02d7, U+02dd-02ff, U+0304, U+0308, U+0329, U+1d00-1dbf, U+1e00-1e9f, U+1ef2-1eff, U+2020, U+20a0-20ab, U+20ad-20c4, U+2113, U+2c60-2c7f, U+a720-a7ff;
+}
+
+@font-face {
+	font-family: "Store Admin";
+	font-style: normal;
+	font-weight: 200 900;
+	font-display: swap;
+	src: url("./fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");
+	unicode-range: U+0000-00ff, U+0131, U+0152-0153, U+02bb-02bc, U+02c6, U+02da, U+02dc, U+0304, U+0308, U+0329, U+2000-206f, U+20ac, U+2122, U+2191, U+2193, U+2212, U+2215, U+feff, U+fffd;
+}
+
+/* Flat: solid colours, thin lines, small corners. No gradients and no shadows. See docs/decisions/0005-visual-direction.md. */
+:root {
+	/* Surfaces */
+	--sa-bg: #f6f7f9;
+	--sa-surface: #fff;
+	--sa-surface-sunken: #eef0f5;
+	--sa-surface-hover: #f9fafc;
+	--sa-scrim: rgb(20 24 31 / 50%);
+
+	/* Lines */
+	--sa-border: #dce0e9;
+	--sa-border-strong: #868d9e;
+
+	/* Text */
+	--sa-text: #2a2e3a;
+	--sa-text-muted: #5a6072;
+	--sa-on-accent: #fff;
+
+	/* Accent */
+	--sa-accent: #2f57e6;
+	--sa-accent-hover: #2344bd;
+	--sa-accent-soft: #e9eefe;
+	--sa-focus: #2f57e6;
+
+	/* Navigation */
+	--sa-nav-bg: #0a1430;
+	--sa-nav-active: #36415f;
+	--sa-nav-hover: #1b2644;
+	--sa-nav-line: #2b3655;
+	--sa-nav-text: #e9ecf4;
+
+	/* Tones: text and soft background */
+	--sa-success: #17693f;
+	--sa-success-soft: #eaf5ee;
+	--sa-warning: #8a4b00;
+	--sa-warning-soft: #fdf3e0;
+	--sa-danger: #b3261e;
+	--sa-danger-hover: #8f1c15;
+	--sa-danger-soft: #fceeed;
+	--sa-info: #2344bd;
+	--sa-info-soft: #eef2fe;
+
+	/* Inverse, for toasts */
+	--sa-inverse: #0a1430;
+	--sa-on-inverse: #fff;
+	--sa-inverse-accent: #a9c6ff;
+
+	/* Space */
+	--sa-space-1: 4px;
+	--sa-space-2: 8px;
+	--sa-space-3: 12px;
+	--sa-space-4: 16px;
+	--sa-space-5: 20px;
+	--sa-space-6: 24px;
+	--sa-space-8: 32px;
+
+	/* Type */
+	--sa-font: "Store Admin", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+	--sa-font-size-sm: 13px;
+	--sa-font-size: 15px;
+	--sa-font-size-md: 16px;
+	--sa-font-size-lg: 17px;
+	--sa-font-size-xl: 32px;
+	--sa-font-size-2xl: 34px;
+	--sa-line: 1.5;
+
+	/* Shape */
+	--sa-radius: 4px;
+	--sa-radius-sm: 3px;
+	--sa-gutter: 32px;
+	--sa-control: 38px;
+	--sa-topbar: 60px;
+	--sa-nav: 256px;
+	--sa-sticky-top: var(--sa-topbar);
+
+	/* Stacking */
+	--sa-z-sticky: 5;
+	--sa-z-topbar: 20;
+	--sa-z-overlay: 100000;
+	--sa-z-toast: 100100;
+}
+
+@media (max-width: 899px) {
+	:root {
+		--sa-topbar: 56px;
+		--sa-gutter: 16px;
+	}
+}
+
+@media (max-width: 640px) {
+	:root {
+		--sa-gutter: 12px;
+	}
+}

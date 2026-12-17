@@ -1,0 +1,590 @@
+/* Take over the wp-admin screen. */
+body.store-admin-screen {
+	min-inline-size: 0;
+	background: var(--sa-bg);
+}
+
+html.wp-toolbar:has(body.store-admin-screen) {
+	padding-block-start: 0 !important;
+	background: var(--sa-bg);
+}
+
+body.store-admin-screen #adminmenumain,
+body.store-admin-screen #wpadminbar,
+body.store-admin-screen #wpfooter,
+body.store-admin-screen #screen-meta,
+body.store-admin-screen #screen-meta-links,
+body.store-admin-screen .woocommerce-layout__header,
+body.store-admin-screen #wpbody-content > :is(.notice, .updated, .error, .update-nag, .woocommerce-message) {
+	display: none !important;
+}
+
+body.store-admin-screen #wpcontent,
+body.store-admin-screen #wpbody,
+body.store-admin-screen #wpbody-content {
+	float: none;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+body.store-admin-screen #wpbody-content > .clear {
+	display: none;
+}
+
+/* Frame */
+.sa-app.sa-shell {
+	display: grid;
+	grid-template-columns: var(--sa-nav) minmax(0, 1fr);
+	grid-template-rows: var(--sa-topbar) 1fr;
+	min-block-size: 100vh;
+	min-block-size: 100dvh;
+	background: var(--sa-bg);
+}
+
+.sa-app .sa-shell__aside {
+	position: sticky;
+	inset-block-start: var(--sa-topbar);
+	display: flex;
+	flex-direction: column;
+	align-self: start;
+	block-size: calc(100vh - var(--sa-topbar));
+	block-size: calc(100dvh - var(--sa-topbar));
+	background: var(--sa-nav-bg);
+	color: #fff;
+}
+
+.sa-app .sa-shell__store {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	font-size: var(--sa-font-size-lg);
+	font-weight: 700;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-shell__main {
+	grid-column: -2 / -1;
+	inline-size: 100%;
+	max-inline-size: 1680px;
+	min-inline-size: 0;
+	padding: 32px var(--sa-gutter) 48px;
+}
+
+/* A save bar sits on the edge of the window, so nothing may follow it. */
+.sa-app .sa-shell__main:has(.sa-product-savebar, .sa-orders-savebar) {
+	padding-block-end: 0;
+}
+
+.sa-app .sa-icon {
+	flex: none;
+	inline-size: 20px;
+	block-size: 20px;
+	fill: none;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.4;
+}
+
+.sa-app .sa-skip {
+	position: fixed;
+	inset-block-start: var(--sa-space-2);
+	inset-inline-start: var(--sa-space-2);
+	z-index: calc(var(--sa-z-topbar) + 1);
+	padding: var(--sa-space-2) var(--sa-space-3);
+	border: 0;
+	border-radius: var(--sa-radius);
+	background: var(--sa-accent);
+	color: var(--sa-on-accent);
+	font-weight: 600;
+	transform: translateY(-200%);
+}
+
+.sa-app .sa-skip:focus {
+	transform: none;
+}
+
+/* Top bar */
+.sa-app .sa-topbar {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: var(--sa-z-topbar);
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: var(--sa-nav) minmax(0, 1fr) auto auto auto;
+	align-items: center;
+	gap: var(--sa-space-2);
+	block-size: var(--sa-topbar);
+	border-block-end: 1px solid var(--sa-nav-line);
+	background: var(--sa-nav-bg);
+	color: #fff;
+}
+
+.sa-app .sa-topbar .sa-shell__store {
+	align-self: stretch;
+	align-content: center;
+	padding-inline: var(--sa-space-5);
+	border-inline-end: 1px solid var(--sa-nav-line);
+	overflow: hidden;
+	font-size: var(--sa-font-size-lg);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sa-app .sa-shell__search {
+	display: flex;
+	justify-self: center;
+	align-items: center;
+	gap: 10px;
+	inline-size: min(480px, 100%);
+	min-block-size: 38px;
+	padding: 0 10px;
+	border: 1px solid #6f7a94;
+	border-radius: var(--sa-radius);
+	background: var(--sa-nav-hover);
+	color: var(--sa-nav-text);
+	font-weight: 500;
+	text-align: start;
+	cursor: pointer;
+}
+
+.sa-app .sa-shell__search:hover {
+	border-color: #fff;
+	background: var(--sa-nav-hover);
+	color: #fff;
+}
+
+.sa-app .sa-shell__search .sa-kbd {
+	border-color: var(--sa-nav-line);
+	background: var(--sa-nav-hover);
+	color: var(--sa-nav-text);
+}
+
+.sa-app .sa-shell__searchlabel {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sa-app .sa-topbar__view {
+	align-self: stretch;
+	align-content: center;
+	padding-inline: var(--sa-space-6);
+	border-inline-start: 1px solid var(--sa-nav-line);
+	color: #fff;
+	font-weight: 500;
+}
+
+.sa-app .sa-topbar__view:hover {
+	background: var(--sa-nav-hover);
+	color: #fff;
+	text-decoration: none;
+}
+
+.sa-app .sa-topbar__view:focus-visible {
+	outline-offset: -4px;
+}
+
+/* On the navy parts: light controls and a light focus line. */
+.sa-app :is(.sa-shell__aside, .sa-topbar) :is(.sa-iconbutton, .sa-usermenu__button) {
+	color: var(--sa-nav-text);
+}
+
+.sa-app :is(.sa-shell__aside, .sa-topbar) :is(.sa-iconbutton:hover, .sa-usermenu__button:hover, .sa-usermenu__button[aria-expanded="true"]) {
+	background: var(--sa-nav-hover);
+	color: #fff;
+}
+
+.sa-app :is(.sa-shell__aside, .sa-topbar) :is(a, button):focus-visible {
+	outline-color: #9fd0ff;
+}
+
+.sa-app .sa-usermenu__list :is(a, button):focus-visible {
+	outline-color: var(--sa-focus);
+}
+
+.sa-app .sa-shell__searchlabel {
+	flex: 1;
+}
+
+.sa-app .sa-bell {
+	position: relative;
+	flex: none;
+}
+
+.sa-app .sa-bell__count {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	min-inline-size: 16px;
+	padding-inline: 4px;
+	border-radius: var(--sa-radius);
+	background: #ffc24a;
+	color: #2b1a00;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 16px;
+	text-align: center;
+}
+
+.sa-app .sa-usermenu {
+	position: relative;
+	flex: none;
+}
+
+.sa-app .sa-usermenu__button {
+	display: flex;
+	align-items: center;
+	gap: var(--sa-space-1);
+	min-block-size: var(--sa-control);
+	padding: 0 var(--sa-space-2);
+	border: 0;
+	border-radius: var(--sa-radius);
+	background: none;
+	color: var(--sa-text);
+	cursor: pointer;
+}
+
+.sa-app .sa-usermenu__name {
+	max-inline-size: 180px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sa-app .sa-usermenu__person {
+	margin-inline-end: var(--sa-space-2);
+}
+
+.sa-app .sa-usermenu__chevron {
+	inline-size: 16px;
+	block-size: 16px;
+}
+
+.sa-app .sa-usermenu__list {
+	position: absolute;
+	inset-block-start: calc(100% + var(--sa-space-1));
+	inset-inline-end: 0;
+	inline-size: max-content;
+	min-inline-size: 200px;
+	padding: 4px;
+	border: 1px solid var(--sa-border-strong);
+	border-radius: var(--sa-radius);
+	background: var(--sa-surface);
+}
+
+.sa-app .sa-preferences {
+	display: grid;
+	gap: var(--sa-space-3);
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.sa-app .sa-preferences legend {
+	margin-block-end: var(--sa-space-3);
+	padding: 0;
+	font-weight: 600;
+}
+
+.sa-app .sa-preferences__choice {
+	display: flex;
+	align-items: center;
+	gap: var(--sa-space-3);
+	padding: var(--sa-space-3) var(--sa-space-4);
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius);
+	font-weight: 550;
+}
+
+.sa-app .sa-preferences__hint {
+	color: var(--sa-text-muted);
+}
+
+.sa-app .sa-notices__item {
+	padding-block: var(--sa-space-3);
+	border-block-end: 1px solid var(--sa-border);
+}
+
+.sa-app .sa-notices__item:last-child {
+	border-block-end: 0;
+}
+
+.sa-app .sa-notices__text {
+	margin-block: var(--sa-space-2);
+	overflow-wrap: anywhere;
+	white-space: pre-line;
+}
+
+.sa-app .sa-notices__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sa-space-2) var(--sa-space-4);
+}
+
+.sa-app .sa-kbd {
+	flex: none;
+	min-inline-size: 22px;
+	margin: 0;
+	padding: 1px 5px;
+	border: 1px solid var(--sa-border);
+	border-radius: var(--sa-radius-sm);
+	background: var(--sa-surface-hover);
+	color: var(--sa-text-muted);
+	font-family: inherit;
+	font-size: var(--sa-font-size-sm);
+	text-align: center;
+	white-space: nowrap;
+}
+
+/* Navigation */
+.sa-app .sa-nav {
+	flex: 1 1 auto;
+	min-block-size: 0;
+	padding: var(--sa-space-3) var(--sa-space-2);
+	overflow-y: auto;
+	scrollbar-color: #56617d transparent;
+	scrollbar-width: thin;
+}
+
+.sa-app .sa-nav__list--external {
+	margin-block-start: var(--sa-space-3);
+	padding-block-start: var(--sa-space-3);
+	border-block-start: 1px solid var(--sa-nav-line);
+}
+
+.sa-app .sa-nav__row {
+	display: flex;
+	align-items: center;
+	border-radius: var(--sa-radius);
+}
+
+/* Also used for the entries of the user menu. */
+.sa-app .sa-nav__link {
+	display: flex;
+	align-items: center;
+	gap: var(--sa-space-3);
+	inline-size: 100%;
+	min-block-size: 40px;
+	padding: 0 var(--sa-space-3);
+	border: 0;
+	border-radius: var(--sa-radius);
+	background: none;
+	color: var(--sa-text);
+	font-weight: 500;
+	text-align: start;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.sa-app .sa-nav__link:hover {
+	background: var(--sa-surface-sunken);
+	color: var(--sa-text);
+	text-decoration: none;
+}
+
+.sa-app .sa-nav .sa-nav__link,
+.sa-app .sa-nav .sa-nav__link:hover {
+	background: none;
+	color: var(--sa-nav-text);
+}
+
+.sa-app .sa-nav .sa-nav__row.is-inside,
+.sa-app .sa-nav .sa-nav__row:hover,
+.sa-app .sa-nav li > .sa-nav__link:hover {
+	background: var(--sa-nav-hover);
+}
+
+.sa-app .sa-nav .sa-nav__row.is-active {
+	background: var(--sa-nav-active);
+}
+
+.sa-app .sa-nav__toggle {
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: 40px;
+	block-size: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--sa-radius);
+	background: none;
+	color: var(--sa-nav-text);
+	cursor: pointer;
+}
+
+.sa-app .sa-nav__toggle[aria-expanded="true"] .sa-icon {
+	transform: rotate(180deg);
+}
+
+/* A line ties the pages to the section above them. */
+.sa-app .sa-nav__children {
+	position: relative;
+	padding-block: 3px 6px;
+}
+
+.sa-app .sa-nav__children[hidden] {
+	display: none;
+}
+
+.sa-app .sa-nav__children::before {
+	position: absolute;
+	inset-block: 3px 6px;
+	inset-inline-start: 21px;
+	inline-size: 1px;
+	background: #8b95ad;
+	content: "";
+}
+
+.sa-app .sa-nav__child {
+	display: flex;
+	align-items: center;
+	min-block-size: 34px;
+	padding-inline: 44px var(--sa-space-3);
+	border-radius: var(--sa-radius);
+	color: var(--sa-nav-text);
+}
+
+.sa-app .sa-nav__child:hover {
+	background: var(--sa-nav-hover);
+	color: #fff;
+	text-decoration: none;
+}
+
+.sa-app .sa-nav__child.is-active {
+	background: var(--sa-nav-active);
+	color: #fff;
+	font-weight: 600;
+}
+
+.sa-app .sa-nav :is(a, button):focus-visible {
+	border-radius: var(--sa-radius);
+	outline-offset: -2px;
+}
+
+.sa-app .sa-nav__external {
+	inline-size: 16px;
+	block-size: 16px;
+	margin-inline-start: auto;
+}
+
+/* Drawer */
+.sa-app .sa-drawer {
+	position: fixed;
+	inset: 0;
+	z-index: var(--sa-z-overlay);
+}
+
+.sa-app .sa-drawer__panel {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	display: flex;
+	flex-direction: column;
+	inline-size: min(280px, calc(100vw - 48px));
+	background: var(--sa-nav-bg);
+	color: #fff;
+	overflow-y: auto;
+}
+
+.sa-app .sa-drawer__header {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sa-space-2);
+	min-block-size: var(--sa-topbar);
+	padding-inline: var(--sa-space-4) var(--sa-space-2);
+	border-block-end: 1px solid var(--sa-nav-line);
+}
+
+.sa-app .sa-drawer__name {
+	min-inline-size: 0;
+	font-size: var(--sa-font-size-md);
+	font-weight: 800;
+	overflow-wrap: anywhere;
+}
+
+.sa-app .sa-drawer .sa-iconbutton {
+	color: #fff;
+}
+
+.sa-app .sa-drawer .sa-iconbutton:hover {
+	background: var(--sa-nav-hover);
+}
+
+.sa-app .sa-drawer :is(a, button):focus-visible {
+	outline-color: #9fd0ff;
+}
+
+.sa-app .sa-drawer .sa-nav {
+	flex: 1 0 auto;
+	padding: var(--sa-space-3);
+}
+
+.sa-app .sa-drawer :is(.sa-nav__link, .sa-nav__child) {
+	min-block-size: 44px;
+}
+
+/* Shortcut list */
+.sa-app .sa-shortcuts__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sa-space-4);
+	padding-block: 6px;
+	border-block-end: 1px solid var(--sa-border);
+}
+
+.sa-app .sa-shortcuts__row:last-child {
+	border-block-end: 0;
+}
+
+.sa-app .sa-shortcuts__row dd {
+	display: flex;
+	gap: var(--sa-space-1);
+}
+
+@media (max-width: 899px) {
+	.sa-app.sa-shell {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.sa-app .sa-topbar {
+		display: flex;
+		padding-inline: var(--sa-space-2) var(--sa-space-4);
+	}
+
+	.sa-app .sa-topbar .sa-shell__store {
+		flex: 1 1 auto;
+		padding: 0;
+		border: 0;
+	}
+
+	.sa-app .sa-shell__search {
+		flex: none;
+		inline-size: auto;
+	}
+
+	.sa-app .sa-shell__main {
+		padding: var(--sa-space-5) var(--sa-gutter) var(--sa-space-6);
+	}
+}
+
+@media (max-width: 640px) {
+	.sa-app .sa-topbar {
+		gap: var(--sa-space-1);
+		padding-inline: var(--sa-space-2);
+	}
+
+	.sa-app .sa-usermenu__person {
+		margin: 0;
+	}
+
+	.sa-app .sa-usermenu__name,
+	.sa-app .sa-usermenu__chevron,
+	.sa-app .sa-shell__search .sa-kbd {
+		display: none;
+	}
+}

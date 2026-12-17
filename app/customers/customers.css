@@ -1,0 +1,47 @@
+.sa-customer-identity,
+.sa-customer-actions,
+.sa-customer-cell__name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sa-space-2) var(--sa-space-4);
+}
+
+.sa-customer-cell,
+.sa-customer-address {
+	display: grid;
+	justify-items: start;
+	overflow-wrap: anywhere;
+}
+
+.sa-customer-cell__name {
+	gap: var(--sa-space-2);
+}
+
+.sa-customer-address {
+	font-style: normal;
+}
+
+.sa-customer-muted {
+	margin: 0;
+	color: var(--sa-text-muted);
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.sa-customer-profile {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sa-space-5);
+}
+
+.sa-customer-stats,
+.sa-customer-addresses {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+	gap: var(--sa-space-4);
+}
+
+.sa-customer-addresses {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
