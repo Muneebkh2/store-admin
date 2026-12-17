@@ -108,7 +108,7 @@ export function Combobox< T >( {
 					ref={ list }
 					id={ `${ id }-list` }
 					role="listbox"
-					aria-label={ __( 'Suggestions', 'store-admin' ) }
+					aria-label={ __( 'Suggestions', 'counterdesk-for-woocommerce' ) }
 					className="sa-orders-combo__list"
 				>
 					{ items.map( ( item, index ) => (
@@ -134,7 +134,7 @@ export function Combobox< T >( {
 						( items.length > 0
 							? sprintf(
 									/* translators: %d: number of options. */
-									_n( '%d result. Use the arrow keys.', '%d results. Use the arrow keys.', items.length, 'store-admin' ),
+									_n( '%d result. Use the arrow keys.', '%d results. Use the arrow keys.', items.length, 'counterdesk-for-woocommerce' ),
 									items.length
 							  )
 							: '' ) ) }
@@ -178,13 +178,13 @@ export function Lookup< T >( { path, onPick, ...rest }: LookupProps< T > ) {
 
 	let message: string | undefined;
 	if ( wanted.length < 2 ) {
-		message = __( 'Type at least 2 characters', 'store-admin' );
+		message = __( 'Type at least 2 characters', 'counterdesk-for-woocommerce' );
 	} else if ( wanted !== q || query.isPending ) {
-		message = __( 'Searching…', 'store-admin' );
+		message = __( 'Searching…', 'counterdesk-for-woocommerce' );
 	} else if ( query.error ) {
 		message = errorMessage( query.error );
 	} else if ( query.data.length === 0 ) {
-		message = __( 'Nothing found', 'store-admin' );
+		message = __( 'Nothing found', 'counterdesk-for-woocommerce' );
 	}
 
 	return (

@@ -17,28 +17,28 @@ const TONES: Record< CompatTier, Tone > = { native: 'success', bridged: 'info', 
 
 const tierLabel = ( tier: CompatTier ): string =>
 	( {
-		native: __( 'Works here', 'store-admin' ),
-		bridged: __( 'Connected', 'store-admin' ),
-		classic: __( 'Classic view', 'store-admin' ),
+		native: __( 'Works here', 'counterdesk-for-woocommerce' ),
+		bridged: __( 'Connected', 'counterdesk-for-woocommerce' ),
+		classic: __( 'Classic view', 'counterdesk-for-woocommerce' ),
 	} )[ tier ];
 
 const tierText = ( tier: CompatTier ): string =>
 	( {
-		native: __( 'We found nothing on orders or products that is missing here.', 'store-admin' ),
-		bridged: __( 'What it adds to orders can be used from here.', 'store-admin' ),
-		classic: __( 'Some of what it adds only shows in the classic WooCommerce screens.', 'store-admin' ),
+		native: __( 'We found nothing on orders or products that is missing here.', 'counterdesk-for-woocommerce' ),
+		bridged: __( 'What it adds to orders can be used from here.', 'counterdesk-for-woocommerce' ),
+		classic: __( 'Some of what it adds only shows in the classic WooCommerce screens.', 'counterdesk-for-woocommerce' ),
 	} )[ tier ];
 
 const columns = (): Column< Row >[] => [
 	{
 		id: 'plugin',
-		header: __( 'Plugin', 'store-admin' ),
+		header: __( 'Plugin', 'counterdesk-for-woocommerce' ),
 		render: ( row ) => (
 			<div className="sa-compat__plugin">
 				<strong>{ row.name }</strong>
 				{ row.version && (
 					<span className="sa-compat__muted">
-						{ /* translators: %s: version number */ sprintf( __( 'Version %s', 'store-admin' ), row.version ) }
+						{ /* translators: %s: version number */ sprintf( __( 'Version %s', 'counterdesk-for-woocommerce' ), row.version ) }
 					</span>
 				) }
 				<Badge tone={ TONES[ row.tier ] }>{ tierLabel( row.tier ) }</Badge>
@@ -47,7 +47,7 @@ const columns = (): Column< Row >[] => [
 	},
 	{
 		id: 'findings',
-		header: __( 'What it adds', 'store-admin' ),
+		header: __( 'What it adds', 'counterdesk-for-woocommerce' ),
 		render: ( row ) => (
 			<>
 				{ row.findings.length > 0 ? (
@@ -82,26 +82,26 @@ export default function CompatibilityReport() {
 
 	return (
 		<Page
-			title={ __( 'Plugin compatibility', 'store-admin' ) }
-			actions={ scanned && scanLink( __( 'Scan again', 'store-admin' ) ) }
+			title={ __( 'Plugin compatibility', 'counterdesk-for-woocommerce' ) }
+			actions={ scanned && scanLink( __( 'Scan again', 'counterdesk-for-woocommerce' ) ) }
 		>
 			<div className="sa-compat">
 				<p className="sa-compat__intro">
-					{ __( 'Other plugins can add details to orders and products. This page shows which of them work here and which need the classic WooCommerce screens.', 'store-admin' ) }
+					{ __( 'Other plugins can add details to orders and products. This page shows which of them work here and which need the classic WooCommerce screens.', 'counterdesk-for-woocommerce' ) }
 				</p>
 				{ report?.untested && (
 					<Banner tone="warning">
 						{ sprintf(
 							/* translators: 1: installed WooCommerce version, 2: tested WooCommerce version */
-							__( 'Your store runs WooCommerce %1$s. Store Admin was tested up to %2$s. If something looks wrong, use the classic view.', 'store-admin' ),
+							__( 'Your store runs WooCommerce %1$s. Counterdesk was tested up to %2$s. If something looks wrong, use the classic view.', 'counterdesk-for-woocommerce' ),
 							report.wooVersion,
 							report.testedWooVersion
 						) }
 					</Banner>
 				) }
 				{ report && ! scanned && (
-					<Banner tone="info" actions={ scanLink( __( 'Scan now', 'store-admin' ), true ) }>
-						{ __( 'Your plugins have not been fully scanned yet, so this list may be incomplete. A scan takes a few seconds and changes nothing in your store.', 'store-admin' ) }
+					<Banner tone="info" actions={ scanLink( __( 'Scan now', 'counterdesk-for-woocommerce' ), true ) }>
+						{ __( 'Your plugins have not been fully scanned yet, so this list may be incomplete. A scan takes a few seconds and changes nothing in your store.', 'counterdesk-for-woocommerce' ) }
 					</Banner>
 				) }
 				<DataTable< Row >
@@ -114,23 +114,23 @@ export default function CompatibilityReport() {
 					empty={
 						scanned ? (
 							<EmptyState
-								title={ __( 'No other plugins are active', 'store-admin' ) }
-								body={ __( 'Nothing is missing from your orders and products here.', 'store-admin' ) }
+								title={ __( 'No other plugins are active', 'counterdesk-for-woocommerce' ) }
+								body={ __( 'Nothing is missing from your orders and products here.', 'counterdesk-for-woocommerce' ) }
 							/>
 						) : (
 							<EmptyState
-								title={ __( 'Nothing found yet', 'store-admin' ) }
-								body={ __( 'Run a scan to check your plugins.', 'store-admin' ) }
+								title={ __( 'Nothing found yet', 'counterdesk-for-woocommerce' ) }
+								body={ __( 'Run a scan to check your plugins.', 'counterdesk-for-woocommerce' ) }
 							/>
 						)
 					}
 				/>
 				{ report?.scan.scannedAt && (
 					<p className="sa-compat__muted">
-						{ /* translators: %s: date and time */ sprintf( __( 'Last scan: %s', 'store-admin' ), dateTime( report.scan.scannedAt ) ) }
+						{ /* translators: %s: date and time */ sprintf( __( 'Last scan: %s', 'counterdesk-for-woocommerce' ), dateTime( report.scan.scannedAt ) ) }
 					</p>
 				) }
-				<Card title={ __( 'What the labels mean', 'store-admin' ) }>
+				<Card title={ __( 'What the labels mean', 'counterdesk-for-woocommerce' ) }>
 					<dl className="sa-compat__tiers">
 						{ TIERS.map( ( tier ) => [
 							<dt key={ `${ tier }-label` }>

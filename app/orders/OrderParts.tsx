@@ -4,7 +4,7 @@ import { money } from '../lib/format';
 
 export function OrderLines( { order }: { order: OrderDetail } ) {
 	if ( order.lines.length === 0 ) {
-		return <p className="sa-orders-muted">{ __( 'This order has no products.', 'store-admin' ) }</p>;
+		return <p className="sa-orders-muted">{ __( 'This order has no products.', 'counterdesk-for-woocommerce' ) }</p>;
 	}
 	return (
 		<ul className="sa-orders-lines">
@@ -23,7 +23,7 @@ export function OrderLines( { order }: { order: OrderDetail } ) {
 							{ line.sku &&
 								' · ' +
 									/* translators: %s: product SKU. */
-									sprintf( __( 'SKU %s', 'store-admin' ), line.sku ) }
+									sprintf( __( 'SKU %s', 'counterdesk-for-woocommerce' ), line.sku ) }
 						</div>
 					</div>
 					<div className="sa-orders-amount">
@@ -41,26 +41,26 @@ export function OrderLines( { order }: { order: OrderDetail } ) {
 export function OrderTotals( { order }: { order: OrderDetail } ) {
 	const refunded = Math.abs( Number( order.refundedTotal ) );
 	const rows: { label: string; value: string | number; strong?: boolean }[] = [
-		{ label: __( 'Subtotal', 'store-admin' ), value: order.subtotal },
+		{ label: __( 'Subtotal', 'counterdesk-for-woocommerce' ), value: order.subtotal },
 	];
 	if ( Number( order.discountTotal ) !== 0 ) {
-		rows.push( { label: __( 'Discount', 'store-admin' ), value: -Math.abs( Number( order.discountTotal ) ) } );
+		rows.push( { label: __( 'Discount', 'counterdesk-for-woocommerce' ), value: -Math.abs( Number( order.discountTotal ) ) } );
 	}
 	if ( Number( order.feeTotal ) !== 0 ) {
-		rows.push( { label: __( 'Fees', 'store-admin' ), value: order.feeTotal } );
+		rows.push( { label: __( 'Fees', 'counterdesk-for-woocommerce' ), value: order.feeTotal } );
 	}
 	rows.push( {
 		label: order.shippingMethod
 			? /* translators: %s: shipping method. */
-			  sprintf( __( 'Shipping (%s)', 'store-admin' ), order.shippingMethod )
-			: __( 'Shipping', 'store-admin' ),
+			  sprintf( __( 'Shipping (%s)', 'counterdesk-for-woocommerce' ), order.shippingMethod )
+			: __( 'Shipping', 'counterdesk-for-woocommerce' ),
 		value: order.shippingTotal,
 	} );
-	rows.push( { label: __( 'Tax', 'store-admin' ), value: order.taxTotal } );
-	rows.push( { label: __( 'Total', 'store-admin' ), value: order.total, strong: true } );
+	rows.push( { label: __( 'Tax', 'counterdesk-for-woocommerce' ), value: order.taxTotal } );
+	rows.push( { label: __( 'Total', 'counterdesk-for-woocommerce' ), value: order.total, strong: true } );
 	if ( refunded > 0 ) {
-		rows.push( { label: __( 'Refunded', 'store-admin' ), value: -refunded } );
-		rows.push( { label: __( 'Net total', 'store-admin' ), value: Number( order.total ) - refunded, strong: true } );
+		rows.push( { label: __( 'Refunded', 'counterdesk-for-woocommerce' ), value: -refunded } );
+		rows.push( { label: __( 'Net total', 'counterdesk-for-woocommerce' ), value: Number( order.total ) - refunded, strong: true } );
 	}
 	return (
 		<dl className="sa-orders-totals">
@@ -112,9 +112,9 @@ export function OrderCustomer( { order }: { order: OrderDetail } ) {
 	return (
 		<div className="sa-orders-stack">
 			<div>
-				<div className="sa-orders-strong">{ order.customerName || __( 'Guest', 'store-admin' ) }</div>
+				<div className="sa-orders-strong">{ order.customerName || __( 'Guest', 'counterdesk-for-woocommerce' ) }</div>
 				{ order.customerId === 0 && (
-					<div className="sa-orders-muted">{ __( 'Ordered as a guest', 'store-admin' ) }</div>
+					<div className="sa-orders-muted">{ __( 'Ordered as a guest', 'counterdesk-for-woocommerce' ) }</div>
 				) }
 				{ email && (
 					<div className="sa-orders-wrap">
@@ -129,19 +129,19 @@ export function OrderCustomer( { order }: { order: OrderDetail } ) {
 			</div>
 			<div className="sa-orders-addresses">
 				<AddressBlock
-					title={ __( 'Shipping address', 'store-admin' ) }
+					title={ __( 'Shipping address', 'counterdesk-for-woocommerce' ) }
 					address={ order.shipping }
-					empty={ __( 'No shipping address', 'store-admin' ) }
+					empty={ __( 'No shipping address', 'counterdesk-for-woocommerce' ) }
 				/>
 				<AddressBlock
-					title={ __( 'Billing address', 'store-admin' ) }
+					title={ __( 'Billing address', 'counterdesk-for-woocommerce' ) }
 					address={ order.billing }
-					empty={ __( 'No billing address', 'store-admin' ) }
+					empty={ __( 'No billing address', 'counterdesk-for-woocommerce' ) }
 				/>
 			</div>
 			{ order.customerMessage && (
 				<div>
-					<h3 className="sa-orders-subhead">{ __( 'Message from the customer', 'store-admin' ) }</h3>
+					<h3 className="sa-orders-subhead">{ __( 'Message from the customer', 'counterdesk-for-woocommerce' ) }</h3>
 					<p className="sa-orders-text">{ order.customerMessage }</p>
 				</div>
 			) }

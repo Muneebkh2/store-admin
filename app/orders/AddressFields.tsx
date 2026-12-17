@@ -50,7 +50,7 @@ export function AddressFields( { kind, value, onChange, showErrors = false }: Pr
 	const country = countries.data?.find( ( item ) => item.code === value.country );
 
 	const countryOptions = [
-		{ value: '', label: __( 'Choose a country', 'store-admin' ) },
+		{ value: '', label: __( 'Choose a country', 'counterdesk-for-woocommerce' ) },
 		...( countries.data ?? [] ).map( ( item ) => ( { value: item.code, label: item.name } ) ),
 	];
 	if ( value.country && ! country ) {
@@ -58,7 +58,7 @@ export function AddressFields( { kind, value, onChange, showErrors = false }: Pr
 	}
 	const states = country?.states ?? [];
 	const stateOptions = [
-		{ value: '', label: __( 'Choose a state or region', 'store-admin' ) },
+		{ value: '', label: __( 'Choose a state or region', 'counterdesk-for-woocommerce' ) },
 		...states.map( ( item ) => ( { value: item.code, label: item.name } ) ),
 	];
 	if ( value.state && ! states.some( ( item ) => item.code === value.state ) ) {
@@ -85,54 +85,54 @@ export function AddressFields( { kind, value, onChange, showErrors = false }: Pr
 						tone="warning"
 						actions={
 							<Button size="sm" loading={ countries.isFetching } onClick={ () => void countries.refetch() }>
-								{ __( 'Try again', 'store-admin' ) }
+								{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
-						{ __( 'The list of countries could not be loaded.', 'store-admin' ) }
+						{ __( 'The list of countries could not be loaded.', 'counterdesk-for-woocommerce' ) }
 					</Banner>
 				</div>
 			) }
-			{ text( 'firstName', __( 'First name', 'store-admin' ) ) }
-			{ text( 'lastName', __( 'Last name', 'store-admin' ) ) }
-			{ text( 'company', __( 'Company', 'store-admin' ), true ) }
+			{ text( 'firstName', __( 'First name', 'counterdesk-for-woocommerce' ) ) }
+			{ text( 'lastName', __( 'Last name', 'counterdesk-for-woocommerce' ) ) }
+			{ text( 'company', __( 'Company', 'counterdesk-for-woocommerce' ), true ) }
 			<div className="sa-orders-wide">
 				<SelectField
-					label={ __( 'Country', 'store-admin' ) }
+					label={ __( 'Country', 'counterdesk-for-woocommerce' ) }
 					options={ countryOptions }
 					value={ value.country }
 					onChange={ ( event ) => set( { country: event.target.value, state: '' } ) }
 				/>
 			</div>
-			{ text( 'address1', __( 'Address', 'store-admin' ), true ) }
-			{ text( 'address2', __( 'Apartment, suite, unit', 'store-admin' ), true ) }
-			{ text( 'city', __( 'Town or city', 'store-admin' ) ) }
-			{ text( 'postcode', __( 'Postcode or ZIP', 'store-admin' ) ) }
+			{ text( 'address1', __( 'Address', 'counterdesk-for-woocommerce' ), true ) }
+			{ text( 'address2', __( 'Apartment, suite, unit', 'counterdesk-for-woocommerce' ), true ) }
+			{ text( 'city', __( 'Town or city', 'counterdesk-for-woocommerce' ) ) }
+			{ text( 'postcode', __( 'Postcode or ZIP', 'counterdesk-for-woocommerce' ) ) }
 			{ states.length > 0 ? (
 				<div className="sa-orders-wide">
 					<SelectField
-						label={ __( 'State or region', 'store-admin' ) }
+						label={ __( 'State or region', 'counterdesk-for-woocommerce' ) }
 						options={ stateOptions }
 						value={ value.state }
 						onChange={ ( event ) => set( { state: event.target.value } ) }
 					/>
 				</div>
 			) : (
-				text( 'state', __( 'State or region', 'store-admin' ), true )
+				text( 'state', __( 'State or region', 'counterdesk-for-woocommerce' ), true )
 			) }
 			{ kind === 'billing' && (
 				<TextField
 					type="email"
-					label={ __( 'Email', 'store-admin' ) }
+					label={ __( 'Email', 'counterdesk-for-woocommerce' ) }
 					autoComplete="off"
 					value={ value.email ?? '' }
-					error={ showErrors && badEmail( value.email ) ? __( 'Enter a full email address', 'store-admin' ) : undefined }
+					error={ showErrors && badEmail( value.email ) ? __( 'Enter a full email address', 'counterdesk-for-woocommerce' ) : undefined }
 					onChange={ ( event ) => set( { email: event.target.value } ) }
 				/>
 			) }
 			<TextField
 				type="tel"
-				label={ __( 'Phone', 'store-admin' ) }
+				label={ __( 'Phone', 'counterdesk-for-woocommerce' ) }
 				autoComplete="off"
 				value={ value.phone ?? '' }
 				onChange={ ( event ) => set( { phone: event.target.value } ) }
@@ -144,7 +144,7 @@ export function AddressFields( { kind, value, onChange, showErrors = false }: Pr
 export function MessageField( { value, onChange }: { value: string; onChange: ( value: string ) => void } ) {
 	return (
 		<label className="sa-orders-noteform">
-			<span>{ __( 'Message from the customer', 'store-admin' ) }</span>
+			<span>{ __( 'Message from the customer', 'counterdesk-for-woocommerce' ) }</span>
 			<textarea rows={ 3 } value={ value } onChange={ ( event ) => onChange( event.target.value ) } />
 		</label>
 	);

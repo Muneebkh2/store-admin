@@ -22,7 +22,7 @@ async function updateAll( rows: OrderRow[], status: string ): Promise< BulkOutco
 			.filter( ( row ) => ! isStandardOrder( row ) )
 			.map( ( row ) => ( {
 				id: row.id,
-				message: __( 'This order type is managed in the classic view.', 'store-admin' ),
+				message: __( 'This order type is managed in the classic view.', 'counterdesk-for-woocommerce' ),
 			} ) ),
 	};
 	const ids = rows.filter( isStandardOrder ).map( ( row ) => row.id );
@@ -64,7 +64,7 @@ export function BulkStatus( { rows, onDone }: { rows: OrderRow[]; onDone: ( outc
 	const count = confirming?.length ?? 0;
 	const summary = sprintf(
 		/* translators: 1: number of orders, 2: order status. */
-		_n( '%1$d order will change to %2$s.', '%1$d orders will change to %2$s.', count, 'store-admin' ),
+		_n( '%1$d order will change to %2$s.', '%1$d orders will change to %2$s.', count, 'counterdesk-for-woocommerce' ),
 		count,
 		statusLabel( status )
 	);
@@ -72,11 +72,11 @@ export function BulkStatus( { rows, onDone }: { rows: OrderRow[]; onDone: ( outc
 	return (
 		<div className="sa-orders-actions">
 			<SelectField
-				label={ __( 'Change status to', 'store-admin' ) }
+				label={ __( 'Change status to', 'counterdesk-for-woocommerce' ) }
 				hideLabel
 				value={ status }
 				options={ [
-					{ value: '', label: __( 'Change status to…', 'store-admin' ) },
+					{ value: '', label: __( 'Change status to…', 'counterdesk-for-woocommerce' ) },
 					...settableStatuses().map( ( item ) => ( { value: item.slug, label: item.label } ) ),
 				] }
 				onChange={ ( event ) => setStatus( event.target.value ) }
@@ -87,17 +87,17 @@ export function BulkStatus( { rows, onDone }: { rows: OrderRow[]; onDone: ( outc
 				disabled={ ! status || rows.length === 0 }
 				onClick={ () => setConfirming( rows ) }
 			>
-				{ __( 'Apply', 'store-admin' ) }
+				{ __( 'Apply', 'counterdesk-for-woocommerce' ) }
 			</Button>
 			<ConfirmDialog
 				open={ confirming !== null }
-				title={ __( 'Change order status?', 'store-admin' ) }
+				title={ __( 'Change order status?', 'counterdesk-for-woocommerce' ) }
 				body={
 					status && statusSendsEmail( status )
-						? `${ summary } ${ __( 'Each customer may be emailed about it.', 'store-admin' ) }`
+						? `${ summary } ${ __( 'Each customer may be emailed about it.', 'counterdesk-for-woocommerce' ) }`
 						: summary
 				}
-				confirmLabel={ __( 'Change status', 'store-admin' ) }
+				confirmLabel={ __( 'Change status', 'counterdesk-for-woocommerce' ) }
 				loading={ mutation.isPending }
 				onConfirm={ () => {
 					if ( confirming && ! mutation.isPending ) {

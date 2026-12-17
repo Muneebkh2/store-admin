@@ -68,20 +68,20 @@ export function itemProblems( draft: ItemsDraft ): Record< string, string > {
 	draft.lines.forEach( ( line ) => {
 		const quantity = line.quantity.trim();
 		if ( ! /^\d{1,9}(\.\d{1,4})?$/.test( quantity ) || Number( quantity ) <= 0 ) {
-			problems[ `${ line.key }.quantity` ] = __( 'Enter 1 or more', 'store-admin' );
+			problems[ `${ line.key }.quantity` ] = __( 'Enter 1 or more', 'counterdesk-for-woocommerce' );
 		} else if ( line.wholeOnly && ! Number.isInteger( Number( quantity ) ) ) {
-			problems[ `${ line.key }.quantity` ] = __( 'Enter a whole number', 'store-admin' );
+			problems[ `${ line.key }.quantity` ] = __( 'Enter a whole number', 'counterdesk-for-woocommerce' );
 		}
 		if ( ( line.unitPrice !== line.originalPrice || line.unitPrice === '' ) && parsePrice( line.unitPrice ) === null ) {
-			problems[ `${ line.key }.price` ] = __( 'Enter a price such as 12.50', 'store-admin' );
+			problems[ `${ line.key }.price` ] = __( 'Enter a price such as 12.50', 'counterdesk-for-woocommerce' );
 		}
 	} );
 	draft.extras.forEach( ( extra ) => {
 		if ( ! extra.name.trim() ) {
-			problems[ `${ extra.key }.name` ] = __( 'Enter a name', 'store-admin' );
+			problems[ `${ extra.key }.name` ] = __( 'Enter a name', 'counterdesk-for-woocommerce' );
 		}
 		if ( extraTotal( extra ) === null ) {
-			problems[ `${ extra.key }.total` ] = __( 'Enter an amount such as 5.00', 'store-admin' );
+			problems[ `${ extra.key }.total` ] = __( 'Enter an amount such as 5.00', 'counterdesk-for-woocommerce' );
 		}
 	} );
 	return problems;
@@ -138,12 +138,12 @@ function estimate( draft: ItemsDraft ): number {
 function stockText( hit: OrderProductHit ): string {
 	if ( hit.stockQuantity !== null ) {
 		/* translators: %s: quantity in stock. */
-		return sprintf( __( '%s in stock', 'store-admin' ), String( hit.stockQuantity ) );
+		return sprintf( __( '%s in stock', 'counterdesk-for-woocommerce' ), String( hit.stockQuantity ) );
 	}
 	return {
-		instock: __( 'In stock', 'store-admin' ),
-		outofstock: __( 'Out of stock', 'store-admin' ),
-		onbackorder: __( 'On backorder', 'store-admin' ),
+		instock: __( 'In stock', 'counterdesk-for-woocommerce' ),
+		outofstock: __( 'Out of stock', 'counterdesk-for-woocommerce' ),
+		onbackorder: __( 'On backorder', 'counterdesk-for-woocommerce' ),
 	}[ hit.stockStatus ];
 }
 
@@ -206,7 +206,7 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 				{
 					key: newKey(),
 					kind,
-					name: kind === 'shipping' ? __( 'Shipping', 'store-admin' ) : __( 'Fee', 'store-admin' ),
+					name: kind === 'shipping' ? __( 'Shipping', 'counterdesk-for-woocommerce' ) : __( 'Fee', 'counterdesk-for-woocommerce' ),
 					total: '',
 				},
 			],
@@ -217,10 +217,10 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 			size="sm"
 			variant="ghost"
 			/* translators: %s: item name. */
-			aria-label={ sprintf( __( 'Remove %s', 'store-admin' ), name ) }
+			aria-label={ sprintf( __( 'Remove %s', 'counterdesk-for-woocommerce' ), name ) }
 			onClick={ () => remove( key ) }
 		>
-			{ __( 'Remove', 'store-admin' ) }
+			{ __( 'Remove', 'counterdesk-for-woocommerce' ) }
 		</Button>
 	);
 	const labelled = ( label: string, name: string ) => (
@@ -235,13 +235,13 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 			ref={ root }
 			className="sa-orders-stack"
 			role="group"
-			aria-label={ __( 'Order items', 'store-admin' ) }
+			aria-label={ __( 'Order items', 'counterdesk-for-woocommerce' ) }
 			tabIndex={ -1 }
 		>
 			<Lookup< OrderProductHit >
-				label={ __( 'Add a product', 'store-admin' ) }
+				label={ __( 'Add a product', 'counterdesk-for-woocommerce' ) }
 				path="/order-lookup/products"
-				placeholder={ __( 'Search by name or SKU', 'store-admin' ) }
+				placeholder={ __( 'Search by name or SKU', 'counterdesk-for-woocommerce' ) }
 				itemKey={ ( hit ) => `${ hit.productId }-${ hit.variationId }` }
 				error={ pickerError }
 				onPick={ addProduct }
@@ -258,12 +258,12 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 								{ [ hit.sku, stockText( hit ) ].filter( Boolean ).join( ' · ' ) }
 							</span>
 						</span>
-						<span>{ hit.price === '' ? __( 'No price', 'store-admin' ) : money( hit.price, currency ) }</span>
+						<span>{ hit.price === '' ? __( 'No price', 'counterdesk-for-woocommerce' ) : money( hit.price, currency ) }</span>
 					</>
 				) }
 			/>
 			{ value.lines.length + value.extras.length === 0 ? (
-				<p className="sa-orders-muted">{ __( 'No items yet.', 'store-admin' ) }</p>
+				<p className="sa-orders-muted">{ __( 'No items yet.', 'counterdesk-for-woocommerce' ) }</p>
 			) : (
 				<ul className="sa-orders-lines sa-orders-edit">
 					{ value.lines.map( ( line ) => (
@@ -281,7 +281,7 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 							</div>
 							<div className="sa-orders-edit__fields">
 								<TextField
-									label={ labelled( __( 'Quantity', 'store-admin' ), line.name ) }
+									label={ labelled( __( 'Quantity', 'counterdesk-for-woocommerce' ), line.name ) }
 									inputMode={ line.wholeOnly ? 'numeric' : 'decimal' }
 									autoComplete="off"
 									value={ line.quantity }
@@ -290,7 +290,7 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 								/>
 								<TextField
 									prefix={ currencySign( currency ) }
-									label={ labelled( __( 'Unit price', 'store-admin' ), line.name ) }
+									label={ labelled( __( 'Unit price', 'counterdesk-for-woocommerce' ), line.name ) }
 									inputMode="decimal"
 									autoComplete="off"
 									value={ line.unitPrice }
@@ -307,8 +307,8 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 								<TextField
 									label={
 										extra.kind === 'shipping'
-											? __( 'Shipping method name', 'store-admin' )
-											: __( 'Fee name', 'store-admin' )
+											? __( 'Shipping method name', 'counterdesk-for-woocommerce' )
+											: __( 'Fee name', 'counterdesk-for-woocommerce' )
 									}
 									autoComplete="off"
 									value={ extra.name }
@@ -319,7 +319,7 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 							<div className="sa-orders-edit__fields">
 								<TextField
 									prefix={ currencySign( currency ) }
-									label={ labelled( __( 'Amount', 'store-admin' ), extra.name ) }
+									label={ labelled( __( 'Amount', 'counterdesk-for-woocommerce' ), extra.name ) }
 									inputMode="decimal"
 									autoComplete="off"
 									value={ extra.total }
@@ -334,21 +334,21 @@ export function ItemsEditor( { value, onChange, currency, problems, pickerError 
 			) }
 			<div className="sa-orders-actions">
 				<Button size="sm" onClick={ () => addExtra( 'shipping' ) }>
-					{ __( 'Add shipping', 'store-admin' ) }
+					{ __( 'Add shipping', 'counterdesk-for-woocommerce' ) }
 				</Button>
 				<Button size="sm" onClick={ () => addExtra( 'fee' ) }>
-					{ __( 'Add fee', 'store-admin' ) }
+					{ __( 'Add fee', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			</div>
 			<div>
 				<dl className="sa-orders-totals">
 					<div className="sa-orders-strong">
-						<dt>{ __( 'Estimated subtotal, before tax', 'store-admin' ) }</dt>
+						<dt>{ __( 'Estimated subtotal, before tax', 'counterdesk-for-woocommerce' ) }</dt>
 						<dd>{ money( estimate( value ), currency ) }</dd>
 					</div>
 				</dl>
 				<p className="sa-orders-muted">
-					{ __( 'An estimate only. Tax, discounts and the real total are worked out when you save.', 'store-admin' ) }
+					{ __( 'An estimate only. Tax, discounts and the real total are worked out when you save.', 'counterdesk-for-woocommerce' ) }
 				</p>
 			</div>
 		</div>

@@ -1,10 +1,10 @@
 # Conventions
 
 - One writer per directory. Never edit files you do not own; import from them by the interfaces below.
-- React comes from WordPress (`@wordpress/scripts` externalises it). Import hooks from `react`. Strings: `__( 'x', 'store-admin' )` from `@wordpress/i18n`.
+- React comes from WordPress (`@wordpress/scripts` externalises it). Import hooks from `react`. Strings: `__( 'x', 'counterdesk-for-woocommerce' )` from `@wordpress/i18n`.
 - Imports: types from `../../contracts/types`, UI from `../ui`, API from `../lib/api`, formatters from `../lib/format`. No new npm packages.
 - Do NOT run npm install, git, docker compose, or edit config. Type check: `npx tsc --noEmit` (errors in folders of other agents still being written are expected; yours must be clean).
-- PHP: 8.2+, namespace `StoreAdmin\`, `defined('ABSPATH') || exit;`, escape, prepare, sanitise. PHP lint: `php -l`. Class `StoreAdmin\Api\Orders_Controller` lives in `includes/api/class-orders-controller.php`.
+- PHP: 8.2+, namespace `Counterdesk\`, `defined('ABSPATH') || exit;`, escape, prepare, sanitise. PHP lint: `php -l`. Class `Counterdesk\Api\Orders_Controller` lives in `includes/api/class-orders-controller.php`.
 - TanStack Query keys start with the module: `['orders', ...]`, `['products', ...]`, `['inventory', ...]`, `['customers', ...]`, `['home']`, `['search', q]`. After writes invalidate your module plus `['home']`.
 - No optimistic updates for order status. Statuses with `sendsEmail` need a confirm dialog that says the customer may be emailed.
 - CSS classes prefix `sa-`. Only `app/ui` and `app/shell` own CSS; feature folders may have one small `style.css` using the tokens (`var(--sa-*)`). Logical properties only (RTL).
@@ -46,9 +46,9 @@ Routes: `/`, `/orders`, `/orders/:id`, `/products`, `/inventory`, `/customers`, 
 
 ## PHP controllers
 
-Each has `register_routes(): void`. Owned: `StoreAdmin\Api\{Orders,Products,Inventory,Customers,Home}_Controller` by Data and API; `StoreAdmin\Search\Search_Controller` (`includes/search/class-search-controller.php`) by Search.
-`StoreAdmin\Data\Serializer` (`includes/data/class-serializer.php`) static: `order_row(WC_Order): array`, `order_detail(WC_Order): array`, `product_row(WC_Product): array`, `address(array): array`.
-`StoreAdmin\Data\Schema::install()` (`includes/data/class-schema.php`) creates `{prefix}store_admin_stock_log` via dbDelta; `::uninstall()` drops it. Privacy hooks: `StoreAdmin\Data\Privacy::register()`.
+Each has `register_routes(): void`. Owned: `Counterdesk\Api\{Orders,Products,Inventory,Customers,Home}_Controller` by Data and API; `Counterdesk\Search\Search_Controller` (`includes/search/class-search-controller.php`) by Search.
+`Counterdesk\Data\Serializer` (`includes/data/class-serializer.php`) static: `order_row(WC_Order): array`, `order_detail(WC_Order): array`, `product_row(WC_Product): array`, `address(array): array`.
+`Counterdesk\Data\Schema::install()` (`includes/data/class-schema.php`) creates `{prefix}counterdesk_stock_log` via dbDelta; `::uninstall()` drops it. Privacy hooks: `Counterdesk\Data\Privacy::register()`.
 - Never name a CSS file `style.css`: wp-scripts treats that name specially and the build crashes in lazy-loaded modules. Use `<module>.css`.
 
 ## Stage 2 shared interfaces
@@ -59,5 +59,5 @@ Each has `register_routes(): void`. Owned: `StoreAdmin\Api\{Orders,Products,Inve
 - `app/compat/parts.tsx`: `<OrderExtensions orderId={ number } />` and `<ProductExtensions productId={ number } />`. They render nothing when there is nothing to say.
 - Product routes: `/products` list, `/products/new`, `/products/:id`. Order routes: `/orders`, `/orders/new`, `/orders/:id`, `/orders/:id/edit`, `/orders/:id/print`. `/extensions` is the compatibility report.
 - After a product write invalidate `['products']`, `['inventory']`, `['home']`. Detail keys: `['products','detail',id]`, `['orders','detail',id]`.
-- PHP checks: `tools/checks/<area>.php`, included by `tools/api-smoke.php` with `$call( method, path, params )`, `$check( name, ok, extra )`, `$admin`, `$low` (a customer) in scope. Clean up everything you create. Run only yours: `~/console/devbox/bin/dev wp store-admin eval-file wp-content/plugins/store-admin/tools/api-smoke.php <area>`.
+- PHP checks: `tools/checks/<area>.php`, included by `tools/api-smoke.php` with `$call( method, path, params )`, `$check( name, ok, extra )`, `$admin`, `$low` (a customer) in scope. Clean up everything you create. Run only yours: `~/console/devbox/bin/dev wp store-admin eval-file wp-content/plugins/counterdesk-for-woocommerce/tools/api-smoke.php <area>`.
 - Forms: labels always visible, errors next to the field, a sticky save bar only while something changed, focus moves to the first error. Never lose what was typed when a save fails.

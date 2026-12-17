@@ -24,7 +24,7 @@ try {
 	$v_order->set_status( 'processing' );
 	$v_order->save();
 	$v_item = array_key_first( $v_order->get_items() );
-	$v_q    = \StoreAdmin\Data\Refunds::quote( wc_get_order( $v_order->get_id() ), array( $v_item => 1.5 ) );
+	$v_q    = \Counterdesk\Data\Refunds::quote( wc_get_order( $v_order->get_id() ), array( $v_item => 1.5 ) );
 	$check( 'a refund of one and a half is refused', is_wp_error( $v_q ) );
 	list( , $b ) = $call( 'GET', '/orders/' . $v_order->get_id() );
 	$check( 'a blank phone is sent as blank', '' === ( $b['billing']['phone'] ?? null ) && '' === ( $b['shipping']['phone'] ?? null ) && ! isset( $b['shipping']['email'] ) );

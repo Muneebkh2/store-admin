@@ -2,12 +2,12 @@
 /**
  * Shared REST plumbing: errors, cursors, common arguments.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Serializer;
 use WC_Order;
 use WP_Error;
 use WP_REST_Request;
@@ -15,7 +15,7 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 abstract class Controller {
-	protected const NS = 'store-admin/v1';
+	protected const NS = 'counterdesk/v1';
 
 	abstract public function register_routes(): void;
 
@@ -34,25 +34,25 @@ abstract class Controller {
 	}
 
 	protected static function invalid( string $message ): WP_Error {
-		return new WP_Error( 'store_admin_invalid', $message, array( 'status' => 400 ) );
+		return new WP_Error( 'counterdesk_invalid', $message, array( 'status' => 400 ) );
 	}
 
 	protected static function forbidden(): WP_Error {
-		return new WP_Error( 'store_admin_forbidden', __( 'You are not allowed to do that.', 'store-admin' ), array( 'status' => rest_authorization_required_code() ) );
+		return new WP_Error( 'counterdesk_forbidden', __( 'You are not allowed to do that.', 'counterdesk-for-woocommerce' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	protected static function not_found(): WP_Error {
-		return new WP_Error( 'store_admin_not_found', __( 'That record was not found.', 'store-admin' ), array( 'status' => 404 ) );
+		return new WP_Error( 'counterdesk_not_found', __( 'That record was not found.', 'counterdesk-for-woocommerce' ), array( 'status' => 404 ) );
 	}
 
 	protected static function failed(): WP_Error {
-		return new WP_Error( 'store_admin_failed', __( 'The change could not be saved.', 'store-admin' ), array( 'status' => 500 ) );
+		return new WP_Error( 'counterdesk_failed', __( 'The change could not be saved.', 'counterdesk-for-woocommerce' ), array( 'status' => 500 ) );
 	}
 
 	protected static function conflict( array $current ): WP_Error {
 		return new WP_Error(
-			'store_admin_conflict',
-			__( 'Someone else changed this record. Check the latest version and try again.', 'store-admin' ),
+			'counterdesk_conflict',
+			__( 'Someone else changed this record. Check the latest version and try again.', 'counterdesk-for-woocommerce' ),
 			array(
 				'status'  => 409,
 				'current' => $current,
@@ -125,14 +125,14 @@ abstract class Controller {
 	 */
 	protected static function is_current( WP_REST_Request $request, ?\DateTimeInterface $modified ): bool|WP_Error {
 		if ( ! $request->has_param( 'expectedModified' ) ) {
-			return self::invalid( __( 'expectedModified is required.', 'store-admin' ) );
+			return self::invalid( __( 'expectedModified is required.', 'counterdesk-for-woocommerce' ) );
 		}
 		$expected = $request->get_param( 'expectedModified' );
 		if ( null === $expected ) {
 			return null === $modified;
 		}
 		if ( ! preg_match( '/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)$/', $expected ) || false === strtotime( $expected ) ) {
-			return self::invalid( __( 'expectedModified must be an ISO 8601 date.', 'store-admin' ) );
+			return self::invalid( __( 'expectedModified must be an ISO 8601 date.', 'counterdesk-for-woocommerce' ) );
 		}
 		return strtotime( $expected ) === $modified?->getTimestamp();
 	}
@@ -159,7 +159,7 @@ abstract class Controller {
 		foreach ( $valid ? array_slice( $key, 0, -1 ) : array() as $value ) {
 			$valid = $valid && ( null === $value || ( is_string( $value ) && preg_match( '/^-?[\d.]+$|^[\d-]{10} [\d:]{8}$/', $value ) ) );
 		}
-		return $valid ? $key : self::invalid( __( 'The cursor is not valid.', 'store-admin' ) );
+		return $valid ? $key : self::invalid( __( 'The cursor is not valid.', 'counterdesk-for-woocommerce' ) );
 	}
 
 	protected static function list_response( array $items, bool $has_more, ?string $next ): array {
@@ -179,7 +179,7 @@ abstract class Controller {
 		$has_more = count( $ids ) > $per_page;
 		$ids      = array_slice( $ids, 0, $per_page );
 		return self::list_response(
-			array_map( array( Serializer::class, 'product_row' ), \StoreAdmin\Data\Product_Query::load( $ids ) ),
+			array_map( array( Serializer::class, 'product_row' ), \Counterdesk\Data\Product_Query::load( $ids ) ),
 			$has_more,
 			$ids ? self::encode_cursor( $sort, array( end( $ids ) ) ) : null
 		);

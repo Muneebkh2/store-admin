@@ -31,8 +31,8 @@ export function HtmlField( { label, value, rows, warning, onChange }: { label: s
 				<label htmlFor={ id } className="sa-field__label">
 					{ label }
 				</label>
-				<Button size="sm" variant="ghost" aria-pressed={ preview } aria-label={ `${ __( 'Preview', 'store-admin' ) }: ${ label }` } onClick={ () => setPreview( ! preview ) }>
-					{ __( 'Preview', 'store-admin' ) }
+				<Button size="sm" variant="ghost" aria-pressed={ preview } aria-label={ `${ __( 'Preview', 'counterdesk-for-woocommerce' ) }: ${ label }` } onClick={ () => setPreview( ! preview ) }>
+					{ __( 'Preview', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			</div>
 			{ warning && <p className="sa-field__hint">{ warning }</p> }
@@ -48,14 +48,14 @@ export function HtmlField( { label, value, rows, warning, onChange }: { label: s
 			{ preview && (
 				<iframe
 					className="sa-product-preview"
-					title={ `${ __( 'Preview', 'store-admin' ) }: ${ label }` }
+					title={ `${ __( 'Preview', 'counterdesk-for-woocommerce' ) }: ${ label }` }
 					sandbox=""
 					referrerPolicy="no-referrer"
 					srcDoc={ `<!doctype html><meta charset="utf-8"><style>body{font:14px/1.5 system-ui,sans-serif;margin:12px;overflow-wrap:anywhere}img{max-width:100%;height:auto}</style>${ value }` }
 				/>
 			) }
 			<p id={ `${ id }-hint` } className="sa-product-hint">
-				{ __( 'HTML is allowed. Your theme decides the final look.', 'store-admin' ) }
+				{ __( 'HTML is allowed. Your theme decides the final look.', 'counterdesk-for-woocommerce' ) }
 			</p>
 		</div>
 	);
@@ -105,7 +105,7 @@ export function ChipInput( { label, values, suggestions = [], error, hint, onCha
 							<span>{ value }</span>
 							<button
 								type="button"
-								aria-label={ `${ __( 'Remove', 'store-admin' ) }: ${ value }` }
+								aria-label={ `${ __( 'Remove', 'counterdesk-for-woocommerce' ) }: ${ value }` }
 								onClick={ ( event ) => {
 									event.currentTarget.closest( '.sa-field' )?.querySelector( 'input' )?.focus();
 									onChange( values.filter( ( item ) => item !== value ) );
@@ -146,7 +146,7 @@ export function ChipInput( { label, values, suggestions = [], error, hint, onCha
 				</datalist>
 			) }
 			<p id={ `${ id }-hint` } className="sa-product-hint">
-				{ hint ?? __( 'Press Enter or type a comma to add.', 'store-admin' ) }
+				{ hint ?? __( 'Press Enter or type a comma to add.', 'counterdesk-for-woocommerce' ) }
 			</p>
 			{ error && (
 				<p id={ `${ id }-error` } className="sa-field__error" role="alert">

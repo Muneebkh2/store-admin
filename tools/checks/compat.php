@@ -1,13 +1,13 @@
 <?php
 /** Compatibility: attribution, tiers, the scan and the order action bridge. Included by tools/api-smoke.php. */
 defined( 'WP_CLI' ) || exit;
-use StoreAdmin\Compat\{Attribution, Report, Scanner};
+use Counterdesk\Compat\{Attribution, Report, Scanner};
 
 // A pretend plugin outside the plugins folder, known to WordPress the way a symlinked plugin is.
 $sa_dir   = get_temp_dir() . 'sa-compat-' . wp_generate_password( 8, false );
 $sa_file  = 'sa-fixture/sa-fixture.php';
 $sa_link  = wp_normalize_path( WP_PLUGIN_DIR . '/sa-fixture' );
-$sa_saved = get_option( 'store_admin_compat_scan' );
+$sa_saved = get_option( 'counterdesk_compat_scan' );
 $sa_hooks = array_map( static fn( $h ) => clone $h, $GLOBALS['wp_filter'] );
 mkdir( $sa_dir );
 file_put_contents(
@@ -46,7 +46,7 @@ try {
 	$check( 'method inherited from WooCommerce belongs to the plugin', $sa_file === $at->of_callback( array( new SA_Fixture_Child(), 'get_name' ) ) );
 	$check( 'core, WooCommerce, own and PHP callbacks are ignored', array( null ) === array_unique( array_map( array( $at, 'of_callback' ), array( '__return_true', 'wc_get_order', array( Scanner::class, 'observe' ), 'strlen', 'no_such_function', null, static fn() => 1 ) ) ) );
 
-	delete_option( 'store_admin_compat_scan' );
+	delete_option( 'counterdesk_compat_scan' );
 	list( $s, $b, $row ) = $sa_find();
 	$check( 'not scanned: says so and calls nothing fine', 200 === $s && ! $b['scan']['complete'] && null === $b['scan']['scannedAt'] && ! in_array( 'native', array_column( $b['plugins'], 'tier' ), true ), wp_json_encode( $b ) );
 	$check( 'version check', ! Report::is_untested( '11.3.9' ) && Report::is_untested( '11.10.0' ) && ! Report::is_untested( '10.9.1' ) && Report::is_untested( '12.0.0-rc.1' ) );
@@ -78,7 +78,7 @@ try {
 	$noise = ob_get_clean();
 	$check( 'runs an action once, fresh order, output dropped', 200 === $s && $sa_order->get_id() === ( $b['id'] ?? 0 ) && 1 === substr_count( wp_json_encode( $b ), 'fixture ran' ) && '' === $noise && ob_get_level() === $level, "$s " . wp_json_encode( $b ) );
 	list( $s, $b ) = $call( 'POST', $path . '/run', array( 'action' => 'sa_bad' ) );
-	$check( 'throwing action is a clear 500 without internals', 500 === $s && 'store_admin_failed' === $b['code'] && ! str_contains( wp_json_encode( $b ), 'secret' ) && ob_get_level() === $level, wp_json_encode( $b ) );
+	$check( 'throwing action is a clear 500 without internals', 500 === $s && 'counterdesk_failed' === $b['code'] && ! str_contains( wp_json_encode( $b ), 'secret' ) && ob_get_level() === $level, wp_json_encode( $b ) );
 	foreach ( array( 'sa_dead', 'regenerate_download_permissions', 'made_up' ) as $bad ) {
 		list( $s ) = $call( 'POST', $path . '/run', array( 'action' => $bad ) );
 		$check( "action not offered is 400: $bad", 400 === $s, "got $s" );
@@ -119,7 +119,7 @@ try {
 	$text = implode( '; ', $row['findings'] ?? array() );
 	$check( 'scan: complete, classic, boxes named, others fine', $b['scan']['complete'] && 'classic' === $row['tier'] && str_contains( $text, 'order page: Size guide' ) && str_contains( $text, 'product page: Size guide' ) && str_contains( $text, 'Tabs' ) && str_contains( $text, 'Columns' ), wp_json_encode( $row ) );
 	$check( 'scan renders no box, prints nothing, restores globals', 0 === SA_Fixture::$rendered && '' === $noise && empty( $GLOBALS['wp_meta_boxes'] ) );
-	$check( 'WooCommerce and Store Admin are not listed', ! array_filter( $b['plugins'], static fn( $p ) => preg_match( '#^(woocommerce|store-admin)/#', $p['file'] ) ), wp_json_encode( array_column( $b['plugins'], 'file' ) ) );
+	$check( 'WooCommerce and Counterdesk are not listed', ! array_filter( $b['plugins'], static fn( $p ) => preg_match( '#^(woocommerce|counterdesk-for-woocommerce)/#', $p['file'] ) ), wp_json_encode( array_column( $b['plugins'], 'file' ) ) );
 	list( , $b ) = $call( 'GET', $path );
 	$check( 'order notice', array( 'Fixture & Co' ) === ( $b['notice']['plugins'] ?? null ) && array( 'Size guide' ) === $b['notice']['boxes'] && str_contains( $b['notice']['classicUrl'], (string) $sa_order->get_id() ), wp_json_encode( $b ) );
 	list( , $b ) = $call( 'GET', $ppath );
@@ -138,5 +138,5 @@ try {
 	rmdir( $sa_dir );
 	$sa_order && $sa_order->delete( true );
 	$sa_product && $sa_product->delete( true );
-	false === $sa_saved ? delete_option( 'store_admin_compat_scan' ) : update_option( 'store_admin_compat_scan', $sa_saved, false );
+	false === $sa_saved ? delete_option( 'counterdesk_compat_scan' ) : update_option( 'counterdesk_compat_scan', $sa_saved, false );
 }

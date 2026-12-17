@@ -23,21 +23,21 @@ export function OrderStatusBadge( { status, label }: { status: string; label: st
 export function StockBadge( { product }: { product: ProductRow } ) {
 	const { stockStatus, manageStock, stockQuantity, isLowStock } = product;
 	if ( stockStatus === 'outofstock' ) {
-		return <Badge tone="danger">{ __( 'Out of stock', 'store-admin' ) }</Badge>;
+		return <Badge tone="danger">{ __( 'Out of stock', 'counterdesk-for-woocommerce' ) }</Badge>;
 	}
 	if ( stockStatus === 'onbackorder' ) {
-		return <Badge tone="info">{ __( 'On backorder', 'store-admin' ) }</Badge>;
+		return <Badge tone="info">{ __( 'On backorder', 'counterdesk-for-woocommerce' ) }</Badge>;
 	}
 	if ( ! manageStock || stockQuantity === null ) {
-		return <Badge tone="success">{ __( 'In stock', 'store-admin' ) }</Badge>;
+		return <Badge tone="success">{ __( 'In stock', 'counterdesk-for-woocommerce' ) }</Badge>;
 	}
 	return isLowStock ? (
 		<Badge tone="warning">
-			{ /* translators: %s: quantity left */ sprintf( __( 'Low: %s left', 'store-admin' ), String( stockQuantity ) ) }
+			{ /* translators: %s: quantity left */ sprintf( __( 'Low: %s left', 'counterdesk-for-woocommerce' ), String( stockQuantity ) ) }
 		</Badge>
 	) : (
 		<Badge tone="success">
-			{ /* translators: %s: quantity in stock */ sprintf( __( '%s in stock', 'store-admin' ), String( stockQuantity ) ) }
+			{ /* translators: %s: quantity in stock */ sprintf( __( '%s in stock', 'counterdesk-for-woocommerce' ), String( stockQuantity ) ) }
 		</Badge>
 	);
 }

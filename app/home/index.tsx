@@ -9,36 +9,36 @@ import { boot, money, timeAgo } from '../lib/format';
 import './home.css';
 
 const ACTIONS: { key: keyof HomeSummary[ 'needsAction' ]; status: string; label: string; hint: string }[] = [
-	{ key: 'processing', status: 'processing', label: __( 'To send', 'store-admin' ), hint: __( 'Paid and waiting to be packed', 'store-admin' ) },
-	{ key: 'onHold', status: 'on-hold', label: __( 'On hold', 'store-admin' ), hint: __( 'Waiting for you to confirm payment', 'store-admin' ) },
-	{ key: 'pending', status: 'pending', label: __( 'Pending payment', 'store-admin' ), hint: __( 'Not paid yet', 'store-admin' ) },
-	{ key: 'failed', status: 'failed', label: __( 'Failed', 'store-admin' ), hint: __( 'Payment did not go through', 'store-admin' ) },
+	{ key: 'processing', status: 'processing', label: __( 'To send', 'counterdesk-for-woocommerce' ), hint: __( 'Paid and waiting to be packed', 'counterdesk-for-woocommerce' ) },
+	{ key: 'onHold', status: 'on-hold', label: __( 'On hold', 'counterdesk-for-woocommerce' ), hint: __( 'Waiting for you to confirm payment', 'counterdesk-for-woocommerce' ) },
+	{ key: 'pending', status: 'pending', label: __( 'Pending payment', 'counterdesk-for-woocommerce' ), hint: __( 'Not paid yet', 'counterdesk-for-woocommerce' ) },
+	{ key: 'failed', status: 'failed', label: __( 'Failed', 'counterdesk-for-woocommerce' ), hint: __( 'Payment did not go through', 'counterdesk-for-woocommerce' ) },
 ];
 
 const orderCount = ( count: number ) =>
 	/* translators: %d: number of orders. */
-	sprintf( _n( '%d order', '%d orders', count, 'store-admin' ), count );
+	sprintf( _n( '%d order', '%d orders', count, 'counterdesk-for-woocommerce' ), count );
 
 /** Today is still running, so this always compares with the whole of yesterday and shows its figure. */
 function compare( today: number, yesterday: number, show: ( value: number ) => string ): string {
 	// Before the first order of the day a percentage says nothing.
 	if ( yesterday <= 0 || today === 0 ) {
 		return yesterday === 0 && today === 0
-			? __( 'None yesterday either', 'store-admin' )
+			? __( 'None yesterday either', 'counterdesk-for-woocommerce' )
 			: /* translators: %s: yesterday's figure. */
-			  sprintf( __( 'Yesterday: %s', 'store-admin' ), show( yesterday ) );
+			  sprintf( __( 'Yesterday: %s', 'counterdesk-for-woocommerce' ), show( yesterday ) );
 	}
 	const percent = Math.round( ( Math.abs( today - yesterday ) / yesterday ) * 100 );
 	if ( percent === 0 ) {
 		/* translators: %s: yesterday's figure. */
-		return sprintf( __( 'About the same as all of yesterday (%s)', 'store-admin' ), show( yesterday ) );
+		return sprintf( __( 'About the same as all of yesterday (%s)', 'counterdesk-for-woocommerce' ), show( yesterday ) );
 	}
 	return sprintf(
 		today > yesterday
 			? /* translators: 1: percentage, 2: yesterday's figure. */
-			  __( '%1$d%% more than all of yesterday (%2$s)', 'store-admin' )
+			  __( '%1$d%% more than all of yesterday (%2$s)', 'counterdesk-for-woocommerce' )
 			: /* translators: 1: percentage, 2: yesterday's figure. */
-			  __( '%1$d%% less than all of yesterday (%2$s)', 'store-admin' ),
+			  __( '%1$d%% less than all of yesterday (%2$s)', 'counterdesk-for-woocommerce' ),
 		percent,
 		show( yesterday )
 	);
@@ -55,7 +55,7 @@ function WeekChart( { week }: { week: HomeSummary[ 'week' ] } ) {
 	const describe = ( item: HomeSummary[ 'week' ][ number ] ) =>
 		/* translators: 1: day, 2: sales amount, 3: order count such as "3 orders". */
 		sprintf(
-			__( '%1$s: %2$s from %3$s', 'store-admin' ),
+			__( '%1$s: %2$s from %3$s', 'counterdesk-for-woocommerce' ),
 			day( item.date, { weekday: 'long', day: 'numeric', month: 'short' } ),
 			money( item.sales ),
 			orderCount( item.orders )
@@ -65,7 +65,7 @@ function WeekChart( { week }: { week: HomeSummary[ 'week' ] } ) {
 	return (
 		<figure className="sa-home-chart">
 			<figcaption>
-				<span className="sa-home-chart__readout">{ current ? describe( current ) : __( 'Sales per day', 'store-admin' ) }</span>
+				<span className="sa-home-chart__readout">{ current ? describe( current ) : __( 'Sales per day', 'counterdesk-for-woocommerce' ) }</span>
 			</figcaption>
 			<ol className="sa-home-chart__bars" onMouseLeave={ () => setActive( null ) }>
 				{ week.map( ( item, index ) => (
@@ -106,11 +106,11 @@ function OrderLink( { order }: { order: OrderRow } ) {
 function NeedsAction( { counts }: { counts: HomeSummary[ 'needsAction' ] } ) {
 	const waiting = ACTIONS.filter( ( action ) => counts[ action.key ] > 0 );
 	if ( ! waiting.length ) {
-		return <p className="sa-home-clear">{ __( 'You are all caught up. No orders are waiting on you.', 'store-admin' ) }</p>;
+		return <p className="sa-home-clear">{ __( 'You are all caught up. No orders are waiting on you.', 'counterdesk-for-woocommerce' ) }</p>;
 	}
 	return (
 		<section className="sa-home-section" aria-labelledby="sa-home-waiting">
-			<h2 id="sa-home-waiting">{ __( 'Orders waiting for you', 'store-admin' ) }</h2>
+			<h2 id="sa-home-waiting">{ __( 'Orders waiting for you', 'counterdesk-for-woocommerce' ) }</h2>
 			<ul className="sa-home-queue">
 				{ waiting.map( ( action ) => (
 					<li key={ action.key }>
@@ -131,8 +131,8 @@ function NeedsAction( { counts }: { counts: HomeSummary[ 'needsAction' ] } ) {
 function LowStock( { products }: { products: HomeSummary[ 'lowStock' ] } ) {
 	return (
 		<Card
-			title={ __( 'Low stock', 'store-admin' ) }
-			actions={ <Link to="/inventory?filter=low">{ __( 'View all low stock', 'store-admin' ) }</Link> }
+			title={ __( 'Low stock', 'counterdesk-for-woocommerce' ) }
+			actions={ <Link to="/inventory?filter=low">{ __( 'View all low stock', 'counterdesk-for-woocommerce' ) }</Link> }
 		>
 			{ products.length ? (
 				<ul className="sa-home-list">
@@ -147,7 +147,7 @@ function LowStock( { products }: { products: HomeSummary[ 'lowStock' ] } ) {
 					) ) }
 				</ul>
 			) : (
-				<p>{ __( 'Nothing is running low.', 'store-admin' ) }</p>
+				<p>{ __( 'Nothing is running low.', 'counterdesk-for-woocommerce' ) }</p>
 			) }
 		</Card>
 	);
@@ -158,12 +158,12 @@ function NewStore() {
 	return (
 		<Card>
 			<EmptyState
-				title={ __( 'Your store is ready for its first order', 'store-admin' ) }
-				body={ __( 'Check that your products are published and that payments and shipping are set up. New orders and sales will show here.', 'store-admin' ) }
+				title={ __( 'Your store is ready for its first order', 'counterdesk-for-woocommerce' ) }
+				body={ __( 'Check that your products are published and that payments and shipping are set up. New orders and sales will show here.', 'counterdesk-for-woocommerce' ) }
 				action={
 					<div className="sa-home-links">
-						{ caps.products && <Link to="/products">{ __( 'Check your products', 'store-admin' ) }</Link> }
-						{ links.settings && <a href={ links.settings }>{ __( 'Review store settings', 'store-admin' ) }</a> }
+						{ caps.products && <Link to="/products">{ __( 'Check your products', 'counterdesk-for-woocommerce' ) }</Link> }
+						{ links.settings && <a href={ links.settings }>{ __( 'Review store settings', 'counterdesk-for-woocommerce' ) }</a> }
 					</div>
 				}
 			/>
@@ -194,20 +194,20 @@ function Summary( { data }: { data: HomeSummary } ) {
 		<>
 			<NeedsAction counts={ data.needsAction } />
 			<section className="sa-home-section" aria-labelledby="sa-home-performance">
-				<h2 id="sa-home-performance">{ __( 'Store performance', 'store-admin' ) }</h2>
+				<h2 id="sa-home-performance">{ __( 'Store performance', 'counterdesk-for-woocommerce' ) }</h2>
 				<div className="sa-home-stats">
 					<Stat
-						label={ __( 'Sales today', 'store-admin' ) }
+						label={ __( 'Sales today', 'counterdesk-for-woocommerce' ) }
 						value={ money( data.today.sales ) }
 						hint={ compare( Number( data.today.sales ), Number( data.yesterday.sales ), money ) }
 					/>
 					<Stat
-						label={ __( 'Orders today', 'store-admin' ) }
+						label={ __( 'Orders today', 'counterdesk-for-woocommerce' ) }
 						value={ String( data.today.orders ) }
 						hint={ compare( data.today.orders, data.yesterday.orders, String ) }
 					/>
-					<Stat label={ __( 'Sales, last 7 days', 'store-admin' ) } value={ money( weekSales ) } hint={ __( 'Including today', 'store-admin' ) } />
-					<Stat label={ __( 'Orders, last 7 days', 'store-admin' ) } value={ String( weekOrders ) } hint={ __( 'Including today', 'store-admin' ) } />
+					<Stat label={ __( 'Sales, last 7 days', 'counterdesk-for-woocommerce' ) } value={ money( weekSales ) } hint={ __( 'Including today', 'counterdesk-for-woocommerce' ) } />
+					<Stat label={ __( 'Orders, last 7 days', 'counterdesk-for-woocommerce' ) } value={ String( weekOrders ) } hint={ __( 'Including today', 'counterdesk-for-woocommerce' ) } />
 				</div>
 				<div className="sa-home-week">
 					<WeekChart week={ data.week } />
@@ -215,8 +215,8 @@ function Summary( { data }: { data: HomeSummary } ) {
 			</section>
 			<div className="sa-home-columns">
 				<Card
-					title={ __( 'Recent orders', 'store-admin' ) }
-					actions={ <Link to="/orders">{ __( 'View all orders', 'store-admin' ) }</Link> }
+					title={ __( 'Recent orders', 'counterdesk-for-woocommerce' ) }
+					actions={ <Link to="/orders">{ __( 'View all orders', 'counterdesk-for-woocommerce' ) }</Link> }
 				>
 					{ data.recentOrders.length ? (
 						<ul className="sa-home-list">
@@ -224,7 +224,7 @@ function Summary( { data }: { data: HomeSummary } ) {
 								<li key={ order.id }>
 									<span className="sa-home-list__main">
 										<span>
-											<OrderLink order={ order } /> { order.customerName || __( 'Guest', 'store-admin' ) }
+											<OrderLink order={ order } /> { order.customerName || __( 'Guest', 'counterdesk-for-woocommerce' ) }
 										</span>
 										<small>{ timeAgo( order.dateCreated ) }</small>
 									</span>
@@ -234,7 +234,7 @@ function Summary( { data }: { data: HomeSummary } ) {
 							) ) }
 						</ul>
 					) : (
-						<p>{ __( 'No recent orders.', 'store-admin' ) }</p>
+						<p>{ __( 'No recent orders.', 'counterdesk-for-woocommerce' ) }</p>
 					) }
 				</Card>
 				{ caps.products && <LowStock products={ data.lowStock } /> }
@@ -252,18 +252,18 @@ export default function Home() {
 	} );
 
 	return (
-		<Page title={ data ? day( data.week[ data.week.length - 1 ].date, { weekday: 'long', day: 'numeric', month: 'long' } ) : __( 'Home', 'store-admin' ) }>
+		<Page title={ data ? day( data.week[ data.week.length - 1 ].date, { weekday: 'long', day: 'numeric', month: 'long' } ) : __( 'Home', 'counterdesk-for-woocommerce' ) }>
 			<div className="sa-home">
 				{ error && (
 					<Banner
 						tone={ data ? 'warning' : 'danger' }
 						actions={
 							<Button size="sm" loading={ isFetching } onClick={ () => void refetch() }>
-								{ __( 'Try again', 'store-admin' ) }
+								{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
-						{ data ? __( 'Could not refresh. These figures may be out of date.', 'store-admin' ) : error.message }
+						{ data ? __( 'Could not refresh. These figures may be out of date.', 'counterdesk-for-woocommerce' ) : error.message }
 					</Banner>
 				) }
 				{ data && <Summary data={ data } /> }

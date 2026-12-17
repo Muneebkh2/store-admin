@@ -2,15 +2,15 @@
 /**
  * Collects the admin notices that our screen hides, as plain data.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Bootstrap;
+namespace Counterdesk\Bootstrap;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Notices {
-	private const TRANSIENT = 'store_admin_notices_';
+	private const TRANSIENT = 'counterdesk_notices_';
 	private const MAX       = 30;
 	private const MAX_TEXT  = 600;
 	private const CLASSES   = array( 'notice', 'updated', 'error', 'update-nag', 'woocommerce-message' );
@@ -69,7 +69,7 @@ final class Notices {
 					call_user_func_array( $callback['function'], $callback['accepted_args'] ? array( '' ) : array() );
 				} catch ( \Throwable $error ) {
 					$failed = true;
-					wc_get_logger()->warning( 'An admin notice failed: ' . $error->getMessage(), array( 'source' => 'store-admin' ) );
+					wc_get_logger()->warning( 'An admin notice failed: ' . $error->getMessage(), array( 'source' => 'counterdesk' ) );
 				}
 				// Also closes buffers that the callback left open.
 				$output = '';

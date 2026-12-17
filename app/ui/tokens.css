@@ -1,6 +1,6 @@
 /* Source Sans 3. The browser only loads the alphabets a page uses. */
 @font-face {
-	font-family: "Store Admin";
+	font-family: "Counterdesk";
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
@@ -9,7 +9,7 @@
 }
 
 @font-face {
-	font-family: "Store Admin";
+	font-family: "Counterdesk";
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
@@ -18,7 +18,7 @@
 }
 
 @font-face {
-	font-family: "Store Admin";
+	font-family: "Counterdesk";
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
@@ -27,7 +27,7 @@
 }
 
 @font-face {
-	font-family: "Store Admin";
+	font-family: "Counterdesk";
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
@@ -36,7 +36,7 @@
 }
 
 @font-face {
-	font-family: "Store Admin";
+	font-family: "Counterdesk";
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
@@ -45,7 +45,7 @@
 }
 
 @font-face {
-	font-family: "Store Admin";
+	font-family: "Counterdesk";
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
@@ -54,7 +54,7 @@
 }
 
 @font-face {
-	font-family: "Store Admin";
+	font-family: "Counterdesk";
 	font-style: normal;
 	font-weight: 200 900;
 	font-display: swap;
@@ -119,7 +119,7 @@
 	--sa-space-8: 32px;
 
 	/* Type */
-	--sa-font: "Store Admin", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+	--sa-font: "Counterdesk", system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
 	--sa-font-size-sm: 13px;
 	--sa-font-size: 15px;
 	--sa-font-size-md: 16px;

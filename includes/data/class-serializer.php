@@ -2,10 +2,10 @@
 /**
  * Turns WooCommerce objects into the shapes in contracts/types.ts.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use WC_Order;
 use WC_Order_Item_Product;
@@ -46,7 +46,7 @@ final class Serializer {
 	public static function order_row( WC_Order $order ): array {
 		$name = trim( $order->get_formatted_billing_full_name() );
 		if ( '' === $name ) {
-			$name = $order->get_billing_company() ?: __( 'Guest', 'store-admin' );
+			$name = $order->get_billing_company() ?: __( 'Guest', 'counterdesk-for-woocommerce' );
 		}
 		return array(
 			'id'                 => $order->get_id(),
@@ -116,7 +116,7 @@ final class Serializer {
 		return array(
 			'id'           => (int) $note->id,
 			'content'      => trim( html_entity_decode( wp_strip_all_tags( (string) $note->content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ),
-			'author'       => 'system' === $note->added_by ? __( 'System', 'store-admin' ) : (string) $note->added_by,
+			'author'       => 'system' === $note->added_by ? __( 'System', 'counterdesk-for-woocommerce' ) : (string) $note->added_by,
 			'dateCreated'  => self::date( $note->date_created ),
 			'customerNote' => (bool) $note->customer_note,
 		);

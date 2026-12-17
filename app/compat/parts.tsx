@@ -9,21 +9,21 @@ import './compat.css';
 function Notice( { notice }: { notice: ExtensionNotice } ) {
 	const { plugins, boxes, classicUrl } = notice;
 	return (
-		<Banner actions={ <a href={ classicUrl }>{ __( 'Open classic view', 'store-admin' ) }</a> }>
+		<Banner actions={ <a href={ classicUrl }>{ __( 'Open classic view', 'counterdesk-for-woocommerce' ) }</a> }>
 			{ sprintf(
 				/* translators: 1: number of plugins, 2: plugin names */
 				_n(
 					'%1$d plugin adds details here that only show in the classic view: %2$s.',
 					'%1$d plugins add details here that only show in the classic view: %2$s.',
 					plugins.length,
-					'store-admin'
+					'counterdesk-for-woocommerce'
 				),
 				plugins.length,
 				plugins.join( ', ' )
 			) }
 			{ boxes.length > 0 && (
 				<p className="sa-compat__muted">
-					{ /* translators: %s: box titles */ sprintf( __( 'Boxes: %s', 'store-admin' ), boxes.join( ', ' ) ) }
+					{ /* translators: %s: box titles */ sprintf( __( 'Boxes: %s', 'counterdesk-for-woocommerce' ), boxes.join( ', ' ) ) }
 				</p>
 			) }
 		</Banner>
@@ -42,7 +42,7 @@ function RunAction( { orderId, actions }: { orderId: number; actions: ExtensionA
 		mutationFn: ( id: string ) => apiPost< OrderDetail >( `/orders/${ orderId }/extensions/run`, { action: id } ),
 		onSuccess: () => {
 			setChosen( '' );
-			toast.show( __( 'Action done.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Action done.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 		},
 		onError: ( error ) => toast.show( error.message, { tone: 'error' } ),
 		onSettled: () => {
@@ -55,22 +55,22 @@ function RunAction( { orderId, actions }: { orderId: number; actions: ExtensionA
 	return (
 		<div className="sa-compat-run">
 			<SelectField
-				label={ __( 'More order actions', 'store-admin' ) }
+				label={ __( 'More order actions', 'counterdesk-for-woocommerce' ) }
 				value={ action?.id ?? '' }
 				onChange={ ( event ) => setChosen( event.target.value ) }
 				options={ [
-					{ value: '', label: __( 'Choose an action', 'store-admin' ) },
+					{ value: '', label: __( 'Choose an action', 'counterdesk-for-woocommerce' ) },
 					...actions.map( ( { id, label } ) => ( { value: id, label } ) ),
 				] }
 			/>
 			<Button disabled={ ! action } onClick={ () => setConfirming( true ) }>
-				{ __( 'Run', 'store-admin' ) }
+				{ __( 'Run', 'counterdesk-for-woocommerce' ) }
 			</Button>
 			<ConfirmDialog
 				open={ confirming && !! action }
-				title={ /* translators: %s: action name */ sprintf( __( 'Run "%s"?', 'store-admin' ), action?.label ?? '' ) }
-				body={ __( 'This action may email the customer or change the order. It may not be possible to undo it.', 'store-admin' ) }
-				confirmLabel={ __( 'Run action', 'store-admin' ) }
+				title={ /* translators: %s: action name */ sprintf( __( 'Run "%s"?', 'counterdesk-for-woocommerce' ), action?.label ?? '' ) }
+				body={ __( 'This action may email the customer or change the order. It may not be possible to undo it.', 'counterdesk-for-woocommerce' ) }
+				confirmLabel={ __( 'Run action', 'counterdesk-for-woocommerce' ) }
 				loading={ run.isPending }
 				onConfirm={ () => action && run.mutate( action.id ) }
 				onCancel={ () => setConfirming( false ) }
@@ -93,7 +93,7 @@ export function OrderExtensions( { orderId }: { orderId: number } ) {
 		<div className="sa-compat-order">
 			{ data.notice && <Notice notice={ data.notice } /> }
 			{ data.actions.length > 0 && (
-				<Card title={ __( 'More actions', 'store-admin' ) }>
+				<Card title={ __( 'More actions', 'counterdesk-for-woocommerce' ) }>
 					<RunAction key={ orderId } orderId={ orderId } actions={ data.actions } />
 				</Card>
 			) }

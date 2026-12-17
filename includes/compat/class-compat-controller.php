@@ -2,13 +2,13 @@
 /**
  * Compatibility report, notices per record and extension order actions.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Compat;
+namespace Counterdesk\Compat;
 
-use StoreAdmin\Api\Controller;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Api\Controller;
+use Counterdesk\Data\Serializer;
 use Throwable;
 use WP_Error;
 use WP_REST_Request;
@@ -91,15 +91,15 @@ final class Compat_Controller extends Controller {
 			return self::not_found();
 		}
 		if ( ! isset( Order_Actions::offered( $order )[ $action ] ) ) {
-			return self::invalid( __( 'This action is not available for this order now.', 'store-admin' ) );
+			return self::invalid( __( 'This action is not available for this order now.', 'counterdesk-for-woocommerce' ) );
 		}
 		try {
 			Order_Actions::run( $order, $action );
 		} catch ( Throwable $e ) {
 			Scanner::log( $e );
 			return new WP_Error(
-				'store_admin_failed',
-				__( 'The plugin behind this action reported an error. Part of it may have been done, so check the order before you try again. Details are in the WooCommerce logs.', 'store-admin' ),
+				'counterdesk_failed',
+				__( 'The plugin behind this action reported an error. Part of it may have been done, so check the order before you try again. Details are in the WooCommerce logs.', 'counterdesk-for-woocommerce' ),
 				array( 'status' => 500 )
 			);
 		}

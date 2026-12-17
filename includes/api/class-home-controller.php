@@ -2,14 +2,14 @@
 /**
  * Home: today's numbers and what needs attention.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Order_Query;
-use StoreAdmin\Data\Product_Query;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Order_Query;
+use Counterdesk\Data\Product_Query;
+use Counterdesk\Data\Serializer;
 
 defined( 'ABSPATH' ) || exit;
 

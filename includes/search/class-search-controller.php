@@ -2,10 +2,10 @@
 /**
  * Global search across orders, products and customers.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Search;
+namespace Counterdesk\Search;
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
 use WC_Order;
@@ -30,7 +30,7 @@ final class Search_Controller {
 
 	public function register_routes(): void {
 		register_rest_route(
-			'store-admin/v1',
+			'counterdesk/v1',
 			'/search',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -52,8 +52,8 @@ final class Search_Controller {
 			return true;
 		}
 		return new WP_Error(
-			'store_admin_forbidden',
-			__( 'You are not allowed to search this store.', 'store-admin' ),
+			'counterdesk_forbidden',
+			__( 'You are not allowed to search this store.', 'counterdesk-for-woocommerce' ),
 			array( 'status' => rest_authorization_required_code() )
 		);
 	}
@@ -62,8 +62,8 @@ final class Search_Controller {
 		$term = mb_substr( trim( (string) $request['q'] ), 0, self::MAX_LENGTH );
 		if ( mb_strlen( $term ) < 2 ) {
 			return new WP_Error(
-				'store_admin_invalid',
-				__( 'Type at least 2 characters to search.', 'store-admin' ),
+				'counterdesk_invalid',
+				__( 'Type at least 2 characters to search.', 'counterdesk-for-woocommerce' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -127,11 +127,10 @@ final class Search_Controller {
 
 		// Numbering plugins keep their number in this meta key. It wins over an order whose id happens to be the same.
 		if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-			$sql = "SELECT order_id FROM {$wpdb->prefix}wc_orders_meta WHERE meta_key = '_order_number' AND meta_value = %s ORDER BY order_id DESC LIMIT %d";
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT order_id FROM {$wpdb->prefix}wc_orders_meta WHERE meta_key = '_order_number' AND meta_value = %s ORDER BY order_id DESC LIMIT %d", $number, self::LIMIT ) );
 		} else {
-			$sql = "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_order_number' AND meta_value = %s ORDER BY post_id DESC LIMIT %d";
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_order_number' AND meta_value = %s ORDER BY post_id DESC LIMIT %d", $number, self::LIMIT ) );
 		}
-		$ids = $wpdb->get_col( $wpdb->prepare( $sql, $number, self::LIMIT ) );
 
 		// 18 digits always fit in a 64-bit integer.
 		if ( ctype_digit( $number ) && strlen( $number ) <= 18 ) {
@@ -191,7 +190,7 @@ final class Search_Controller {
 		return array(
 			'kind'     => 'order',
 			'id'       => $order->get_id(),
-			'title'    => self::text( '#' . $order->get_order_number() . ' ' . ( '' !== $name ? $name : __( 'Guest', 'store-admin' ) ) ),
+			'title'    => self::text( '#' . $order->get_order_number() . ' ' . ( '' !== $name ? $name : __( 'Guest', 'counterdesk-for-woocommerce' ) ) ),
 			'subtitle' => self::join(
 				array( wc_get_order_status_name( $order->get_status() ), $total, $order->get_billing_email() )
 			),
@@ -238,10 +237,10 @@ final class Search_Controller {
 			$hits[ $id ] = array(
 				'kind'     => 'product',
 				'id'       => $id,
-				'title'    => self::text( $row->title ) ?: sprintf( /* translators: %d: product id */ __( 'Product %d', 'store-admin' ), $id ),
+				'title'    => self::text( $row->title ) ?: sprintf( /* translators: %d: product id */ __( 'Product %d', 'counterdesk-for-woocommerce' ), $id ),
 				'subtitle' => self::join(
 					array(
-						$row->sku ? sprintf( /* translators: %s: SKU */ __( 'SKU %s', 'store-admin' ), $row->sku ) : '',
+						$row->sku ? sprintf( /* translators: %s: SKU */ __( 'SKU %s', 'counterdesk-for-woocommerce' ), $row->sku ) : '',
 						$state ? $state->label : '',
 					)
 				),
@@ -282,8 +281,8 @@ final class Search_Controller {
 			$hits[] = array(
 				'kind'     => 'customer',
 				'id'       => (int) $row->customer_id,
-				'title'    => $name ?: ( $email ?: __( 'Guest', 'store-admin' ) ),
-				'subtitle' => self::join( array( $name ? $email : '', $row->user_id ? '' : __( 'Guest', 'store-admin' ) ) ),
+				'title'    => $name ?: ( $email ?: __( 'Guest', 'counterdesk-for-woocommerce' ) ),
+				'subtitle' => self::join( array( $name ? $email : '', $row->user_id ? '' : __( 'Guest', 'counterdesk-for-woocommerce' ) ) ),
 				'path'     => '/customers/' . (int) $row->customer_id,
 				'url'      => null,
 			);

@@ -37,7 +37,7 @@ export function useProductActions() {
 		try {
 			await apiPost( `/products/${ id }/restore`, {} );
 			/* translators: %s: product name. */
-			toast.show( sprintf( __( '%s is back.', 'store-admin' ), name ), { tone: 'success' } );
+			toast.show( sprintf( __( '%s is back.', 'counterdesk-for-woocommerce' ), name ), { tone: 'success' } );
 		} catch ( error ) {
 			toast.show( ( error as Error ).message, { tone: 'error' } );
 		}
@@ -51,7 +51,7 @@ export function useProductActions() {
 				const copy = await apiPost< ProductDetail >( `/products/${ id }/duplicate`, {} );
 				refreshCatalog( client );
 				client.setQueryData( productKey( copy.id ), copy );
-				toast.show( __( 'Copied. This is the new draft.', 'store-admin' ), { tone: 'success' } );
+				toast.show( __( 'Copied. This is the new draft.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 				navigate( `/products/${ copy.id }` );
 			} ),
 		trash: ( id: number, name: string, after?: () => void ) =>
@@ -60,9 +60,9 @@ export function useProductActions() {
 				// Leave the editor first, or it would ask for a product that is in the trash.
 				after?.();
 				/* translators: %s: product name. */
-				toast.show( sprintf( __( '%s moved to trash.', 'store-admin' ), name ), {
+				toast.show( sprintf( __( '%s moved to trash.', 'counterdesk-for-woocommerce' ), name ), {
 					tone: 'success',
-					action: { label: __( 'Undo', 'store-admin' ), onClick: () => void restore( id, name ) },
+					action: { label: __( 'Undo', 'counterdesk-for-woocommerce' ), onClick: () => void restore( id, name ) },
 				} );
 				refreshCatalog( client );
 			} ),

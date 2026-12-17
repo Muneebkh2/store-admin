@@ -1,4 +1,4 @@
-/** Shared API contract for store-admin/v1. Only the Orchestrator edits this file. */
+/** Shared API contract for counterdesk/v1. Only the Orchestrator edits this file. */
 
 /** Money is always a decimal string in store currency, e.g. "12.50". Dates are ISO 8601 UTC ("2026-01-31T10:00:00Z") or null. */
 export type Money = string;
@@ -311,7 +311,7 @@ export interface CompatPlugin {
 	findings: string[]; advice: string;
 }
 export interface CompatReport { plugins: CompatPlugin[]; wooVersion: string; testedWooVersion: string; untested: boolean; scan: { scannedAt: ISODate | null; complete: boolean; url: string } }
-/** Things other plugins add to one record that Store Admin cannot show. */
+/** Things other plugins add to one record that Counterdesk cannot show. */
 export interface ExtensionNotice { plugins: string[]; boxes: string[]; classicUrl: string }
 export interface ExtensionAction { id: string; label: string }
 
@@ -319,7 +319,7 @@ export interface ExtensionAction { id: string; label: string }
 export interface Preferences { openOrdersHere: boolean; openProductsHere: boolean }
 export interface AdminNotice { id: string; tone: 'info' | 'success' | 'warning' | 'error'; text: string; links: { label: string; url: string }[] }
 
-/* ---------- Boot data: window.storeAdmin ---------- */
+/* ---------- Boot data: window.counterdesk ---------- */
 export interface BootData {
 	version: string; storeName: string; userName: string;
 	currency: string; locale: string; timezone: string; // locale is BCP 47
@@ -338,4 +338,4 @@ export interface BootData {
 	storeAddress: string; // plain text, lines split by \n
 	links: { store: string; classicOrders: string; classicProducts: string; coupons: string; analytics: string; settings: string; wordpress: string };
 }
-declare global { interface Window { storeAdmin: BootData } }
+declare global { interface Window { counterdesk: BootData } }

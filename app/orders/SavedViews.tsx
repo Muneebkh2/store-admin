@@ -44,7 +44,7 @@ export function ViewActions( { views, filters }: { views: ReturnType< typeof use
 			setNaming( false );
 			setName( '' );
 			/* translators: %s: name of a saved view. */
-			toast.show( sprintf( __( 'View “%s” saved.', 'store-admin' ), view.name ), { tone: 'success' } );
+			toast.show( sprintf( __( 'View “%s” saved.', 'counterdesk-for-woocommerce' ), view.name ), { tone: 'success' } );
 		},
 	} );
 	const remove = useMutation( {
@@ -52,9 +52,9 @@ export function ViewActions( { views, filters }: { views: ReturnType< typeof use
 		onSuccess: async ( _result, view ) => {
 			await refresh();
 			/* translators: %s: name of a saved view. */
-			toast.show( sprintf( __( 'View “%s” deleted.', 'store-admin' ), view.name ), {
+			toast.show( sprintf( __( 'View “%s” deleted.', 'counterdesk-for-woocommerce' ), view.name ), {
 				action: {
-					label: __( 'Undo', 'store-admin' ),
+					label: __( 'Undo', 'counterdesk-for-woocommerce' ),
 					onClick: () =>
 						save.mutate(
 							{ name: view.name, filters: view.filters },
@@ -81,21 +81,21 @@ export function ViewActions( { views, filters }: { views: ReturnType< typeof use
 		<>
 			{ active ? (
 				<Button variant="ghost" loading={ remove.isPending } onClick={ () => remove.mutate( active ) }>
-					{ __( 'Delete view', 'store-admin' ) }
+					{ __( 'Delete view', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			) : (
 				<Button variant="ghost" onClick={ () => setNaming( true ) }>
-					{ __( 'Save view', 'store-admin' ) }
+					{ __( 'Save view', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			) }
 			<Dialog
 				open={ naming }
-				title={ __( 'Save view', 'store-admin' ) }
+				title={ __( 'Save view', 'counterdesk-for-woocommerce' ) }
 				onClose={ close }
 				footer={
 					<>
 						<Button onClick={ close } disabled={ save.isPending }>
-							{ __( 'Cancel', 'store-admin' ) }
+							{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }
 						</Button>
 						<Button
 							type="submit"
@@ -104,7 +104,7 @@ export function ViewActions( { views, filters }: { views: ReturnType< typeof use
 							loading={ save.isPending }
 							disabled={ ! name.trim() }
 						>
-							{ __( 'Save view', 'store-admin' ) }
+							{ __( 'Save view', 'counterdesk-for-woocommerce' ) }
 						</Button>
 					</>
 				}
@@ -120,7 +120,7 @@ export function ViewActions( { views, filters }: { views: ReturnType< typeof use
 					} }
 				>
 					<TextField
-						label={ __( 'Name', 'store-admin' ) }
+						label={ __( 'Name', 'counterdesk-for-woocommerce' ) }
 						value={ name }
 						maxLength={ 40 }
 						autoComplete="off"
@@ -129,7 +129,7 @@ export function ViewActions( { views, filters }: { views: ReturnType< typeof use
 						onChange={ ( event ) => setName( event.target.value ) }
 					/>
 					<p className="sa-orders-muted">
-						{ __( 'Keeps the current search and filters as a tab. Only you can see it.', 'store-admin' ) }
+						{ __( 'Keeps the current search and filters as a tab. Only you can see it.', 'counterdesk-for-woocommerce' ) }
 					</p>
 				</form>
 			</Dialog>

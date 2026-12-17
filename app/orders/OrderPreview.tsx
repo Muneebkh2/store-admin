@@ -31,7 +31,7 @@ export function OrderPreview( { row, onClose }: { row: OrderRow; onClose: () => 
 							</Button>
 						) }
 						<Link className="sa-orders-link" to={ `/orders/${ row.id }` } state={ { search } }>
-							{ __( 'Open full order', 'store-admin' ) }
+							{ __( 'Open full order', 'counterdesk-for-woocommerce' ) }
 						</Link>
 					</div>
 				}
@@ -43,7 +43,7 @@ export function OrderPreview( { row, onClose }: { row: OrderRow; onClose: () => 
 							tone="danger"
 							actions={
 								<Button size="sm" loading={ query.isFetching } onClick={ () => void query.refetch() }>
-									{ __( 'Try again', 'store-admin' ) }
+									{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 								</Button>
 							}
 						>

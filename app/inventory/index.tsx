@@ -19,32 +19,32 @@ export default function Inventory() {
 	const list = useList< ProductRow >( INVENTORY_LIST, '/inventory', params );
 
 	const columns: Column< ProductRow >[] = [
-		{ id: 'name', header: __( 'Product', 'store-admin' ), render: ( row ) => <ProductCell row={ row } /> },
-		{ id: 'status', header: __( 'Status', 'store-admin' ), hideOnMobile: true, render: ( row ) => <StockBadge product={ row } /> },
+		{ id: 'name', header: __( 'Product', 'counterdesk-for-woocommerce' ), render: ( row ) => <ProductCell row={ row } /> },
+		{ id: 'status', header: __( 'Status', 'counterdesk-for-woocommerce' ), hideOnMobile: true, render: ( row ) => <StockBadge product={ row } /> },
 		{
 			id: 'quantity',
-			header: __( 'Quantity', 'store-admin' ),
+			header: __( 'Quantity', 'counterdesk-for-woocommerce' ),
 			align: 'end',
 			render: ( row ) => <strong>{ row.stockQuantity ?? '—' }</strong>,
 		},
 		{
 			id: 'adjust',
-			header: __( 'Adjust', 'store-admin' ),
-			render: ( row ) => ( row.manageStock ? <AdjustControl row={ row } /> : __( 'Not tracked', 'store-admin' ) ),
+			header: __( 'Adjust', 'counterdesk-for-woocommerce' ),
+			render: ( row ) => ( row.manageStock ? <AdjustControl row={ row } /> : __( 'Not tracked', 'counterdesk-for-woocommerce' ) ),
 		},
 		{
 			id: 'history',
-			header: __( 'History', 'store-admin' ),
+			header: __( 'History', 'counterdesk-for-woocommerce' ),
 			render: ( row ) => (
 				<Button
 					type="button"
 					size="sm"
 					variant="ghost"
 					/* translators: %s: product name. */
-					aria-label={ sprintf( __( 'Stock history of %s', 'store-admin' ), row.name ) }
+					aria-label={ sprintf( __( 'Stock history of %s', 'counterdesk-for-woocommerce' ), row.name ) }
 					onClick={ () => setHistory( row ) }
 				>
-					{ __( 'View', 'store-admin' ) }
+					{ __( 'View', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			),
 		},
@@ -52,18 +52,18 @@ export default function Inventory() {
 
 	return (
 		<Page
-			title={ __( 'Inventory', 'store-admin' ) }
+			title={ __( 'Inventory', 'counterdesk-for-woocommerce' ) }
 			actions={
 				<Button type="button" onClick={ () => setHistory( 'all' ) }>
-					{ __( 'History', 'store-admin' ) }
+					{ __( 'History', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			}
 		>
 			<Tabs
 				tabs={ [
-					{ id: 'all', label: __( 'All', 'store-admin' ) },
-					{ id: 'low', label: __( 'Low stock', 'store-admin' ) },
-					{ id: 'out', label: __( 'Out of stock', 'store-admin' ) },
+					{ id: 'all', label: __( 'All', 'counterdesk-for-woocommerce' ) },
+					{ id: 'low', label: __( 'Low stock', 'counterdesk-for-woocommerce' ) },
+					{ id: 'out', label: __( 'Out of stock', 'counterdesk-for-woocommerce' ) },
 				] }
 				active={ filter }
 				onChange={ ( id: string ) => setFilter( 'filter', id === 'all' ? '' : id ) }
@@ -74,7 +74,7 @@ export default function Inventory() {
 				<SearchField
 					value={ search }
 					onChange={ ( value: string ) => setFilter( 'search', value ) }
-					placeholder={ __( 'Search by name or SKU', 'store-admin' ) }
+					placeholder={ __( 'Search by name or SKU', 'counterdesk-for-woocommerce' ) }
 				/>
 			</div>
 				}
@@ -91,8 +91,8 @@ export default function Inventory() {
 				loadingMore={ list.loadingMore }
 				empty={
 					<EmptyState
-						title={ __( 'Nothing to show', 'store-admin' ) }
-						body={ __( 'Only products with stock tracking turned on appear here.', 'store-admin' ) }
+						title={ __( 'Nothing to show', 'counterdesk-for-woocommerce' ) }
+						body={ __( 'Only products with stock tracking turned on appear here.', 'counterdesk-for-woocommerce' ) }
 					/>
 				}
 			/>
@@ -101,8 +101,8 @@ export default function Inventory() {
 				open={ history !== null }
 				title={
 					history && history !== 'all'
-						? /* translators: %s: product name. */ sprintf( __( 'Stock history: %s', 'store-admin' ), history.name )
-						: __( 'Stock history', 'store-admin' )
+						? /* translators: %s: product name. */ sprintf( __( 'Stock history: %s', 'counterdesk-for-woocommerce' ), history.name )
+						: __( 'Stock history', 'counterdesk-for-woocommerce' )
 				}
 				onClose={ () => setHistory( null ) }
 			>

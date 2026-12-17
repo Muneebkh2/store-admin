@@ -51,8 +51,8 @@ function addressesOf( customer: OrderCustomerHit ): Addresses {
 export function CreateOrder() {
 	if ( ! boot().caps.orders ) {
 		return (
-			<Page title={ __( 'Create order', 'store-admin' ) }>
-				<EmptyState title={ __( 'You do not have access to create orders', 'store-admin' ) } />
+			<Page title={ __( 'Create order', 'counterdesk-for-woocommerce' ) }>
+				<EmptyState title={ __( 'You do not have access to create orders', 'counterdesk-for-woocommerce' ) } />
 			</Page>
 		);
 	}
@@ -108,7 +108,7 @@ function CreateForm() {
 			void client.invalidateQueries( { queryKey: [ 'inventory' ] } );
 			toast.show(
 				/* translators: %s: order number. */
-				sprintf( __( 'Order #%s created.', 'store-admin' ), order.number ),
+				sprintf( __( 'Order #%s created.', 'counterdesk-for-woocommerce' ), order.number ),
 				{ tone: 'success' }
 			);
 			setCreatedId( order.id );
@@ -156,19 +156,19 @@ function CreateForm() {
 
 	return (
 		<Page
-			title={ __( 'Create order', 'store-admin' ) }
-			back={ <Link to="/orders">{ __( 'All orders', 'store-admin' ) }</Link> }
+			title={ __( 'Create order', 'counterdesk-for-woocommerce' ) }
+			back={ <Link to="/orders">{ __( 'All orders', 'counterdesk-for-woocommerce' ) }</Link> }
 		>
 			<form ref={ form } className="sa-orders-stack" noValidate onSubmit={ submit }>
 				{ mutation.error && (
 					<Banner tone="danger">
 						{ errorMessage( mutation.error ) }{ ' ' }
 						{ outcomeUnknown( mutation.error ) &&
-							__( 'The order may still have been created. Check the order list before you try again.', 'store-admin' ) }
+							__( 'The order may still have been created. Check the order list before you try again.', 'counterdesk-for-woocommerce' ) }
 					</Banner>
 				) }
 				<fieldset className="sa-orders-choice sa-orders-stack" disabled={ busy }>
-					<Card title={ __( 'Customer', 'store-admin' ) }>
+					<Card title={ __( 'Customer', 'counterdesk-for-woocommerce' ) }>
 						<div className="sa-orders-stack">
 							{ customer ? (
 								<div className="sa-orders-actions">
@@ -177,16 +177,16 @@ function CreateForm() {
 										<div className="sa-orders-muted">{ customer.email }</div>
 									</div>
 									<Button size="sm" onClick={ clearCustomer }>
-										{ __( 'Remove customer', 'store-admin' ) }
+										{ __( 'Remove customer', 'counterdesk-for-woocommerce' ) }
 									</Button>
 								</div>
 							) : (
 								<>
 									{ boot().caps.customers && (
 										<Lookup< OrderCustomerHit >
-											label={ __( 'Find a customer', 'store-admin' ) }
+											label={ __( 'Find a customer', 'counterdesk-for-woocommerce' ) }
 											path="/order-lookup/customers"
-											placeholder={ __( 'Search by name or email', 'store-admin' ) }
+											placeholder={ __( 'Search by name or email', 'counterdesk-for-woocommerce' ) }
 											itemKey={ ( hit ) => String( hit.userId ) }
 											onPick={ pickCustomer }
 											renderItem={ ( hit ) => (
@@ -199,31 +199,31 @@ function CreateForm() {
 									) }
 									<p className="sa-orders-muted">
 										{ boot().caps.customers
-											? __( 'Leave this empty to create the order for a guest.', 'store-admin' )
-											: __( 'The order is created for a guest.', 'store-admin' ) }
+											? __( 'Leave this empty to create the order for a guest.', 'counterdesk-for-woocommerce' )
+											: __( 'The order is created for a guest.', 'counterdesk-for-woocommerce' ) }
 									</p>
 								</>
 							) }
 							{ customer && typedAddress && (
 								<div>
 									<Button size="sm" onClick={ () => fillFrom( customer ) }>
-										{ __( 'Replace the addresses below with the ones on file', 'store-admin' ) }
+										{ __( 'Replace the addresses below with the ones on file', 'counterdesk-for-woocommerce' ) }
 									</Button>
 								</div>
 							) }
 						</div>
 					</Card>
-					<Card title={ __( 'Items', 'store-admin' ) }>
+					<Card title={ __( 'Items', 'counterdesk-for-woocommerce' ) }>
 						<ItemsEditor
 							value={ items }
 							onChange={ setItems }
 							currency={ boot().currency }
 							problems={ attempted ? itemProblems( items ) : {} }
-							pickerError={ attempted && noProducts ? __( 'Add at least one product', 'store-admin' ) : undefined }
+							pickerError={ attempted && noProducts ? __( 'Add at least one product', 'counterdesk-for-woocommerce' ) : undefined }
 						/>
 					</Card>
 					<div className="sa-orders-halves">
-						<Card title={ __( 'Billing address', 'store-admin' ) }>
+						<Card title={ __( 'Billing address', 'counterdesk-for-woocommerce' ) }>
 							<AddressFields
 								kind="billing"
 								value={ addresses.billing }
@@ -231,14 +231,14 @@ function CreateForm() {
 								onChange={ ( billing ) => setAddresses( { ...addresses, billing } ) }
 							/>
 						</Card>
-						<Card title={ __( 'Shipping address', 'store-admin' ) }>
+						<Card title={ __( 'Shipping address', 'counterdesk-for-woocommerce' ) }>
 							<label className="sa-orders-check">
 								<input
 									type="checkbox"
 									checked={ addresses.together }
 									onChange={ ( event ) => setAddresses( { ...addresses, together: event.target.checked } ) }
 								/>
-								<span>{ __( 'Same as the billing address', 'store-admin' ) }</span>
+								<span>{ __( 'Same as the billing address', 'counterdesk-for-woocommerce' ) }</span>
 							</label>
 							{ ! addresses.together && (
 								<AddressFields
@@ -249,38 +249,38 @@ function CreateForm() {
 							) }
 						</Card>
 					</div>
-					<Card title={ __( 'Status', 'store-admin' ) }>
+					<Card title={ __( 'Status', 'counterdesk-for-woocommerce' ) }>
 						<div className="sa-orders-stack">
 							<MessageField value={ message } onChange={ setMessage } />
 							<SelectField
-								label={ __( 'Order status', 'store-admin' ) }
+								label={ __( 'Order status', 'counterdesk-for-woocommerce' ) }
 								value={ status }
 								options={ STATUSES.map( ( slug ) => ( { value: slug, label: statusLabel( slug ) } ) ) }
 								onChange={ ( event ) => setStatus( event.target.value as OrderCreate[ 'status' ] ) }
 							/>
 							<p className="sa-orders-muted">
 								{ status === 'pending'
-									? __( 'The customer is not emailed. No payment is taken here.', 'store-admin' )
-									: __( 'This status may email the customer. No payment is taken here.', 'store-admin' ) }
+									? __( 'The customer is not emailed. No payment is taken here.', 'counterdesk-for-woocommerce' )
+									: __( 'This status may email the customer. No payment is taken here.', 'counterdesk-for-woocommerce' ) }
 							</p>
 						</div>
 					</Card>
 				</fieldset>
 				<div className="sa-orders-savebar">
 					<Button type="submit" variant="primary" loading={ busy }>
-						{ __( 'Create order', 'store-admin' ) }
+						{ __( 'Create order', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</div>
 			</form>
 			<ConfirmDialog
 				open={ confirming }
-				title={ __( 'Create this order?', 'store-admin' ) }
+				title={ __( 'Create this order?', 'counterdesk-for-woocommerce' ) }
 				body={ sprintf(
 					/* translators: %s: order status. */
-					__( 'It starts as %s, and the customer may be emailed about it.', 'store-admin' ),
+					__( 'It starts as %s, and the customer may be emailed about it.', 'counterdesk-for-woocommerce' ),
 					statusLabel( status )
 				) }
-				confirmLabel={ __( 'Create order', 'store-admin' ) }
+				confirmLabel={ __( 'Create order', 'counterdesk-for-woocommerce' ) }
 				loading={ mutation.isPending }
 				onConfirm={ () => {
 					if ( ! mutation.isPending ) {

@@ -36,31 +36,31 @@ function screens(): Item[] {
 	const external = ( key: string, title: string, url: string ): Item => ( {
 		key,
 		title,
-		subtitle: __( 'Opens in WooCommerce', 'store-admin' ),
+		subtitle: __( 'Opens in WooCommerce', 'counterdesk-for-woocommerce' ),
 		path: null,
 		url,
 	} );
 	return [
-		internal( 'home', __( 'Home', 'store-admin' ), '/' ),
-		...( caps.orders ? [ internal( 'orders', __( 'Orders', 'store-admin' ), '/orders' ) ] : [] ),
+		internal( 'home', __( 'Home', 'counterdesk-for-woocommerce' ), '/' ),
+		...( caps.orders ? [ internal( 'orders', __( 'Orders', 'counterdesk-for-woocommerce' ), '/orders' ) ] : [] ),
 		...( caps.products
 			? [
-					internal( 'products', __( 'Products', 'store-admin' ), '/products' ),
-					internal( 'inventory', __( 'Inventory', 'store-admin' ), '/inventory' ),
+					internal( 'products', __( 'Products', 'counterdesk-for-woocommerce' ), '/products' ),
+					internal( 'inventory', __( 'Inventory', 'counterdesk-for-woocommerce' ), '/inventory' ),
 			  ]
 			: [] ),
-		...( caps.customers ? [ internal( 'customers', __( 'Customers', 'store-admin' ), '/customers' ) ] : [] ),
-		external( 'discounts', __( 'Discounts', 'store-admin' ), links.coupons ),
-		external( 'analytics', __( 'Analytics', 'store-admin' ), links.analytics ),
-		external( 'settings', __( 'Settings', 'store-admin' ), links.settings ),
+		...( caps.customers ? [ internal( 'customers', __( 'Customers', 'counterdesk-for-woocommerce' ), '/customers' ) ] : [] ),
+		external( 'discounts', __( 'Discounts', 'counterdesk-for-woocommerce' ), links.coupons ),
+		external( 'analytics', __( 'Analytics', 'counterdesk-for-woocommerce' ), links.analytics ),
+		external( 'settings', __( 'Settings', 'counterdesk-for-woocommerce' ), links.settings ),
 	];
 }
 
 function hitGroups( hits: SearchHit[] ): Group[] {
 	const labels: [ SearchHit[ 'kind' ], string ][] = [
-		[ 'order', __( 'Orders', 'store-admin' ) ],
-		[ 'product', __( 'Products', 'store-admin' ) ],
-		[ 'customer', __( 'Customers', 'store-admin' ) ],
+		[ 'order', __( 'Orders', 'counterdesk-for-woocommerce' ) ],
+		[ 'product', __( 'Products', 'counterdesk-for-woocommerce' ) ],
+		[ 'customer', __( 'Customers', 'counterdesk-for-woocommerce' ) ],
 	];
 	return labels.map( ( [ kind, label ] ) => ( {
 		id: kind,
@@ -114,7 +114,7 @@ function Palette( { onClose }: { onClose: () => void } ) {
 	const groups = useMemo( () => {
 		const needle = term.toLocaleLowerCase();
 		const matching = screens().filter( ( item ) => item.title.toLocaleLowerCase().includes( needle ) );
-		return [ { id: 'screens', label: __( 'Go to', 'store-admin' ), items: matching }, ...hitGroups( hits ?? [] ) ].filter(
+		return [ { id: 'screens', label: __( 'Go to', 'counterdesk-for-woocommerce' ), items: matching }, ...hitGroups( hits ?? [] ) ].filter(
 			( group ) => group.items.length > 0
 		);
 	}, [ term, hits ] );
@@ -191,16 +191,16 @@ function Palette( { onClose }: { onClose: () => void } ) {
 
 	let status = '';
 	if ( loading ) {
-		status = __( 'Searching…', 'store-admin' );
+		status = __( 'Searching…', 'counterdesk-for-woocommerce' );
 	} else if ( ! error && term && ! items.length ) {
 		status = searching
-			? /* translators: %s: search text */ sprintf( __( 'No results for “%s”.', 'store-admin' ), term )
-			: __( 'Type at least 2 characters to search.', 'store-admin' );
+			? /* translators: %s: search text */ sprintf( __( 'No results for “%s”.', 'counterdesk-for-woocommerce' ), term )
+			: __( 'Type at least 2 characters to search.', 'counterdesk-for-woocommerce' );
 	}
 	const count =
 		settled && hits && items.length
 			? /* translators: %d: number of results */
-			  sprintf( _n( '%d result', '%d results', items.length, 'store-admin' ), items.length )
+			  sprintf( _n( '%d result', '%d results', items.length, 'counterdesk-for-woocommerce' ), items.length )
 			: '';
 
 	return (
@@ -217,7 +217,7 @@ function Palette( { onClose }: { onClose: () => void } ) {
 				className="sa-palette"
 				role="dialog"
 				aria-modal="true"
-				aria-label={ __( 'Search the store', 'store-admin' ) }
+				aria-label={ __( 'Search the store', 'counterdesk-for-woocommerce' ) }
 				onKeyDown={ onDialogKeyDown }
 			>
 				<div className="sa-palette-head">
@@ -226,7 +226,7 @@ function Palette( { onClose }: { onClose: () => void } ) {
 						className="sa-palette-input"
 						type="text"
 						role="combobox"
-						aria-label={ __( 'Search orders, products and customers', 'store-admin' ) }
+						aria-label={ __( 'Search orders, products and customers', 'counterdesk-for-woocommerce' ) }
 						aria-autocomplete="list"
 						aria-haspopup="listbox"
 						aria-expanded={ items.length > 0 }
@@ -235,7 +235,7 @@ function Palette( { onClose }: { onClose: () => void } ) {
 						autoComplete="off"
 						spellCheck={ false }
 						maxLength={ 100 }
-						placeholder={ __( 'Search orders, products, customers…', 'store-admin' ) }
+						placeholder={ __( 'Search orders, products, customers…', 'counterdesk-for-woocommerce' ) }
 						value={ value }
 						onChange={ ( event ) => {
 							setValue( event.target.value );
@@ -244,14 +244,14 @@ function Palette( { onClose }: { onClose: () => void } ) {
 						onKeyDown={ onInputKeyDown }
 					/>
 					<button type="button" className="sa-palette-button" onClick={ onClose }>
-						{ __( 'Close', 'store-admin' ) }
+						{ __( 'Close', 'counterdesk-for-woocommerce' ) }
 					</button>
 				</div>
 				<div className="sa-palette-body">
 					<div
 						id={ listId }
 						role="listbox"
-						aria-label={ __( 'Results', 'store-admin' ) }
+						aria-label={ __( 'Results', 'counterdesk-for-woocommerce' ) }
 						aria-busy={ loading }
 						hidden={ ! items.length }
 					>
@@ -293,7 +293,7 @@ function Palette( { onClose }: { onClose: () => void } ) {
 									void query.refetch();
 								} }
 							>
-								{ __( 'Try again', 'store-admin' ) }
+								{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 							</button>
 						</div>
 					) }

@@ -2,13 +2,13 @@
 /**
  * Refunds on one order.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Refunds;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Refunds;
+use Counterdesk\Data\Serializer;
 use WP_Error;
 use WP_REST_Request;
 
@@ -84,7 +84,7 @@ final class Refunds_Controller extends Controller {
 		$out = array();
 		foreach ( $request['items'] as $item ) {
 			if ( isset( $out[ (int) $item['id'] ] ) ) {
-				return self::invalid( __( 'Each item can be listed once.', 'store-admin' ) );
+				return self::invalid( __( 'Each item can be listed once.', 'counterdesk-for-woocommerce' ) );
 			}
 			$out[ (int) $item['id'] ] = (float) $item['quantity'];
 		}
@@ -103,7 +103,7 @@ final class Refunds_Controller extends Controller {
 
 	public function create( WP_REST_Request $request ): array|WP_Error {
 		// Also keeps item edits, shipments and status changes out while money moves.
-		return \StoreAdmin\Data\Order_Editor::locked( (int) $request['id'], fn(): array|WP_Error => $this->create_locked( $request ) );
+		return \Counterdesk\Data\Order_Editor::locked( (int) $request['id'], fn(): array|WP_Error => $this->create_locked( $request ) );
 	}
 
 	private function create_locked( WP_REST_Request $request ): array|WP_Error {
@@ -120,15 +120,15 @@ final class Refunds_Controller extends Controller {
 		}
 		$info = Refunds::info( $order );
 		if ( ! $info['allowed'] ) {
-			return self::invalid( __( 'This order has nothing to refund.', 'store-admin' ) );
+			return self::invalid( __( 'This order has nothing to refund.', 'counterdesk-for-woocommerce' ) );
 		}
 
 		$amount = Serializer::money( $request['amount'] );
 		if ( (float) $amount !== (float) $request['amount'] ) {
-			return self::invalid( __( 'The amount has too many decimals.', 'store-admin' ) );
+			return self::invalid( __( 'The amount has too many decimals.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( (float) $amount <= 0 || (float) $amount > (float) $info['remaining'] ) {
-			return self::invalid( __( 'The amount must be more than zero and no more than is left to refund.', 'store-admin' ) );
+			return self::invalid( __( 'The amount must be more than zero and no more than is left to refund.', 'counterdesk-for-woocommerce' ) );
 		}
 		$selection = self::selection( $request );
 		if ( is_wp_error( $selection ) ) {

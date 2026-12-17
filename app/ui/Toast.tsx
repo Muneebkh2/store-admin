@@ -54,7 +54,7 @@ function Toast( { item, onDismiss }: { item: ToastItem; onDismiss: ( id: number 
 				type="button"
 				className="sa-toast__close"
 				onClick={ () => onDismiss( item.id ) }
-				aria-label={ __( 'Dismiss', 'store-admin' ) }
+				aria-label={ __( 'Dismiss', 'counterdesk-for-woocommerce' ) }
 			>
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<path d="m6 6 8 8M14 6l-8 8" />

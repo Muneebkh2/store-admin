@@ -47,21 +47,21 @@ function PriceEditor( { row, onClose }: { row: ProductRow; onClose: () => void }
 		if ( busy.current || conflict ) {
 			return;
 		}
-		const invalid = __( 'Enter a price such as 12.50, without thousands separators.', 'store-admin' );
+		const invalid = __( 'Enter a price such as 12.50, without thousands separators.', 'counterdesk-for-woocommerce' );
 		const regularChanged = regular.trim() !== base.regularPrice;
 		const saleChanged = sale.trim() !== base.salePrice;
 		const nextRegular = regularChanged ? normalisePrice( regular ) : base.regularPrice;
 		const nextSale = saleChanged && sale.trim() ? normalisePrice( sale ) : sale.trim();
 		const found: typeof errors = {};
 		if ( nextRegular === null ) {
-			found.regular = regular.trim() ? invalid : __( 'Enter a regular price.', 'store-admin' );
+			found.regular = regular.trim() ? invalid : __( 'Enter a regular price.', 'counterdesk-for-woocommerce' );
 		}
 		if ( nextSale === null ) {
 			found.sale = invalid;
 		} else if ( nextSale && nextRegular === '' ) {
-			found.regular = __( 'Enter a regular price.', 'store-admin' );
+			found.regular = __( 'Enter a regular price.', 'counterdesk-for-woocommerce' );
 		} else if ( nextSale && nextRegular && comparePrices( nextSale, nextRegular ) >= 0 ) {
-			found.sale = __( 'The sale price must be lower than the regular price.', 'store-admin' );
+			found.sale = __( 'The sale price must be lower than the regular price.', 'counterdesk-for-woocommerce' );
 		}
 		setErrors( found );
 		if ( nextRegular === null || nextSale === null || found.regular || found.sale ) {
@@ -84,7 +84,7 @@ function PriceEditor( { row, onClose }: { row: ProductRow; onClose: () => void }
 			const fresh = await apiPost< ProductRow >( `/products/${ row.id }`, body );
 			replaceCachedRow( client, fresh );
 			refreshCatalog( client );
-			toast.show( __( 'Price saved.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Price saved.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 			onClose();
 		} catch ( error ) {
 			if ( error instanceof ApiError && error.status === 409 ) {
@@ -128,7 +128,7 @@ function PriceEditor( { row, onClose }: { row: ProductRow; onClose: () => void }
 				}
 			} }
 			/* translators: %s: product name. */
-			aria-label={ sprintf( __( 'Edit price of %s', 'store-admin' ), row.name ) }
+			aria-label={ sprintf( __( 'Edit price of %s', 'counterdesk-for-woocommerce' ), row.name ) }
 			style={ { display: 'grid', gap: 8, minInlineSize: 200, textAlign: 'start' } }
 		>
 			{ conflict && (
@@ -136,22 +136,22 @@ function PriceEditor( { row, onClose }: { row: ProductRow; onClose: () => void }
 					tone="warning"
 					actions={
 						<Button type="button" size="sm" onClick={ reload }>
-							{ __( 'Reload', 'store-admin' ) }
+							{ __( 'Reload', 'counterdesk-for-woocommerce' ) }
 						</Button>
 					}
 				>
-					{ __( 'Changed by someone else since you opened it.', 'store-admin' ) }
+					{ __( 'Changed by someone else since you opened it.', 'counterdesk-for-woocommerce' ) }
 					{ conflict.fresh && (
 						<>
 							{ ' ' }
-							{ __( 'Current price:', 'store-admin' ) } <PriceText row={ conflict.fresh } />
+							{ __( 'Current price:', 'counterdesk-for-woocommerce' ) } <PriceText row={ conflict.fresh } />
 						</>
 					) }
 				</Banner>
 			) }
 			<TextField
 				prefix={ currencySign() }
-				label={ __( 'Regular price', 'store-admin' ) }
+				label={ __( 'Regular price', 'counterdesk-for-woocommerce' ) }
 				inputMode="decimal"
 				autoComplete="off"
 				value={ regular }
@@ -161,7 +161,7 @@ function PriceEditor( { row, onClose }: { row: ProductRow; onClose: () => void }
 			/>
 			<TextField
 				prefix={ currencySign() }
-				label={ __( 'Sale price', 'store-admin' ) }
+				label={ __( 'Sale price', 'counterdesk-for-woocommerce' ) }
 				inputMode="decimal"
 				autoComplete="off"
 				value={ sale }
@@ -171,10 +171,10 @@ function PriceEditor( { row, onClose }: { row: ProductRow; onClose: () => void }
 			/>
 			<div style={ { display: 'flex', gap: 8 } }>
 				<Button type="submit" size="sm" variant="primary" loading={ saving } aria-disabled={ !! conflict || undefined }>
-					{ __( 'Save', 'store-admin' ) }
+					{ __( 'Save', 'counterdesk-for-woocommerce' ) }
 				</Button>
 				<Button type="button" size="sm" variant="ghost" disabled={ saving } onClick={ onClose }>
-					{ __( 'Cancel', 'store-admin' ) }
+					{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			</div>
 		</form>
@@ -211,12 +211,12 @@ export function PriceCell( { row }: { row: ProductRow } ) {
 					type="button"
 					size="sm"
 					variant="ghost"
-					title={ __( 'Edit price', 'store-admin' ) }
+					title={ __( 'Edit price', 'counterdesk-for-woocommerce' ) }
 					aria-label={ sprintf(
 						/* translators: 1: product name, 2: current price. */
-						__( 'Edit price of %1$s, now %2$s', 'store-admin' ),
+						__( 'Edit price of %1$s, now %2$s', 'counterdesk-for-woocommerce' ),
 						row.name,
-						row.price ? money( row.price ) : __( 'not set', 'store-admin' )
+						row.price ? money( row.price ) : __( 'not set', 'counterdesk-for-woocommerce' )
 					) }
 					onClick={ () => setOpen( true ) }
 				>

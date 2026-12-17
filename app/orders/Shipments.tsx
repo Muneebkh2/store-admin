@@ -59,7 +59,7 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 		mutationFn: ( shipment: Shipment ) => apiDelete< ShipmentInfo >( `/orders/${ order.id }/shipments/${ shipment.id }` ),
 		onSuccess: async ( fresh ) => {
 			await changed( fresh );
-			toast.show( __( 'Shipment deleted.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Shipment deleted.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 		},
 		onError: ( error ) => {
 			toast.show( errorMessage( error ), { tone: 'error' } );
@@ -71,7 +71,7 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 		mutationFn: () => apiPost< { enabled: true } >( '/shipments/enable', {} ),
 		onSuccess: async () => {
 			await query.refetch();
-			toast.show( __( 'Shipment tracking is on.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Shipment tracking is on.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 		},
 		onError: ( error ) => toast.show( errorMessage( error ), { tone: 'error' } ),
 		onSettled: () => setEnabling( false ),
@@ -79,22 +79,22 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 
 	if ( ! info && query.error instanceof ApiError && query.error.status === 403 ) {
 		return (
-			<Card title={ __( 'Shipping', 'store-admin' ) }>
+			<Card title={ __( 'Shipping', 'counterdesk-for-woocommerce' ) }>
 				<p className="sa-orders-muted">
-					{ __( 'WooCommerce lets only store managers see and change shipments.', 'store-admin' ) }
+					{ __( 'WooCommerce lets only store managers see and change shipments.', 'counterdesk-for-woocommerce' ) }
 				</p>
 			</Card>
 		);
 	}
 	if ( ! info ) {
 		return (
-			<Card title={ __( 'Shipping', 'store-admin' ) }>
+			<Card title={ __( 'Shipping', 'counterdesk-for-woocommerce' ) }>
 				{ query.error ? (
 					<Banner
 						tone="danger"
 						actions={
 							<Button size="sm" loading={ query.isFetching } onClick={ () => void query.refetch() }>
-								{ __( 'Try again', 'store-admin' ) }
+								{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
@@ -118,25 +118,25 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 
 	if ( ! info.enabled ) {
 		return (
-			<Card title={ __( 'Shipping', 'store-admin' ) }>
+			<Card title={ __( 'Shipping', 'counterdesk-for-woocommerce' ) }>
 				<div className="sa-orders-stack">
 					<p>
-						{ __( 'WooCommerce’s shipment tracking is turned off, so shipments cannot be recorded here.', 'store-admin' ) }
+						{ __( 'WooCommerce’s shipment tracking is turned off, so shipments cannot be recorded here.', 'counterdesk-for-woocommerce' ) }
 					</p>
 					{ info.canEnable && (
 						<div>
-							<Button onClick={ () => setEnabling( true ) }>{ __( 'Turn on shipment tracking', 'store-admin' ) }</Button>
+							<Button onClick={ () => setEnabling( true ) }>{ __( 'Turn on shipment tracking', 'counterdesk-for-woocommerce' ) }</Button>
 						</div>
 					) }
 				</div>
 				<ConfirmDialog
 					open={ enabling }
-					title={ __( 'Turn on shipment tracking?', 'store-admin' ) }
+					title={ __( 'Turn on shipment tracking?', 'counterdesk-for-woocommerce' ) }
 					body={ __(
 						'This turns on the shipments feature of WooCommerce for the whole store and everyone who works in it.',
-						'store-admin'
+						'counterdesk-for-woocommerce'
 					) }
-					confirmLabel={ __( 'Turn on', 'store-admin' ) }
+					confirmLabel={ __( 'Turn on', 'counterdesk-for-woocommerce' ) }
 					loading={ enable.isPending }
 					onConfirm={ () => {
 						if ( ! enable.isPending ) {
@@ -151,11 +151,11 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 
 	return (
 		<Card
-			title={ __( 'Shipping', 'store-admin' ) }
+			title={ __( 'Shipping', 'counterdesk-for-woocommerce' ) }
 			actions={
 				canShip( order, info ) && (
 					<Button size="sm" disabled={ disabled } onClick={ onShip }>
-						{ __( 'Mark as shipped', 'store-admin' ) }
+						{ __( 'Mark as shipped', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				)
 			}
@@ -163,7 +163,7 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 			<div className="sa-orders-stack">
 				{ remaining.length > 0 ? (
 					<div>
-						<h3 className="sa-orders-subhead">{ __( 'Still to ship', 'store-admin' ) }</h3>
+						<h3 className="sa-orders-subhead">{ __( 'Still to ship', 'counterdesk-for-woocommerce' ) }</h3>
 						<ul className="sa-orders-plain">
 							{ remaining.map( ( item ) => (
 								<li key={ item.itemId }>
@@ -174,7 +174,7 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 						</ul>
 					</div>
 				) : (
-					! closed && <p className="sa-orders-muted">{ __( 'Everything has been shipped.', 'store-admin' ) }</p>
+					! closed && <p className="sa-orders-muted">{ __( 'Everything has been shipped.', 'counterdesk-for-woocommerce' ) }</p>
 				) }
 				{ info.shipments.map( ( shipment ) => (
 					<ShipmentEntry
@@ -189,12 +189,12 @@ export function ShipmentsCard( { order, query, disabled, onShip }: CardProps ) {
 			<ConfirmDialog
 				open={ deleting !== null }
 				danger
-				title={ __( 'Delete this shipment?', 'store-admin' ) }
+				title={ __( 'Delete this shipment?', 'counterdesk-for-woocommerce' ) }
 				body={ __(
 					'Its items go back to “Still to ship” and the tracking details are lost. The order status does not change.',
-					'store-admin'
+					'counterdesk-for-woocommerce'
 				) }
-				confirmLabel={ __( 'Delete shipment', 'store-admin' ) }
+				confirmLabel={ __( 'Delete shipment', 'counterdesk-for-woocommerce' ) }
 				loading={ removal.isPending }
 				onConfirm={ () => {
 					if ( deleting && ! removal.isPending ) {
@@ -217,21 +217,21 @@ interface EntryProps {
 
 function ShipmentEntry( { shipment, disabled, onEdit, onDelete }: EntryProps ) {
 	const link = webUrl( shipment.trackingUrl );
-	const number = shipment.trackingNumber || ( link ? __( 'Track shipment', 'store-admin' ) : '' );
+	const number = shipment.trackingNumber || ( link ? __( 'Track shipment', 'counterdesk-for-woocommerce' ) : '' );
 	return (
 		<section className="sa-orders-shipment">
 			<div className="sa-orders-meta">
 				<span className="sa-orders-strong">
-					{ shipment.providerName || shipment.provider || __( 'No carrier given', 'store-admin' ) }
+					{ shipment.providerName || shipment.provider || __( 'No carrier given', 'counterdesk-for-woocommerce' ) }
 				</span>
-				{ ! shipment.shipped && <Badge tone="warning">{ __( 'Not sent yet', 'store-admin' ) }</Badge> }
+				{ ! shipment.shipped && <Badge tone="warning">{ __( 'Not sent yet', 'counterdesk-for-woocommerce' ) }</Badge> }
 			</div>
 			{ number && (
 				<div className="sa-orders-wrap">
 					{ link ? (
 						<a href={ link } target="_blank" rel="noopener noreferrer">
 							{ number }
-							<span className="sa-sr-only"> { __( '(opens in a new tab)', 'store-admin' ) }</span>
+							<span className="sa-sr-only"> { __( '(opens in a new tab)', 'counterdesk-for-woocommerce' ) }</span>
 						</a>
 					) : (
 						number
@@ -248,10 +248,10 @@ function ShipmentEntry( { shipment, disabled, onEdit, onDelete }: EntryProps ) {
 			<div className="sa-orders-muted">{ dateTime( shipment.dateShipped ?? shipment.dateUpdated ) }</div>
 			<div className="sa-orders-actions">
 				<Button size="sm" variant="ghost" disabled={ disabled } onClick={ onEdit }>
-					{ __( 'Edit', 'store-admin' ) }
+					{ __( 'Edit', 'counterdesk-for-woocommerce' ) }
 				</Button>
 				<Button size="sm" variant="ghost" disabled={ disabled } onClick={ onDelete }>
-					{ __( 'Delete', 'store-admin' ) }
+					{ __( 'Delete', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			</div>
 		</section>
@@ -277,7 +277,7 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 	const [ provider, setProvider ] = useState( shipment?.provider ?? '' );
 	const [ carrier, setCarrier ] = useState( () => {
 		if ( shipment?.provider === OTHER ) {
-			return __( 'Other', 'store-admin' );
+			return __( 'Other', 'counterdesk-for-woocommerce' );
 		}
 		return shipment ? shipment.providerName || shipment.provider : '';
 	} );
@@ -339,11 +339,11 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 		retry: false,
 		onSuccess: async ( fresh, body ) => {
 			await changed( fresh );
-			let text = __( 'Marked as shipped.', 'store-admin' );
+			let text = __( 'Marked as shipped.', 'counterdesk-for-woocommerce' );
 			if ( shipment ) {
-				text = __( 'Shipment saved.', 'store-admin' );
+				text = __( 'Shipment saved.', 'counterdesk-for-woocommerce' );
 			} else if ( body.completeOrder ) {
-				text = __( 'Marked as shipped and completed.', 'store-admin' );
+				text = __( 'Marked as shipped and completed.', 'counterdesk-for-woocommerce' );
 			}
 			toast.show( text, { tone: 'success' } );
 			onClose();
@@ -358,7 +358,7 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 				outcomeUnknown( failure )
 					? `${ errorMessage( failure ) } ${ __(
 							'The shipment may still have been saved. Close this panel and check before you try again.',
-							'store-admin'
+							'counterdesk-for-woocommerce'
 					  ) }`
 					: errorMessage( failure )
 			);
@@ -424,19 +424,19 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 
 	const known = [
 		...info.providers.filter( ( item ) => item.id !== OTHER ),
-		{ id: OTHER, name: __( 'Other', 'store-admin' ) },
+		{ id: OTHER, name: __( 'Other', 'counterdesk-for-woocommerce' ) },
 	];
 	const search = typing ? carrier.trim().toLowerCase() : '';
 	const matches = known.filter( ( item ) => item.id === OTHER || item.name.toLowerCase().includes( search ) );
 	let completeHint = '';
 	if ( alreadyCompleted ) {
-		completeHint = __( 'This order is already completed.', 'store-admin' );
+		completeHint = __( 'This order is already completed.', 'counterdesk-for-woocommerce' );
 	} else if ( ! everything ) {
-		completeHint = __( 'Only possible when everything that is left is being shipped.', 'store-admin' );
+		completeHint = __( 'Only possible when everything that is left is being shipped.', 'counterdesk-for-woocommerce' );
 	} else if ( draftLeft ) {
-		completeHint = __( 'Another shipment on this order has not been sent yet.', 'store-admin' );
+		completeHint = __( 'Another shipment on this order has not been sent yet.', 'counterdesk-for-woocommerce' );
 	} else if ( statusSendsEmail( 'completed' ) ) {
-		completeHint = __( 'The customer may also get the order completed email.', 'store-admin' );
+		completeHint = __( 'The customer may also get the order completed email.', 'counterdesk-for-woocommerce' );
 	}
 
 	return (
@@ -444,18 +444,18 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 			open
 			title={
 				shipment
-					? __( 'Edit shipment', 'store-admin' )
+					? __( 'Edit shipment', 'counterdesk-for-woocommerce' )
 					: /* translators: %s: order title, such as "Order #12". */
-					  sprintf( __( 'Ship: %s', 'store-admin' ), orderTitle( order.number ) )
+					  sprintf( __( 'Ship: %s', 'counterdesk-for-woocommerce' ), orderTitle( order.number ) )
 			}
 			onClose={ close }
 			footer={
 				<>
 					<Button onClick={ close } disabled={ mutation.isPending }>
-						{ __( 'Cancel', 'store-admin' ) }
+						{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }
 					</Button>
 					<Button variant="primary" loading={ mutation.isPending } disabled={ conflict || reloading } onClick={ submit }>
-						{ shipment ? __( 'Save shipment', 'store-admin' ) : __( 'Mark as shipped', 'store-admin' ) }
+						{ shipment ? __( 'Save shipment', 'counterdesk-for-woocommerce' ) : __( 'Mark as shipped', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</>
 			}
@@ -467,13 +467,13 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 						tone="warning"
 						actions={
 							<Button size="sm" loading={ reloading } onClick={ () => void reload() }>
-								{ __( 'Reload', 'store-admin' ) }
+								{ __( 'Reload', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
 						{ __(
 							'Changed by someone else since you opened it. Reloading updates the items and keeps the tracking details you typed.',
-							'store-admin'
+							'counterdesk-for-woocommerce'
 						) }
 					</Banner>
 				) }
@@ -499,7 +499,7 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 										<div>{ item.name }</div>
 										<div className="sa-orders-muted">
 											{ /* translators: %s: quantity. */ }
-											{ sprintf( __( '%s left to ship', 'store-admin' ), String( item.quantity ) ) }
+											{ sprintf( __( '%s left to ship', 'counterdesk-for-woocommerce' ), String( item.quantity ) ) }
 										</div>
 									</div>
 									<div className="sa-orders-qty">
@@ -510,7 +510,7 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 											step={ Number.isInteger( item.quantity ) ? 1 : 'any' }
 											label={
 												<>
-													{ __( 'Quantity', 'store-admin' ) }
+													{ __( 'Quantity', 'counterdesk-for-woocommerce' ) }
 													<span className="sa-sr-only">{ `: ${ item.name }` }</span>
 												</>
 											}
@@ -520,7 +520,7 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 												quantityOk( item )
 													? undefined
 													: /* translators: %s: highest quantity. */
-													  sprintf( __( '0 to %s', 'store-admin' ), String( item.quantity ) )
+													  sprintf( __( '0 to %s', 'counterdesk-for-woocommerce' ), String( item.quantity ) )
 											}
 											onFocus={ ( event ) => event.target.select() }
 											onChange={ ( event ) =>
@@ -533,14 +533,14 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 						</ul>
 						{ attempted && ! badQuantity && items.length === 0 && (
 							<p className="sa-field__error" role="alert">
-								{ __( 'Choose at least one item to ship', 'store-admin' ) }
+								{ __( 'Choose at least one item to ship', 'counterdesk-for-woocommerce' ) }
 							</p>
 						) }
 					</div>
 				) }
 				<Combobox< ShippingProvider >
-					label={ __( 'Carrier (optional)', 'store-admin' ) }
-					placeholder={ __( 'Search carriers', 'store-admin' ) }
+					label={ __( 'Carrier (optional)', 'counterdesk-for-woocommerce' ) }
+					placeholder={ __( 'Search carriers', 'counterdesk-for-woocommerce' ) }
 					text={ carrier }
 					disabled={ busy }
 					openOnFocus
@@ -553,7 +553,7 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 					items={ matches }
 					itemKey={ ( item ) => item.id }
 					renderItem={ ( item ) => item.name }
-					error={ attempted && badCarrier ? __( 'Choose a carrier from the list, or Other', 'store-admin' ) : undefined }
+					error={ attempted && badCarrier ? __( 'Choose a carrier from the list, or Other', 'counterdesk-for-woocommerce' ) : undefined }
 					onPick={ ( item ) => {
 						chooseProvider( item.id );
 						setCarrier( item.name );
@@ -562,17 +562,17 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 				/>
 				{ provider === OTHER && (
 					<TextField
-						label={ __( 'Carrier name', 'store-admin' ) }
+						label={ __( 'Carrier name', 'counterdesk-for-woocommerce' ) }
 						autoComplete="off"
 						maxLength={ 200 }
 						disabled={ busy }
 						value={ otherName }
-						error={ attempted && badOther ? __( 'Enter the name of the carrier', 'store-admin' ) : undefined }
+						error={ attempted && badOther ? __( 'Enter the name of the carrier', 'counterdesk-for-woocommerce' ) : undefined }
 						onChange={ ( event ) => setOtherName( event.target.value ) }
 					/>
 				) }
 				<TextField
-					label={ __( 'Tracking number', 'store-admin' ) }
+					label={ __( 'Tracking number', 'counterdesk-for-woocommerce' ) }
 					autoComplete="off"
 					disabled={ busy }
 					value={ number }
@@ -583,12 +583,12 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 				/>
 				<TextField
 					type="url"
-					label={ __( 'Tracking link (optional, filled in for carriers that have one)', 'store-admin' ) }
+					label={ __( 'Tracking link (optional, filled in for carriers that have one)', 'counterdesk-for-woocommerce' ) }
 					placeholder="https://"
 					autoComplete="off"
 					disabled={ busy }
 					value={ url }
-					error={ attempted && badUrl ? __( 'Enter a link that starts with https://', 'store-admin' ) : undefined }
+					error={ attempted && badUrl ? __( 'Enter a link that starts with https://', 'counterdesk-for-woocommerce' ) : undefined }
 					onChange={ ( event ) => setUrl( event.target.value ) }
 				/>
 				<div>
@@ -600,12 +600,12 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 							onChange={ ( event ) => setNotify( event.target.checked ) }
 						/>
 						<span>
-							{ __( 'Email tracking to the customer', 'store-admin' ) }
+							{ __( 'Email tracking to the customer', 'counterdesk-for-woocommerce' ) }
 							<span className="sa-orders-muted sa-orders-block">
 								{ email
 									? /* translators: %s: customer email address. */
-									  sprintf( __( 'Sends an email to %s as soon as you save.', 'store-admin' ), email )
-									: __( 'This order has no email address.', 'store-admin' ) }
+									  sprintf( __( 'Sends an email to %s as soon as you save.', 'counterdesk-for-woocommerce' ), email )
+									: __( 'This order has no email address.', 'counterdesk-for-woocommerce' ) }
 							</span>
 						</span>
 					</label>
@@ -618,7 +618,7 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 								onChange={ ( event ) => setWantsComplete( event.target.checked ) }
 							/>
 							<span>
-								{ __( 'Mark the order completed', 'store-admin' ) }
+								{ __( 'Mark the order completed', 'counterdesk-for-woocommerce' ) }
 								{ completeHint && <span className="sa-orders-muted sa-orders-block">{ completeHint }</span> }
 							</span>
 						</label>
@@ -627,25 +627,25 @@ export function ShipPanel( { order, info, shipment, onClose }: PanelProps ) {
 			</div>
 			<ConfirmDialog
 				open={ leaving }
-				title={ __( 'Discard the tracking details?', 'store-admin' ) }
-				body={ __( 'What you typed has not been saved.', 'store-admin' ) }
-				confirmLabel={ __( 'Discard', 'store-admin' ) }
+				title={ __( 'Discard the tracking details?', 'counterdesk-for-woocommerce' ) }
+				body={ __( 'What you typed has not been saved.', 'counterdesk-for-woocommerce' ) }
+				confirmLabel={ __( 'Discard', 'counterdesk-for-woocommerce' ) }
 				onConfirm={ onClose }
 				onCancel={ () => setLeaving( false ) }
 			/>
 			<ConfirmDialog
 				open={ confirming !== null }
-				title={ shipment ? __( 'Save and email the customer?', 'store-admin' ) : __( 'Mark as shipped?', 'store-admin' ) }
+				title={ shipment ? __( 'Save and email the customer?', 'counterdesk-for-woocommerce' ) : __( 'Mark as shipped?', 'counterdesk-for-woocommerce' ) }
 				body={ [
 					confirming?.notifyCustomer &&
 						/* translators: %s: customer email address. */
-						sprintf( __( 'The tracking details will be emailed to %s.', 'store-admin' ), email ),
+						sprintf( __( 'The tracking details will be emailed to %s.', 'counterdesk-for-woocommerce' ), email ),
 					confirming?.completeOrder &&
-						__( 'The order changes to completed, and the customer may be emailed about that.', 'store-admin' ),
+						__( 'The order changes to completed, and the customer may be emailed about that.', 'counterdesk-for-woocommerce' ),
 				]
 					.filter( Boolean )
 					.join( ' ' ) }
-				confirmLabel={ shipment ? __( 'Save shipment', 'store-admin' ) : __( 'Mark as shipped', 'store-admin' ) }
+				confirmLabel={ shipment ? __( 'Save shipment', 'counterdesk-for-woocommerce' ) : __( 'Mark as shipped', 'counterdesk-for-woocommerce' ) }
 				loading={ mutation.isPending }
 				onConfirm={ () => {
 					if ( confirming && ! mutation.isPending ) {

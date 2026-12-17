@@ -1,7 +1,7 @@
 <?php
 /**
  * REST smoke and permission checks, run in-process against the local test store.
- * dev wp store-admin eval-file wp-content/plugins/store-admin/tools/api-smoke.php
+ * dev wp store-admin eval-file wp-content/plugins/counterdesk-for-woocommerce/tools/api-smoke.php
  * Writes are limited to a throwaway order and product it creates and deletes.
  */
 defined( 'ABSPATH' ) && defined( 'WP_CLI' ) || exit;
@@ -16,7 +16,7 @@ $check = static function ( string $name, bool $ok, string $extra = '' ) use ( &$
 	WP_CLI::log( ( $ok ? 'ok    ' : 'FAIL  ' ) . $name . ( $ok ? '' : '  ' . $extra ) );
 };
 $call  = static function ( string $method, string $path, array $params = array() ): array {
-	$r = new WP_REST_Request( $method, '/store-admin/v1' . $path );
+	$r = new WP_REST_Request( $method, '/counterdesk/v1' . $path );
 	if ( 'GET' === $method ) {
 		$r->set_query_params( $params );
 	} else {

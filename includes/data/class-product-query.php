@@ -2,10 +2,10 @@
 /**
  * Read-only product and stock queries with keyset paging (newest id first).
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use WC_Product;
 

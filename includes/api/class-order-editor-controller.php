@@ -2,13 +2,13 @@
 /**
  * Creating and editing orders, with the lookups that the forms need.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Order_Editor;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Order_Editor;
+use Counterdesk\Data\Serializer;
 use WC_Order;
 use WP_Error;
 use WP_REST_Request;

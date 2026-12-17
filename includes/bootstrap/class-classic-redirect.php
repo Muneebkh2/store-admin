@@ -1,21 +1,21 @@
 <?php
 /**
- * Opens Store Admin in place of the classic order and product lists, for users who chose that.
+ * Opens Counterdesk in place of the classic order and product lists, for users who chose that.
  *
  * Only the plain list address is ever redirected, the one the WordPress menu links to. Any further query
  * argument (filter, search, page, action, message after a bulk action) leaves the classic screen alone.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Bootstrap;
+namespace Counterdesk\Bootstrap;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Classic_Redirect {
 	/** Query marker on our own links to the classic lists. */
-	public const MARKER = 'store-admin-classic';
-	private const COOKIE = 'store_admin_classic';
+	public const MARKER = 'counterdesk-classic';
+	private const COOKIE = 'counterdesk_classic';
 	private const TTL    = 30 * MINUTE_IN_SECONDS;
 
 	public static function register(): void {
@@ -64,7 +64,7 @@ final class Classic_Redirect {
 		$parts = (array) wp_parse_url( $request['referer'] );
 		parse_str( $parts['query'] ?? '', $from );
 		$from_script = basename( $parts['path'] ?? '' );
-		$from_us     = 'admin.php' === $from_script && 'store-admin' === ( $from['page'] ?? '' );
+		$from_us     = 'admin.php' === $from_script && 'counterdesk' === ( $from['page'] ?? '' );
 		if ( $request['classic'] || $from_us || isset( $request['query'][ self::MARKER ] ) ) {
 			return array(
 				'to'       => null,
@@ -90,10 +90,16 @@ final class Classic_Redirect {
 			return;
 		}
 		// phpcs:disable WordPress.Security.NonceVerification -- Reads only which screen is asked for.
-		$query = wp_unslash( $_GET );
+		// Of other arguments only the names matter: any of them keeps the classic screen.
+		$query = array_fill_keys( array_map( 'sanitize_key', array_keys( $_GET ) ), '' );
+		foreach ( array( 'page', 'post_type' ) as $name ) {
+			if ( isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ) {
+				$query[ $name ] = sanitize_key( wp_unslash( $_GET[ $name ] ) );
+			}
+		}
 		// phpcs:enable
-		if ( 'admin.php' === $pagenow && 'store-admin' === ( $query['page'] ?? '' ) ) {
-			// Back in Store Admin, so the visit to the classic screens is over.
+		if ( 'admin.php' === $pagenow && 'counterdesk' === ( $query['page'] ?? '' ) ) {
+			// Back in Counterdesk, so the visit to the classic screens is over.
 			if ( isset( $_COOKIE[ self::COOKIE ] ) ) {
 				self::cookie( '', time() - DAY_IN_SECONDS );
 			}
@@ -119,7 +125,7 @@ final class Classic_Redirect {
 		}
 		if ( $decision['to'] && ( '/products' !== $decision['to'] || current_user_can( 'edit_products' ) ) ) {
 			nocache_headers();
-			wp_safe_redirect( admin_url( 'admin.php?page=store-admin#' . $decision['to'] ) );
+			wp_safe_redirect( admin_url( 'admin.php?page=counterdesk#' . $decision['to'] ) );
 			exit;
 		}
 	}

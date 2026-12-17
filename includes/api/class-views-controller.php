@@ -2,12 +2,12 @@
 /**
  * Saved order views of the current user.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Saved_Views;
+use Counterdesk\Data\Saved_Views;
 use WP_Error;
 use WP_REST_Request;
 
@@ -68,16 +68,16 @@ final class Views_Controller extends Controller {
 		$name    = trim( (string) $request['name'] );
 		$filters = array_filter( array_map( 'sanitize_text_field', array_intersect_key( $request['filters'], Orders_Controller::filter_args() ) ), 'strlen' );
 		if ( '' === $name || ! $filters ) {
-			return self::invalid( __( 'Give the view a name and at least one filter.', 'store-admin' ) );
+			return self::invalid( __( 'Give the view a name and at least one filter.', 'counterdesk-for-woocommerce' ) );
 		}
 		$views = Saved_Views::all();
 		if ( count( $views ) >= Saved_Views::MAX ) {
 			/* translators: %d: number of views. */
-			return self::invalid( sprintf( __( 'You can save up to %d views. Delete one first.', 'store-admin' ), Saved_Views::MAX ) );
+			return self::invalid( sprintf( __( 'You can save up to %d views. Delete one first.', 'counterdesk-for-woocommerce' ), Saved_Views::MAX ) );
 		}
 		foreach ( $views as $view ) {
 			if ( mb_strtolower( $view['name'] ) === mb_strtolower( $name ) ) {
-				return self::invalid( __( 'You already have a view with that name.', 'store-admin' ) );
+				return self::invalid( __( 'You already have a view with that name.', 'counterdesk-for-woocommerce' ) );
 			}
 		}
 		$view    = array(

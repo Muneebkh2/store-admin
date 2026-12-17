@@ -25,18 +25,18 @@ export function AttributesCard( { form, set, errors }: CardProps ) {
 	};
 
 	return (
-		<Card title={ __( 'Attributes', 'store-admin' ) }>
+		<Card title={ __( 'Attributes', 'counterdesk-for-woocommerce' ) }>
 			<div className="sa-product-stack">
 				<p className="sa-product-hint">
 					{ variable
-						? __( 'For example Size with Small, Medium and Large. Variants are made from the attributes you mark for it.', 'store-admin' )
-						: __( 'Facts about the product, such as Material. To sell sizes or colours, choose the product type with variants.', 'store-admin' ) }
+						? __( 'For example Size with Small, Medium and Large. Variants are made from the attributes you mark for it.', 'counterdesk-for-woocommerce' )
+						: __( 'Facts about the product, such as Material. To sell sizes or colours, choose the product type with variants.', 'counterdesk-for-woocommerce' ) }
 				</p>
 				{ form.attributes.map( ( attribute, index ) => {
 					const global = globals.find( ( item ) => item.taxonomy === attribute.taxonomy );
 					const error = errors.attributeRows?.[ index ];
 					const nameMissing = ! attribute.taxonomy && ( ! attribute.name.trim() || ( !! error && attribute.options.length > 0 ) );
-					const name = attribute.name || __( 'New attribute', 'store-admin' );
+					const name = attribute.name || __( 'New attribute', 'counterdesk-for-woocommerce' );
 					const missing = global?.options.filter( ( option ) => ! attribute.options.includes( option ) ) ?? [];
 					return (
 						<div key={ index } className="sa-product-attribute" role="group" aria-label={ name }>
@@ -45,7 +45,7 @@ export function AttributesCard( { form, set, errors }: CardProps ) {
 									<h3>{ name }</h3>
 								) : (
 									<TextField
-										label={ __( 'Attribute name', 'store-admin' ) }
+										label={ __( 'Attribute name', 'counterdesk-for-woocommerce' ) }
 										autoComplete="off"
 										value={ attribute.name }
 										error={ nameMissing ? error : undefined }
@@ -55,15 +55,15 @@ export function AttributesCard( { form, set, errors }: CardProps ) {
 								<Button
 									size="sm"
 									variant="ghost"
-									aria-label={ `${ __( 'Remove attribute', 'store-admin' ) }: ${ name }` }
+									aria-label={ `${ __( 'Remove attribute', 'counterdesk-for-woocommerce' ) }: ${ name }` }
 									onClick={ () => set( 'attributes', ( now ) => now.filter( ( _, position ) => position !== index ) ) }
 								>
-									{ __( 'Remove', 'store-admin' ) }
+									{ __( 'Remove', 'counterdesk-for-woocommerce' ) }
 								</Button>
 							</div>
 							<ChipInput
 								/* translators: %s: attribute name, such as Size. */
-								label={ sprintf( __( 'Options for %s', 'store-admin' ), name ) }
+								label={ sprintf( __( 'Options for %s', 'counterdesk-for-woocommerce' ), name ) }
 								values={ attribute.options }
 								suggestions={ global?.options }
 								error={ nameMissing ? undefined : error }
@@ -71,26 +71,26 @@ export function AttributesCard( { form, set, errors }: CardProps ) {
 							/>
 							{ missing.length > 0 && (
 								<div>
-									<Button size="sm" aria-label={ `${ __( 'Add all options', 'store-admin' ) }: ${ name }` } onClick={ () => patch( index, { options: [ ...attribute.options, ...missing ] } ) }>
-										{ __( 'Add all options', 'store-admin' ) }
+									<Button size="sm" aria-label={ `${ __( 'Add all options', 'counterdesk-for-woocommerce' ) }: ${ name }` } onClick={ () => patch( index, { options: [ ...attribute.options, ...missing ] } ) }>
+										{ __( 'Add all options', 'counterdesk-for-woocommerce' ) }
 									</Button>
 								</div>
 							) }
 							<div className="sa-product-inline">
-								{ variable && <Check label={ __( 'Use for variants', 'store-admin' ) } checked={ attribute.variation } onChange={ ( variation ) => patch( index, { variation } ) } /> }
-								<Check label={ __( 'Show on the product page', 'store-admin' ) } checked={ attribute.visible } onChange={ ( visible ) => patch( index, { visible } ) } />
+								{ variable && <Check label={ __( 'Use for variants', 'counterdesk-for-woocommerce' ) } checked={ attribute.variation } onChange={ ( variation ) => patch( index, { variation } ) } /> }
+								<Check label={ __( 'Show on the product page', 'counterdesk-for-woocommerce' ) } checked={ attribute.visible } onChange={ ( visible ) => patch( index, { visible } ) } />
 							</div>
 						</div>
 					);
 				} ) }
 				<div className="sa-product-addrow">
 					<SelectField
-						label={ __( 'New attribute', 'store-admin' ) }
+						label={ __( 'New attribute', 'counterdesk-for-woocommerce' ) }
 						value={ picked ? choice : '' }
-						options={ [ { value: '', label: __( 'Only for this product', 'store-admin' ) }, ...unused.map( ( item ) => ( { value: item.taxonomy, label: item.name } ) ) ] }
+						options={ [ { value: '', label: __( 'Only for this product', 'counterdesk-for-woocommerce' ) }, ...unused.map( ( item ) => ( { value: item.taxonomy, label: item.name } ) ) ] }
 						onChange={ ( event ) => setChoice( event.target.value ) }
 					/>
-					<Button onClick={ add }>{ __( 'Add attribute', 'store-admin' ) }</Button>
+					<Button onClick={ add }>{ __( 'Add attribute', 'counterdesk-for-woocommerce' ) }</Button>
 				</div>
 			</div>
 		</Card>

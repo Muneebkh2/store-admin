@@ -2,10 +2,10 @@
 /**
  * What can be refunded on an order, what it costs, and making the refund.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use WC_Order;
 use WC_Order_Refund;
@@ -124,10 +124,10 @@ final class Refunds {
 		foreach ( $selection as $id => $quantity ) {
 			$item = $items[ $id ] ?? null;
 			if ( ! $item || $quantity <= 0 || $quantity > $item['quantity'] || ( 'line' !== $item['kind'] && 1.0 !== (float) $quantity ) ) {
-				return self::error( __( 'Part of this selection was already refunded, or is not on this order. Reload the order and try again.', 'store-admin' ) );
+				return self::error( __( 'Part of this selection was already refunded, or is not on this order. Reload the order and try again.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( 'line' === $item['kind'] && (float) wc_stock_amount( $quantity ) !== (float) $quantity ) {
-				return self::error( __( 'Products on this store are refunded in whole numbers.', 'store-admin' ) );
+				return self::error( __( 'Products on this store are refunded in whole numbers.', 'counterdesk-for-woocommerce' ) );
 			}
 			$all        = $quantity >= $item['quantity'];
 			$everything = $everything && $all;
@@ -153,7 +153,7 @@ final class Refunds {
 			$amount = $remaining;
 		}
 		if ( $amount > $remaining ) {
-			return self::error( __( 'These items come to more than is left to refund. Use a custom amount instead.', 'store-admin' ) );
+			return self::error( __( 'These items come to more than is left to refund. Use a custom amount instead.', 'counterdesk-for-woocommerce' ) );
 		}
 		return array(
 			'amount'     => Serializer::money( $amount ),
@@ -161,14 +161,14 @@ final class Refunds {
 		);
 	}
 
-	private static function error( string $message, string $code = 'store_admin_invalid', int $status = 400 ): WP_Error {
+	private static function error( string $message, string $code = 'counterdesk_invalid', int $status = 400 ): WP_Error {
 		return new WP_Error( $code, $message, array( 'status' => $status ) );
 	}
 
 	/** Creates the refund. Call inside Order_Editor::locked(), after checking for conflicts. */
 	public static function create( WC_Order $order, string $amount, array $line_items, string $reason, bool $restock, bool $via_gateway ): true|WP_Error {
 		if ( $via_gateway && null === self::gateway( $order ) ) {
-			return self::error( __( 'The payment provider cannot refund this order. Record the refund and pay the customer back yourself.', 'store-admin' ) );
+			return self::error( __( 'The payment provider cannot refund this order. Record the refund and pay the customer back yourself.', 'counterdesk-for-woocommerce' ) );
 		}
 		$refund = wc_create_refund(
 			array(
@@ -185,9 +185,9 @@ final class Refunds {
 			return self::error(
 				$via_gateway
 					/* translators: %s: message from the payment provider. */
-					? sprintf( __( 'The refund was not recorded: %s Check with the payment provider before you try again.', 'store-admin' ), rtrim( $message, '. ' ) . '.' )
+					? sprintf( __( 'The refund was not recorded: %s Check with the payment provider before you try again.', 'counterdesk-for-woocommerce' ), rtrim( $message, '. ' ) . '.' )
 					: $message,
-				'store_admin_refund_failed',
+				'counterdesk_refund_failed',
 				422
 			);
 		}

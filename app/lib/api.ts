@@ -5,7 +5,7 @@ import type { ApiErrorBody, ListResponse } from '../../contracts/types';
 // Registers the retry after an expired nonce or login for every apiFetch call.
 import './session';
 
-const NAMESPACE = '/store-admin/v1';
+const NAMESPACE = '/counterdesk/v1';
 
 export class ApiError extends Error {
 	code: string;
@@ -13,7 +13,7 @@ export class ApiError extends Error {
 	current: unknown;
 
 	constructor( body: Partial< ApiErrorBody > ) {
-		super( body.message || __( 'Something went wrong. Try again.', 'store-admin' ) );
+		super( body.message || __( 'Something went wrong. Try again.', 'counterdesk-for-woocommerce' ) );
 		this.name = 'ApiError';
 		this.code = body.code || 'unknown';
 		this.status = body.data?.status ?? 0;

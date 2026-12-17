@@ -27,11 +27,11 @@ export interface CardProps {
 
 export function statusLabel( status: string ): string {
 	const labels: Record< string, string > = {
-		publish: __( 'Published', 'store-admin' ),
-		draft: __( 'Draft', 'store-admin' ),
-		private: __( 'Private', 'store-admin' ),
-		pending: __( 'Pending review', 'store-admin' ),
-		future: __( 'Scheduled', 'store-admin' ),
+		publish: __( 'Published', 'counterdesk-for-woocommerce' ),
+		draft: __( 'Draft', 'counterdesk-for-woocommerce' ),
+		private: __( 'Private', 'counterdesk-for-woocommerce' ),
+		pending: __( 'Pending review', 'counterdesk-for-woocommerce' ),
+		future: __( 'Scheduled', 'counterdesk-for-woocommerce' ),
 	};
 	return labels[ status ] ?? status;
 }
@@ -121,7 +121,7 @@ const decimal = ( typed: string ): string | null => {
 const SIZES = [ 'weight', 'length', 'width', 'height' ] as const;
 const PRICES = [ 'regularPrice', 'salePrice' ] as const;
 
-export const priceMessage = () => __( 'Enter a price such as 12.50, without thousands separators.', 'store-admin' );
+export const priceMessage = () => __( 'Enter a price such as 12.50, without thousands separators.', 'counterdesk-for-woocommerce' );
 
 /** Shared by the product and its variants. Returns a message per field. */
 export function priceErrors( regular: string, sale: string ): { regularPrice?: string; salePrice?: string } {
@@ -134,9 +134,9 @@ export function priceErrors( regular: string, sale: string ): { regularPrice?: s
 	if ( saleValue === null ) {
 		errors.salePrice = priceMessage();
 	} else if ( saleValue && regularValue === '' ) {
-		errors.regularPrice = __( 'Enter a regular price.', 'store-admin' );
+		errors.regularPrice = __( 'Enter a regular price.', 'counterdesk-for-woocommerce' );
 	} else if ( saleValue && regularValue && comparePrices( saleValue, regularValue ) >= 0 ) {
-		errors.salePrice = __( 'The sale price must be lower than the regular price.', 'store-admin' );
+		errors.salePrice = __( 'The sale price must be lower than the regular price.', 'counterdesk-for-woocommerce' );
 	}
 	return errors;
 }
@@ -147,11 +147,11 @@ export function attributeErrors( attributes: ProductAttribute[] ): Record< numbe
 	attributes.forEach( ( attribute, index ) => {
 		const name = ( attribute.taxonomy || attribute.name ).trim().toLowerCase();
 		if ( ! name ) {
-			errors[ index ] = __( 'Enter a name, such as Size.', 'store-admin' );
+			errors[ index ] = __( 'Enter a name, such as Size.', 'counterdesk-for-woocommerce' );
 		} else if ( seen.has( name ) ) {
-			errors[ index ] = __( 'This attribute is already in the list.', 'store-admin' );
+			errors[ index ] = __( 'This attribute is already in the list.', 'counterdesk-for-woocommerce' );
 		} else if ( attribute.options.length === 0 ) {
-			errors[ index ] = __( 'Add at least one option.', 'store-admin' );
+			errors[ index ] = __( 'Add at least one option.', 'counterdesk-for-woocommerce' );
 		}
 		seen.add( name );
 	} );
@@ -164,24 +164,24 @@ export function validate( form: ProductForm, changed: FieldKey[], isNew: boolean
 	const touched = ( ...keys: FieldKey[] ) => keys.some( ( key ) => changed.includes( key ) );
 
 	if ( ( isNew || touched( 'name' ) ) && ! form.name.trim() ) {
-		errors.name = __( 'Enter a product name.', 'store-admin' );
+		errors.name = __( 'Enter a product name.', 'counterdesk-for-woocommerce' );
 	}
 	if ( form.type === 'simple' && touched( ...PRICES ) ) {
 		Object.assign( errors, priceErrors( form.regularPrice, form.salePrice ) );
 	}
 	if ( form.type === 'simple' && touched( 'saleFrom', 'saleTo' ) && form.saleFrom && form.saleTo && form.saleTo < form.saleFrom ) {
-		errors.saleTo = __( 'The sale cannot end before it starts.', 'store-admin' );
+		errors.saleTo = __( 'The sale cannot end before it starts.', 'counterdesk-for-woocommerce' );
 	}
 	SIZES.forEach( ( key ) => {
 		if ( touched( key ) && decimal( form[ key ] ) === null ) {
-			errors[ key ] = __( 'Enter a number such as 1.5.', 'store-admin' );
+			errors[ key ] = __( 'Enter a number such as 1.5.', 'counterdesk-for-woocommerce' );
 		}
 	} );
 	if ( form.manageStock && touched( 'lowStockAmount' ) && ! /^\d{0,9}$/.test( form.lowStockAmount.trim() ) ) {
-		errors.lowStockAmount = __( 'Enter a whole number, or leave it empty.', 'store-admin' );
+		errors.lowStockAmount = __( 'Enter a whole number, or leave it empty.', 'counterdesk-for-woocommerce' );
 	}
 	if ( isNew && form.manageStock && ! /^\d{0,9}$/.test( form.initialStock.trim() ) ) {
-		errors.initialStock = __( 'Enter a whole number.', 'store-admin' );
+		errors.initialStock = __( 'Enter a whole number.', 'counterdesk-for-woocommerce' );
 	}
 	if ( touched( 'attributes' ) ) {
 		const rows = attributeErrors( form.attributes );

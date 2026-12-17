@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import type { BootData } from '../../contracts/types';
 
-export const boot = (): BootData => window.storeAdmin;
+export const boot = (): BootData => window.counterdesk;
 
 /** WordPress may report an offset such as "+02:00", which older browsers reject. */
 function intl< T >( make: ( timeZone?: string ) => T ): T {
@@ -38,7 +38,7 @@ export function timeAgo( iso: string | null ): string {
 	const seconds = Math.round( ( new Date( iso ).getTime() - Date.now() ) / 1000 );
 	const abs = Math.abs( seconds );
 	if ( abs < 45 ) {
-		return __( 'just now', 'store-admin' );
+		return __( 'just now', 'counterdesk-for-woocommerce' );
 	}
 	const rtf = new Intl.RelativeTimeFormat( boot().locale, { numeric: 'auto' } );
 	if ( abs < 3600 ) {

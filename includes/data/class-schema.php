@@ -2,20 +2,20 @@
 /**
  * The plugin's own table: who changed stock, by how much and why.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Schema {
 	private const VERSION        = '1';
-	private const VERSION_OPTION = 'store_admin_db_version';
+	private const VERSION_OPTION = 'counterdesk_db_version';
 
 	public static function table(): string {
 		global $wpdb;
-		return $wpdb->prefix . 'store_admin_stock_log';
+		return $wpdb->prefix . 'counterdesk_stock_log';
 	}
 
 	public static function install(): void {

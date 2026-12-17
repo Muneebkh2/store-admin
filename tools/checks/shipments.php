@@ -24,7 +24,7 @@ $sh_order = static function ( string $status, array $lines ) use ( &$sh_orders )
 	$o->update_status( $status );
 	return wc_get_order( $o->get_id() );
 };
-$sh_mod  = static fn( int $id ): ?string => StoreAdmin\Data\Serializer::date( wc_get_order( $id )->get_date_modified() );
+$sh_mod  = static fn( int $id ): ?string => Counterdesk\Data\Serializer::date( wc_get_order( $id )->get_date_modified() );
 $sh_body = static fn( int $id, array $items, array $more = array() ): array => $more + array(
 	'items'            => array_map( static fn( $item, $qty ) => array( 'itemId' => $item, 'quantity' => $qty ), array_keys( $items ), $items ),
 	'provider'         => '',
@@ -56,7 +56,7 @@ try {
 	list( $s ) = $call( 'POST', $path, $sh_body( $id, array( $ia => 1 ) ) );
 	$check( 'feature off: no shipment', 400 === $s, "got $s" );
 	remove_filter( 'pre_option_woocommerce_feature_fulfillments_enabled', $off );
-	if ( ! StoreAdmin\Data\Shipments::enabled() ) {
+	if ( ! Counterdesk\Data\Shipments::enabled() ) {
 		$check( 'the fulfillments feature is on for this site', false );
 		return;
 	}
@@ -167,7 +167,7 @@ try {
 	list( $s, $b ) = $call( 'POST', "/orders/$oid/shipments", $sh_body( $oid, array( $item => 2 ), array( 'completeOrder' => true ) ) );
 	remove_action( 'woocommerce_before_order_object_save', $boom );
 	list( , $c ) = $call( 'GET', "/orders/$oid/shipments" );
-	$check( 'completing fails: 500, shipment kept', 500 === $s && 'store_admin_complete_failed' === $b['code'] && 1 === count( $c['shipments'] ), "got $s" );
+	$check( 'completing fails: 500, shipment kept', 500 === $s && 'counterdesk_complete_failed' === $b['code'] && 1 === count( $c['shipments'] ), "got $s" );
 
 	// Another connection holds the order's lock.
 	global $wpdb;
@@ -175,7 +175,7 @@ try {
 	$db->get_var( $db->prepare( 'SELECT GET_LOCK( %s, 0 )', 'sa_order_' . md5( DB_NAME . $wpdb->prefix . $oid ) ) );
 	list( $s, $b ) = $call( 'POST', "/orders/$oid/shipments", $sh_body( $oid, array( $item => 1 ) ) );
 	$db->close();
-	$check( 'a second change at the same time is refused', 409 === $s && 'store_admin_order_busy' === $b['code'], "got $s" );
+	$check( 'a second change at the same time is refused', 409 === $s && 'counterdesk_order_busy' === $b['code'], "got $s" );
 } finally {
 	wp_set_current_user( $admin );
 	remove_action( 'woocommerce_fulfillment_created_notification', $sh_hook );
@@ -183,7 +183,7 @@ try {
 	global $wpdb;
 	foreach ( $sh_orders as $sh_id ) {
 		wc_get_order( $sh_id )?->delete( true );
-		if ( StoreAdmin\Data\Shipments::enabled() ) {
+		if ( Counterdesk\Data\Shipments::enabled() ) {
 			// WooCommerce only marks shipments as deleted.
 			$wpdb->query( $wpdb->prepare( "DELETE m FROM {$wpdb->prefix}wc_order_fulfillment_meta m JOIN {$wpdb->prefix}wc_order_fulfillments f ON f.fulfillment_id = m.fulfillment_id WHERE f.entity_id = %d", $sh_id ) );
 			$wpdb->delete( $wpdb->prefix . 'wc_order_fulfillments', array( 'entity_id' => $sh_id ) );

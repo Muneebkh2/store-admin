@@ -2,14 +2,14 @@
 /**
  * Inventory: stock list, relative adjustments and their log.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Product_Query;
-use StoreAdmin\Data\Schema;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Product_Query;
+use Counterdesk\Data\Schema;
+use Counterdesk\Data\Serializer;
 use WP_Error;
 use WP_REST_Request;
 
@@ -84,14 +84,14 @@ final class Inventory_Controller extends Controller {
 		global $wpdb;
 		$delta = (int) $request['delta'];
 		if ( 0 === $delta ) {
-			return self::invalid( __( 'Enter a change other than zero.', 'store-admin' ) );
+			return self::invalid( __( 'Enter a change other than zero.', 'counterdesk-for-woocommerce' ) );
 		}
 		$product = wc_get_product( (int) $request['id'] );
 		if ( ! $product ) {
 			return self::not_found();
 		}
 		if ( ! $product->managing_stock() ) {
-			return self::invalid( __( 'Stock is not tracked for this product.', 'store-admin' ) );
+			return self::invalid( __( 'Stock is not tracked for this product.', 'counterdesk-for-woocommerce' ) );
 		}
 		// A variation can share its parent's stock: change and log the record that holds it.
 		$holder_id = (int) $product->get_stock_managed_by_id();
@@ -103,7 +103,7 @@ final class Inventory_Controller extends Controller {
 			return self::forbidden();
 		}
 		if ( $delta < 0 && ! $holder->backorders_allowed() && $holder->get_stock_quantity() + $delta < 0 ) {
-			return self::invalid( __( 'There is not enough stock to remove that many.', 'store-admin' ) );
+			return self::invalid( __( 'There is not enough stock to remove that many.', 'counterdesk-for-woocommerce' ) );
 		}
 
 		$after = wc_update_product_stock( $holder, abs( $delta ), $delta > 0 ? 'increase' : 'decrease' );
@@ -126,7 +126,7 @@ final class Inventory_Controller extends Controller {
 		$saved = $wpdb->insert( Schema::table(), $entry, array( '%d', '%s', '%s', '%d', '%f', '%s', '%d', '%s', '%s' ) ); // phpcs:ignore WordPress.DB
 		if ( ! $saved ) {
 			// The stock did change, so the request must not look failed: a retry would change it twice.
-			wc_get_logger()->error( 'Stock changed but the log entry could not be saved.', array( 'source' => 'store-admin' ) + array_diff_key( $entry, array( 'user_name' => 1 ) ) );
+			wc_get_logger()->error( 'Stock changed but the log entry could not be saved.', array( 'source' => 'counterdesk' ) + array_diff_key( $entry, array( 'user_name' => 1 ) ) );
 		}
 		$entry['id'] = $saved ? $wpdb->insert_id : 0;
 

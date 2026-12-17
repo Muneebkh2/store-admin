@@ -14,4 +14,4 @@ export function countryName( code: string ): string {
 }
 
 export const customerName = ( customer: CustomerRow ): string =>
-	customer.name.trim() || customer.email || __( 'Unnamed customer', 'store-admin' );
+	customer.name.trim() || customer.email || __( 'Unnamed customer', 'counterdesk-for-woocommerce' );

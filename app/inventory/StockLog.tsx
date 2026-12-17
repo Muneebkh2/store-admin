@@ -10,26 +10,26 @@ import { reasonLabel } from './reasons';
 export function StockLog( { productId }: { productId?: number } ) {
 	const list = useList< StockLogEntry >( [ 'inventory', 'log' ], '/inventory/log', { productId } );
 	const columns: Column< StockLogEntry >[] = [
-		{ id: 'date', header: __( 'Date', 'store-admin' ), render: ( entry ) => dateTime( entry.dateCreated ) },
+		{ id: 'date', header: __( 'Date', 'counterdesk-for-woocommerce' ), render: ( entry ) => dateTime( entry.dateCreated ) },
 		...( productId
 			? []
 			: [
 					{
 						id: 'product',
-						header: __( 'Product', 'store-admin' ),
+						header: __( 'Product', 'counterdesk-for-woocommerce' ),
 						render: ( entry: StockLogEntry ) =>
 							entry.sku ? `${ entry.productName } (${ entry.sku })` : entry.productName,
 					},
 			  ] ),
 		{
 			id: 'delta',
-			header: __( 'Change', 'store-admin' ),
+			header: __( 'Change', 'counterdesk-for-woocommerce' ),
 			align: 'end',
 			render: ( entry ) => ( entry.delta > 0 ? `+${ entry.delta }` : `−${ Math.abs( entry.delta ) }` ),
 		},
-		{ id: 'after', header: __( 'Quantity after', 'store-admin' ), align: 'end', render: ( entry ) => entry.quantityAfter },
-		{ id: 'reason', header: __( 'Reason', 'store-admin' ), render: ( entry ) => reasonLabel( entry.reason ) || '—' },
-		{ id: 'user', header: __( 'By', 'store-admin' ), render: ( entry ) => entry.userName || '—' },
+		{ id: 'after', header: __( 'Quantity after', 'counterdesk-for-woocommerce' ), align: 'end', render: ( entry ) => entry.quantityAfter },
+		{ id: 'reason', header: __( 'Reason', 'counterdesk-for-woocommerce' ), render: ( entry ) => reasonLabel( entry.reason ) || '—' },
+		{ id: 'user', header: __( 'By', 'counterdesk-for-woocommerce' ), render: ( entry ) => entry.userName || '—' },
 	];
 	return (
 		<DataTable< StockLogEntry >
@@ -42,7 +42,7 @@ export function StockLog( { productId }: { productId?: number } ) {
 			hasMore={ list.hasMore }
 			onLoadMore={ list.loadMore }
 			loadingMore={ list.loadingMore }
-			empty={ <EmptyState title={ __( 'No adjustments yet', 'store-admin' ) } /> }
+			empty={ <EmptyState title={ __( 'No adjustments yet', 'counterdesk-for-woocommerce' ) } /> }
 		/>
 	);
 }

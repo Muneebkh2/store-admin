@@ -37,7 +37,7 @@ function Layer( { kind, role = 'dialog', title, onClose, children, footer, close
 						{ title }
 					</h2>
 					{ closeButton && (
-						<button type="button" className="sa-iconbutton" onClick={ onClose } aria-label={ __( 'Close', 'store-admin' ) }>
+						<button type="button" className="sa-iconbutton" onClick={ onClose } aria-label={ __( 'Close', 'counterdesk-for-woocommerce' ) }>
 							<svg viewBox="0 0 20 20" aria-hidden="true">
 								<path d="m5 5 10 10M15 5 5 15" />
 							</svg>
@@ -110,7 +110,7 @@ export function ConfirmDialog( {
 			footer={
 				<>
 					<Button onClick={ cancel } disabled={ loading } data-autofocus={ danger || undefined }>
-						{ __( 'Cancel', 'store-admin' ) }
+						{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }
 					</Button>
 					<Button
 						variant={ danger ? 'danger' : 'primary' }

@@ -2,15 +2,15 @@
 /**
  * Hooks, the admin page and boot data.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Bootstrap;
+namespace Counterdesk\Bootstrap;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Plugin {
-	private const SLUG = 'store-admin';
+	private const SLUG = 'counterdesk';
 
 	private static string $hook = '';
 
@@ -22,25 +22,25 @@ final class Plugin {
 		add_action( 'in_admin_header', array( self::class, 'collect_notices' ), PHP_INT_MAX );
 		add_filter( 'wp_auth_check_load', array( self::class, 'auth_check' ) );
 		Classic_Redirect::register();
-		\StoreAdmin\Data\Privacy::register();
-		\StoreAdmin\Compat\Scanner::register();
+		\Counterdesk\Data\Privacy::register();
+		\Counterdesk\Compat\Scanner::register();
 	}
 
 	public static function routes(): void {
 		$controllers = array(
-			\StoreAdmin\Api\Orders_Controller::class,
-			\StoreAdmin\Api\Refunds_Controller::class,
-			\StoreAdmin\Api\Views_Controller::class,
-			\StoreAdmin\Api\Product_Editor_Controller::class,
-			\StoreAdmin\Api\Order_Editor_Controller::class,
-			\StoreAdmin\Api\Shipments_Controller::class,
-			\StoreAdmin\Compat\Compat_Controller::class,
-			\StoreAdmin\Bootstrap\User_Controller::class,
-			\StoreAdmin\Api\Products_Controller::class,
-			\StoreAdmin\Api\Inventory_Controller::class,
-			\StoreAdmin\Api\Customers_Controller::class,
-			\StoreAdmin\Api\Home_Controller::class,
-			\StoreAdmin\Search\Search_Controller::class,
+			\Counterdesk\Api\Orders_Controller::class,
+			\Counterdesk\Api\Refunds_Controller::class,
+			\Counterdesk\Api\Views_Controller::class,
+			\Counterdesk\Api\Product_Editor_Controller::class,
+			\Counterdesk\Api\Order_Editor_Controller::class,
+			\Counterdesk\Api\Shipments_Controller::class,
+			\Counterdesk\Compat\Compat_Controller::class,
+			\Counterdesk\Bootstrap\User_Controller::class,
+			\Counterdesk\Api\Products_Controller::class,
+			\Counterdesk\Api\Inventory_Controller::class,
+			\Counterdesk\Api\Customers_Controller::class,
+			\Counterdesk\Api\Home_Controller::class,
+			\Counterdesk\Search\Search_Controller::class,
 		);
 		foreach ( array_filter( $controllers, 'class_exists' ) as $controller ) {
 			( new $controller() )->register_routes();
@@ -49,12 +49,12 @@ final class Plugin {
 
 	public static function menu(): void {
 		self::$hook = (string) add_menu_page(
-			__( 'Store Admin', 'store-admin' ),
-			__( 'Store Admin', 'store-admin' ),
+			__( 'Counterdesk', 'counterdesk-for-woocommerce' ),
+			__( 'Counterdesk', 'counterdesk-for-woocommerce' ),
 			'edit_shop_orders',
 			self::SLUG,
 			static function (): void {
-				echo '<div id="store-admin-root"><noscript>' . esc_html__( 'Store Admin needs JavaScript.', 'store-admin' ) . '</noscript></div>';
+				echo '<div id="counterdesk-root"><noscript>' . esc_html__( 'Counterdesk needs JavaScript.', 'counterdesk-for-woocommerce' ) . '</noscript></div>';
 			},
 			'dashicons-store',
 			2
@@ -67,7 +67,7 @@ final class Plugin {
 	}
 
 	public static function body_class( string $classes ): string {
-		return self::is_screen() ? $classes . ' store-admin-screen' : $classes;
+		return self::is_screen() ? $classes . ' counterdesk-screen' : $classes;
 	}
 
 	public static function collect_notices(): void {
@@ -85,22 +85,22 @@ final class Plugin {
 		if ( $hook !== self::$hook ) {
 			return;
 		}
-		$asset_file = STORE_ADMIN_DIR . 'build/index.asset.php';
+		$asset_file = COUNTERDESK_DIR . 'build/index.asset.php';
 		if ( ! is_readable( $asset_file ) ) {
 			return;
 		}
 		$asset = require $asset_file;
-		$url   = plugins_url( 'build/', STORE_ADMIN_FILE );
-		wp_enqueue_script( 'store-admin', $url . 'index.js', $asset['dependencies'], $asset['version'], true );
-		wp_set_script_translations( 'store-admin', 'store-admin', STORE_ADMIN_DIR . 'languages' );
+		$url   = plugins_url( 'build/', COUNTERDESK_FILE );
+		wp_enqueue_script( 'counterdesk', $url . 'index.js', $asset['dependencies'], $asset['version'], true );
+		wp_set_script_translations( 'counterdesk', 'counterdesk-for-woocommerce' );
 		foreach ( array( 'index.css', 'style-index.css' ) as $css ) {
-			if ( is_readable( STORE_ADMIN_DIR . 'build/' . $css ) ) {
-				wp_enqueue_style( 'store-admin-' . sanitize_key( $css ), $url . $css, array(), $asset['version'] );
+			if ( is_readable( COUNTERDESK_DIR . 'build/' . $css ) ) {
+				wp_enqueue_style( 'counterdesk-' . sanitize_key( $css ), $url . $css, array(), $asset['version'] );
 			}
 		}
 		wp_add_inline_script(
-			'store-admin',
-			'window.storeAdmin = ' . wp_json_encode( self::boot_data(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
+			'counterdesk',
+			'window.counterdesk = ' . wp_json_encode( self::boot_data(), JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
 			'before'
 		);
 	}
@@ -139,7 +139,7 @@ final class Plugin {
 			);
 		}
 		return self::catalog_options() + array(
-			'version'           => STORE_ADMIN_VERSION,
+			'version'           => COUNTERDESK_VERSION,
 			'storeName'         => html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 			'userName'          => wp_get_current_user()->display_name,
 			'currency'          => get_woocommerce_currency(),
@@ -177,7 +177,7 @@ final class Plugin {
 		$classes = array(
 			array(
 				'slug' => '',
-				'name' => __( 'Standard', 'store-admin' ),
+				'name' => __( 'Standard', 'counterdesk-for-woocommerce' ),
 			),
 		);
 		foreach ( \WC_Tax::get_tax_rate_classes() as $class ) {

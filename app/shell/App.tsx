@@ -87,7 +87,7 @@ function NavSection( { module, onNavigate }: { module: ShellModule; onNavigate?:
 						aria-expanded={ open }
 						aria-controls={ listId }
 						/* translators: %s: section of the store, such as Orders. */
-						aria-label={ sprintf( __( 'Pages in %s', 'store-admin' ), module.label ) }
+						aria-label={ sprintf( __( 'Pages in %s', 'counterdesk-for-woocommerce' ), module.label ) }
 						onClick={ () => setChoice( ! open ) }
 					>
 						<Icon name="chevron" />
@@ -120,7 +120,7 @@ function Nav( { modules, onNavigate }: NavProps ) {
 			.filter( ( module ) => module.allowed && !! module.secondary === secondary )
 			.map( ( module ) => <NavSection key={ module.id } module={ module } onNavigate={ onNavigate } /> );
 	return (
-		<nav className="sa-nav" aria-label={ __( 'Store', 'store-admin' ) }>
+		<nav className="sa-nav" aria-label={ __( 'Store', 'counterdesk-for-woocommerce' ) }>
 			<ul className="sa-nav__list">{ links( false ) }</ul>
 			<ul className="sa-nav__list sa-nav__list--external">
 				{ links( true ) }
@@ -130,7 +130,7 @@ function Nav( { modules, onNavigate }: NavProps ) {
 							<Icon name={ link.icon } />
 							{ link.label }
 							<Icon name="external" className="sa-nav__external" />
-							<span className="sa-sr-only">{ __( '(classic view)', 'store-admin' ) }</span>
+							<span className="sa-sr-only">{ __( '(classic view)', 'counterdesk-for-woocommerce' ) }</span>
 						</a>
 					</li>
 				) ) }
@@ -150,12 +150,12 @@ function Drawer( { onClose, ...nav }: Omit< NavProps, 'onNavigate' > & { onClose
 				className="sa-drawer__panel"
 				role="dialog"
 				aria-modal="true"
-				aria-label={ __( 'Menu', 'store-admin' ) }
+				aria-label={ __( 'Menu', 'counterdesk-for-woocommerce' ) }
 				tabIndex={ -1 }
 			>
 				<div className="sa-drawer__header">
 					<span className="sa-drawer__name">{ boot().storeName }</span>
-					<button type="button" className="sa-iconbutton" onClick={ onClose } aria-label={ __( 'Close menu', 'store-admin' ) }>
+					<button type="button" className="sa-iconbutton" onClick={ onClose } aria-label={ __( 'Close menu', 'counterdesk-for-woocommerce' ) }>
 						<svg viewBox="0 0 20 20" aria-hidden="true">
 							<path d="m5 5 10 10M15 5 5 15" />
 						</svg>
@@ -169,15 +169,15 @@ function Drawer( { onClose, ...nav }: Omit< NavProps, 'onNavigate' > & { onClose
 
 function ShortcutList( { open, onClose, modules }: { open: boolean; onClose: () => void; modules: ShellModule[] } ) {
 	const rows: { keys: string[]; label: string }[] = [
-		{ keys: [ isMac ? 'Cmd' : 'Ctrl', 'K' ], label: __( 'Search', 'store-admin' ) },
+		{ keys: [ isMac ? 'Cmd' : 'Ctrl', 'K' ], label: __( 'Search', 'counterdesk-for-woocommerce' ) },
 		...modules
 			.filter( ( module ) => module.allowed )
 			.map( ( module ) => ( { keys: [ 'G', module.key.toUpperCase() ], label: module.label } ) ),
-		{ keys: [ '?' ], label: __( 'Keyboard shortcuts', 'store-admin' ) },
-		{ keys: [ 'Esc' ], label: __( 'Close a panel or dialog', 'store-admin' ) },
+		{ keys: [ '?' ], label: __( 'Keyboard shortcuts', 'counterdesk-for-woocommerce' ) },
+		{ keys: [ 'Esc' ], label: __( 'Close a panel or dialog', 'counterdesk-for-woocommerce' ) },
 	];
 	return (
-		<Dialog open={ open } title={ __( 'Keyboard shortcuts', 'store-admin' ) } onClose={ onClose }>
+		<Dialog open={ open } title={ __( 'Keyboard shortcuts', 'counterdesk-for-woocommerce' ) } onClose={ onClose }>
 			<dl className="sa-shortcuts">
 				{ rows.map( ( row ) => (
 					<div key={ row.label } className="sa-shortcuts__row">
@@ -219,7 +219,7 @@ function Palette( { open, onClose }: { open: boolean; onClose: () => void } ) {
 				onClose();
 				setWanted( false );
 				setAttempt( attempt + 1 );
-				toast.show( __( 'Search could not be opened. Try again.', 'store-admin' ), { tone: 'error' } );
+				toast.show( __( 'Search could not be opened. Try again.', 'counterdesk-for-woocommerce' ), { tone: 'error' } );
 			} }
 		>
 			<Suspense fallback={ null }>
@@ -296,7 +296,7 @@ function Shell() {
 			aria-keyshortcuts="Control+K Meta+K"
 		>
 			<Icon name="search" />
-			<span className="sa-shell__searchlabel">{ narrow ? __( 'Search', 'store-admin' ) : __( 'Search orders, products and customers', 'store-admin' ) }</span>
+			<span className="sa-shell__searchlabel">{ narrow ? __( 'Search', 'counterdesk-for-woocommerce' ) : __( 'Search orders, products and customers', 'counterdesk-for-woocommerce' ) }</span>
 			<kbd className="sa-kbd" aria-hidden="true">
 				{ isMac ? 'Cmd K' : 'Ctrl K' }
 			</kbd>
@@ -307,7 +307,7 @@ function Shell() {
 		<div className="sa-app sa-shell">
 			{ /* A button, because a "#" link would be read as a route. */ }
 			<button type="button" className="sa-skip" onClick={ () => main.current?.focus() }>
-				{ __( 'Skip to content', 'store-admin' ) }
+				{ __( 'Skip to content', 'counterdesk-for-woocommerce' ) }
 			</button>
 			<header className="sa-topbar">
 				{ narrow && (
@@ -315,7 +315,7 @@ function Shell() {
 						type="button"
 						className="sa-iconbutton"
 						onClick={ () => setDrawerOpen( true ) }
-						aria-label={ __( 'Open menu', 'store-admin' ) }
+						aria-label={ __( 'Open menu', 'counterdesk-for-woocommerce' ) }
 						aria-haspopup="dialog"
 						aria-expanded={ drawerOpen }
 					>
@@ -328,7 +328,7 @@ function Shell() {
 				<UserMenu onHelp={ openHelp } />
 				{ ! narrow && (
 					<a className="sa-topbar__view" href={ links.store } target="_blank" rel="noreferrer">
-						{ __( 'View store', 'store-admin' ) }
+						{ __( 'View store', 'counterdesk-for-woocommerce' ) }
 					</a>
 				) }
 			</header>

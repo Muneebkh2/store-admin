@@ -33,8 +33,8 @@ function EndedDialog() {
 			setChecking( false );
 			setProblem(
 				state === 'logged-out'
-					? __( 'You are not logged in yet.', 'store-admin' )
-					: __( 'The store could not be reached. Try again.', 'store-admin' )
+					? __( 'You are not logged in yet.', 'counterdesk-for-woocommerce' )
+					: __( 'The store could not be reached. Try again.', 'counterdesk-for-woocommerce' )
 			);
 		}
 	};
@@ -42,15 +42,15 @@ function EndedDialog() {
 	return (
 		<Dialog
 			open
-			title={ __( 'Your session ended', 'store-admin' ) }
+			title={ __( 'Your session ended', 'counterdesk-for-woocommerce' ) }
 			onClose={ dismissSession }
 			footer={
 				<>
 					<Button variant="ghost" onClick={ dismissSession }>
-						{ __( 'Not now', 'store-admin' ) }
+						{ __( 'Not now', 'counterdesk-for-woocommerce' ) }
 					</Button>
 					<Button loading={ checking } onClick={ () => void onContinue() }>
-						{ __( 'Continue', 'store-admin' ) }
+						{ __( 'Continue', 'counterdesk-for-woocommerce' ) }
 					</Button>
 					<a
 						className="sa-button sa-button--primary sa-button--md"
@@ -59,13 +59,13 @@ function EndedDialog() {
 						rel="noopener"
 						data-autofocus
 					>
-						{ __( 'Log in again', 'store-admin' ) }
-						<span className="sa-sr-only">{ __( '(opens in a new tab)', 'store-admin' ) }</span>
+						{ __( 'Log in again', 'counterdesk-for-woocommerce' ) }
+						<span className="sa-sr-only">{ __( '(opens in a new tab)', 'counterdesk-for-woocommerce' ) }</span>
 					</a>
 				</>
 			}
 		>
-			<p>{ __( 'Your unsaved work is still here. Log in in the new tab, then return to this one to carry on.', 'store-admin' ) }</p>
+			<p>{ __( 'Your unsaved work is still here. Log in in the new tab, then return to this one to carry on.', 'counterdesk-for-woocommerce' ) }</p>
 			<p role="alert">{ problem }</p>
 		</Dialog>
 	);

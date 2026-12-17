@@ -2,10 +2,10 @@
 /**
  * Personal data export and erasure for the stock log (staff names).
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,16 +18,16 @@ final class Privacy {
 	}
 
 	public static function exporters( array $exporters ): array {
-		$exporters['store-admin-stock-log'] = array(
-			'exporter_friendly_name' => __( 'Store Admin stock log', 'store-admin' ),
+		$exporters['counterdesk-stock-log'] = array(
+			'exporter_friendly_name' => __( 'Counterdesk stock log', 'counterdesk-for-woocommerce' ),
 			'callback'               => array( self::class, 'export' ),
 		);
 		return $exporters;
 	}
 
 	public static function erasers( array $erasers ): array {
-		$erasers['store-admin-stock-log'] = array(
-			'eraser_friendly_name' => __( 'Store Admin stock log', 'store-admin' ),
+		$erasers['counterdesk-stock-log'] = array(
+			'eraser_friendly_name' => __( 'Counterdesk stock log', 'counterdesk-for-woocommerce' ),
 			'callback'             => array( self::class, 'erase' ),
 		);
 		return $erasers;
@@ -54,28 +54,28 @@ final class Privacy {
 		$data  = array();
 		foreach ( $rows as $row ) {
 			$data[] = array(
-				'group_id'    => 'store-admin-stock-log',
-				'group_label' => __( 'Stock changes', 'store-admin' ),
+				'group_id'    => 'counterdesk-stock-log',
+				'group_label' => __( 'Stock changes', 'counterdesk-for-woocommerce' ),
 				'item_id'     => 'stock-log-' . $row->id,
 				'data'        => array(
 					array(
-						'name'  => __( 'Staff name', 'store-admin' ),
+						'name'  => __( 'Staff name', 'counterdesk-for-woocommerce' ),
 						'value' => $row->user_name,
 					),
 					array(
-						'name'  => __( 'Product', 'store-admin' ),
+						'name'  => __( 'Product', 'counterdesk-for-woocommerce' ),
 						'value' => $row->product_name,
 					),
 					array(
-						'name'  => __( 'Change', 'store-admin' ),
+						'name'  => __( 'Change', 'counterdesk-for-woocommerce' ),
 						'value' => $row->delta,
 					),
 					array(
-						'name'  => __( 'Reason', 'store-admin' ),
+						'name'  => __( 'Reason', 'counterdesk-for-woocommerce' ),
 						'value' => $row->reason,
 					),
 					array(
-						'name'  => __( 'Date (UTC)', 'store-admin' ),
+						'name'  => __( 'Date (UTC)', 'counterdesk-for-woocommerce' ),
 						'value' => $row->date_created_gmt,
 					),
 				),
@@ -108,7 +108,7 @@ final class Privacy {
 		return array(
 			'items_removed'  => $removed > 0,
 			'items_retained' => $failed,
-			'messages'       => $failed ? array( __( 'The stock log could not be anonymised.', 'store-admin' ) ) : array(),
+			'messages'       => $failed ? array( __( 'The stock log could not be anonymised.', 'counterdesk-for-woocommerce' ) ) : array(),
 			'done'           => $removed < self::PER_PAGE,
 		);
 	}

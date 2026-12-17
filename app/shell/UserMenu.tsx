@@ -19,7 +19,7 @@ function PreferencesForm( { onClose }: { onClose: () => void } ) {
 		mutationFn: () => apiPost< Preferences >( '/preferences', changes ),
 		onSuccess: ( data ) => {
 			client.setQueryData( KEY, data );
-			toast.show( __( 'Preferences saved.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Preferences saved.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 			onClose();
 		},
 	} );
@@ -39,31 +39,31 @@ function PreferencesForm( { onClose }: { onClose: () => void } ) {
 	return (
 		<Dialog
 			open
-			title={ __( 'Preferences', 'store-admin' ) }
+			title={ __( 'Preferences', 'counterdesk-for-woocommerce' ) }
 			onClose={ onClose }
 			footer={
 				<>
-					<Button onClick={ onClose }>{ __( 'Cancel', 'store-admin' ) }</Button>
+					<Button onClick={ onClose }>{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }</Button>
 					<Button variant="primary" disabled={ ! values } loading={ save.isPending } onClick={ () => save.mutate() }>
-						{ __( 'Save', 'store-admin' ) }
+						{ __( 'Save', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</>
 			}
 		>
 			{ saved.isPending && <Skeleton lines={ 3 } /> }
 			{ saved.error && (
-				<Banner tone="danger" actions={ <Button size="sm" onClick={ () => void saved.refetch() }>{ __( 'Retry', 'store-admin' ) }</Button> }>
+				<Banner tone="danger" actions={ <Button size="sm" onClick={ () => void saved.refetch() }>{ __( 'Retry', 'counterdesk-for-woocommerce' ) }</Button> }>
 					{ saved.error.message }
 				</Banner>
 			) }
 			{ save.error && <Banner tone="danger">{ save.error.message }</Banner> }
 			{ values && (
 				<fieldset className="sa-preferences">
-					<legend>{ __( 'When I open these from the WordPress menu, use Store Admin', 'store-admin' ) }</legend>
-					{ caps.orders && choice( 'openOrdersHere', __( 'Orders', 'store-admin' ) ) }
-					{ caps.products && choice( 'openProductsHere', __( 'Products', 'store-admin' ) ) }
+					<legend>{ __( 'When I open these from the WordPress menu, use Counterdesk', 'counterdesk-for-woocommerce' ) }</legend>
+					{ caps.orders && choice( 'openOrdersHere', __( 'Orders', 'counterdesk-for-woocommerce' ) ) }
+					{ caps.products && choice( 'openProductsHere', __( 'Products', 'counterdesk-for-woocommerce' ) ) }
 					<p className="sa-preferences__hint">
-						{ __( '"Open classic view" always opens the classic screens. This setting is only for you.', 'store-admin' ) }
+						{ __( '"Open classic view" always opens the classic screens. This setting is only for you.', 'counterdesk-for-woocommerce' ) }
 					</p>
 				</fieldset>
 			) }
@@ -131,7 +131,7 @@ export function UserMenu( { onHelp }: { onHelp: () => void } ) {
 						} }
 					>
 						<Icon name="settings" />
-						{ __( 'Preferences', 'store-admin' ) }
+						{ __( 'Preferences', 'counterdesk-for-woocommerce' ) }
 					</button>
 				</li>
 				<li>
@@ -145,13 +145,13 @@ export function UserMenu( { onHelp }: { onHelp: () => void } ) {
 						} }
 					>
 						<Icon name="keyboard" />
-						{ __( 'Keyboard shortcuts', 'store-admin' ) }
+						{ __( 'Keyboard shortcuts', 'counterdesk-for-woocommerce' ) }
 					</button>
 				</li>
 				<li>
 					<a className="sa-nav__link" href={ links.wordpress }>
 						<Icon name="wordpress" />
-						{ __( 'Back to WordPress', 'store-admin' ) }
+						{ __( 'Back to WordPress', 'counterdesk-for-woocommerce' ) }
 					</a>
 				</li>
 			</ul>

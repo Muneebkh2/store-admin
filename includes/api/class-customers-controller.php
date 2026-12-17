@@ -2,13 +2,13 @@
 /**
  * Customers, guests included, from WooCommerce's lookup tables.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Order_Query;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Order_Query;
+use Counterdesk\Data\Serializer;
 use WP_Error;
 use WP_REST_Request;
 
@@ -129,7 +129,7 @@ final class Customers_Controller extends Controller {
 				return array(
 					'id'         => (int) $row->customer_id,
 					'userId'     => $row->user_id ? (int) $row->user_id : null,
-					'name'       => $name ?: ( $row->username ?: __( 'Guest', 'store-admin' ) ),
+					'name'       => $name ?: ( $row->username ?: __( 'Guest', 'counterdesk-for-woocommerce' ) ),
 					'email'      => (string) $row->email,
 					'city'       => (string) $row->city,
 					'country'    => (string) $row->country,

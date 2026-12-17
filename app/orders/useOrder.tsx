@@ -54,7 +54,7 @@ export function useOrderStatus( id: number ) {
 			toast.show(
 				sprintf(
 					/* translators: 1: order number, 2: order status. */
-					__( 'Order #%1$s is now %2$s.', 'store-admin' ),
+					__( 'Order #%1$s is now %2$s.', 'counterdesk-for-woocommerce' ),
 					fresh.number,
 					fresh.statusLabel
 				),
@@ -98,11 +98,11 @@ export function useOrderStatus( id: number ) {
 			tone="warning"
 			actions={
 				<Button size="sm" variant="secondary" loading={ query.isFetching } onClick={ () => void reload() }>
-					{ __( 'Reload', 'store-admin' ) }
+					{ __( 'Reload', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			}
 		>
-			{ __( 'Changed by someone else since you opened it', 'store-admin' ) }
+			{ __( 'Changed by someone else since you opened it', 'counterdesk-for-woocommerce' ) }
 		</Banner>
 	);
 
@@ -114,7 +114,7 @@ export function useOrderStatus( id: number ) {
 				confirming
 					? sprintf(
 							/* translators: 1: order number, 2: order status. */
-							__( 'Order #%1$s will change to %2$s. The customer may be emailed about it.', 'store-admin' ),
+							__( 'Order #%1$s will change to %2$s. The customer may be emailed about it.', 'counterdesk-for-woocommerce' ),
 							order?.number ?? String( id ),
 							statusLabel( confirming.status )
 					  )

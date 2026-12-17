@@ -9,22 +9,22 @@ import { dateShort, money } from '../lib/format';
 import { countryName, customerName } from './helpers';
 
 const SEGMENTS: { id: CustomerSegment; label: string }[] = [
-	{ id: 'all', label: __( 'All', 'store-admin' ) },
-	{ id: 'new', label: __( 'New', 'store-admin' ) },
-	{ id: 'returning', label: __( 'Returning', 'store-admin' ) },
-	{ id: 'top', label: __( 'Top spenders', 'store-admin' ) },
+	{ id: 'all', label: __( 'All', 'counterdesk-for-woocommerce' ) },
+	{ id: 'new', label: __( 'New', 'counterdesk-for-woocommerce' ) },
+	{ id: 'returning', label: __( 'Returning', 'counterdesk-for-woocommerce' ) },
+	{ id: 'top', label: __( 'Top spenders', 'counterdesk-for-woocommerce' ) },
 ];
 
 const COLUMNS: Column< CustomerRow >[] = [
 	{
 		id: 'customer',
-		header: __( 'Customer', 'store-admin' ),
+		header: __( 'Customer', 'counterdesk-for-woocommerce' ),
 		// DataTable wraps this cell in the button that opens the profile, so it holds phrasing content only.
 		render: ( row ) => (
 			<span className="sa-customer-cell">
 				<span className="sa-customer-cell__name">
 					{ customerName( row ) }
-					{ row.userId === null && <Badge>{ __( 'Guest', 'store-admin' ) }</Badge> }
+					{ row.userId === null && <Badge>{ __( 'Guest', 'counterdesk-for-woocommerce' ) }</Badge> }
 				</span>
 				{ row.email && row.name.trim() && <span className="sa-customer-muted">{ row.email }</span> }
 			</span>
@@ -32,17 +32,17 @@ const COLUMNS: Column< CustomerRow >[] = [
 	},
 	{
 		id: 'location',
-		header: __( 'Location', 'store-admin' ),
+		header: __( 'Location', 'counterdesk-for-woocommerce' ),
 		hideOnMobile: true,
 		render: ( row ) => [ row.city, countryName( row.country ) ].filter( Boolean ).join( ', ' ) || '—',
 	},
-	{ id: 'orders', header: __( 'Orders', 'store-admin' ), align: 'end', render: ( row ) => row.orderCount },
-	{ id: 'spent', header: __( 'Total spent', 'store-admin' ), align: 'end', render: ( row ) => money( row.totalSpent ) },
+	{ id: 'orders', header: __( 'Orders', 'counterdesk-for-woocommerce' ), align: 'end', render: ( row ) => row.orderCount },
+	{ id: 'spent', header: __( 'Total spent', 'counterdesk-for-woocommerce' ), align: 'end', render: ( row ) => money( row.totalSpent ) },
 	{
 		id: 'last',
-		header: __( 'Last order', 'store-admin' ),
+		header: __( 'Last order', 'counterdesk-for-woocommerce' ),
 		hideOnMobile: true,
-		render: ( row ) => ( row.lastOrder ? dateShort( row.lastOrder ) : __( 'No orders yet', 'store-admin' ) ),
+		render: ( row ) => ( row.lastOrder ? dateShort( row.lastOrder ) : __( 'No orders yet', 'counterdesk-for-woocommerce' ) ),
 	},
 ];
 
@@ -74,7 +74,7 @@ export default function CustomerList() {
 	const filtered = segment !== 'all' || search !== '';
 
 	return (
-		<Page title={ __( 'Customers', 'store-admin' ) }>
+		<Page title={ __( 'Customers', 'counterdesk-for-woocommerce' ) }>
 			<Tabs
 				tabs={ SEGMENTS }
 				active={ segment }
@@ -85,7 +85,7 @@ export default function CustomerList() {
 					<SearchField
 						value={ search }
 						onChange={ ( value: string ) => setParam( 'search', value ) }
-						placeholder={ __( 'Search by name or email', 'store-admin' ) }
+						placeholder={ __( 'Search by name or email', 'counterdesk-for-woocommerce' ) }
 					/>
 				}
 			>
@@ -103,8 +103,8 @@ export default function CustomerList() {
 					empty={
 						filtered ? (
 							<EmptyState
-								title={ __( 'No customers match', 'store-admin' ) }
-								body={ __( 'Try another group or a different search.', 'store-admin' ) }
+								title={ __( 'No customers match', 'counterdesk-for-woocommerce' ) }
+								body={ __( 'Try another group or a different search.', 'counterdesk-for-woocommerce' ) }
 								action={
 									<Button
 										onClick={ () => {
@@ -112,14 +112,14 @@ export default function CustomerList() {
 											setSearchParams( {}, { replace: true } );
 										} }
 									>
-										{ __( 'Show all customers', 'store-admin' ) }
+										{ __( 'Show all customers', 'counterdesk-for-woocommerce' ) }
 									</Button>
 								}
 							/>
 						) : (
 							<EmptyState
-								title={ __( 'No customers yet', 'store-admin' ) }
-								body={ __( 'People appear here when they register or place an order, including guests.', 'store-admin' ) }
+								title={ __( 'No customers yet', 'counterdesk-for-woocommerce' ) }
+								body={ __( 'People appear here when they register or place an order, including guests.', 'counterdesk-for-woocommerce' ) }
 							/>
 						)
 					}

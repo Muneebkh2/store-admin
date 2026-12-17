@@ -2,10 +2,10 @@
 /**
  * Creating orders and changing their addresses and items, the way classic does it.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use Automattic\WooCommerce\Caches\OrderCache;
 use WC_Customer;
@@ -39,7 +39,7 @@ final class Order_Editor {
 		'phone'     => 'phone',
 	);
 
-	private static function error( string $message, string $code = 'store_admin_invalid', int $status = 400 ): WP_Error {
+	private static function error( string $message, string $code = 'counterdesk_invalid', int $status = 400 ): WP_Error {
 		return new WP_Error( $code, $message, array( 'status' => $status ) );
 	}
 
@@ -59,7 +59,7 @@ final class Order_Editor {
 		// Lock names are server-wide and at most 64 characters.
 		$name = 'sa_order_' . md5( DB_NAME . $wpdb->prefix . $order_id );
 		if ( '1' !== (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK( %s, 5 )', $name ) ) ) { // phpcs:ignore WordPress.DB
-			return self::error( __( 'This order is being changed somewhere else. Try again in a moment.', 'store-admin' ), 'store_admin_order_busy', 409 );
+			return self::error( __( 'This order is being changed somewhere else. Try again in a moment.', 'counterdesk-for-woocommerce' ), 'counterdesk_order_busy', 409 );
 		}
 		try {
 			// The order may have been read before the lock was ours.
@@ -107,8 +107,8 @@ final class Order_Editor {
 		try {
 			$result = $callback();
 		} catch ( \Throwable $e ) {
-			wc_get_logger()->error( 'Order change undone: ' . $e->getMessage(), array( 'source' => 'store-admin' ) );
-			$result = self::error( __( 'The change could not be saved. Nothing was changed.', 'store-admin' ), 'store_admin_failed', 500 );
+			wc_get_logger()->error( 'Order change undone: ' . $e->getMessage(), array( 'source' => 'counterdesk' ) );
+			$result = self::error( __( 'The change could not be saved. Nothing was changed.', 'counterdesk-for-woocommerce' ), 'counterdesk_failed', 500 );
 		}
 		wc_transaction_query( is_wp_error( $result ) ? 'rollback' : 'commit' );
 		if ( is_wp_error( $result ) ) {
@@ -185,15 +185,15 @@ final class Order_Editor {
 		}
 		if ( $country !== ( $current['country'] ?? '' ) || $state !== ( $current['state'] ?? '' ) ) {
 			if ( '' !== $country && ! isset( WC()->countries->get_countries()[ $country ] ) ) {
-				return self::error( __( 'Choose a country from the list.', 'store-admin' ) );
+				return self::error( __( 'Choose a country from the list.', 'counterdesk-for-woocommerce' ) );
 			}
 			$states = '' === $country ? array() : (array) ( WC()->countries->get_states( $country ) ?: array() );
 			if ( '' !== $state && $states && ! isset( $states[ $state ] ) ) {
-				return self::error( __( 'Choose a state or county that belongs to the country.', 'store-admin' ) );
+				return self::error( __( 'Choose a state or county that belongs to the country.', 'counterdesk-for-woocommerce' ) );
 			}
 		}
 		if ( '' !== ( $out['email'] ?? '' ) && $out['email'] !== ( $current['email'] ?? '' ) && ! is_email( $out['email'] ) ) {
-			return self::error( __( 'The billing email address is not valid.', 'store-admin' ) );
+			return self::error( __( 'The billing email address is not valid.', 'counterdesk-for-woocommerce' ) );
 		}
 		return $out;
 	}
@@ -227,7 +227,7 @@ final class Order_Editor {
 		self::touch( $order, (int) $order->get_date_modified()?->getTimestamp() );
 		$order->save();
 		return method_exists( $order, 'get_last_save_error' ) && $order->get_last_save_error()
-			? self::error( __( 'The change could not be saved.', 'store-admin' ), 'store_admin_failed', 500 )
+			? self::error( __( 'The change could not be saved.', 'counterdesk-for-woocommerce' ), 'counterdesk_failed', 500 )
 			: true;
 	}
 
@@ -240,9 +240,9 @@ final class Order_Editor {
 
 	private static function quantity_error( mixed $quantity ): ?WP_Error {
 		if ( (float) $quantity <= 0 ) {
-			return self::error( __( 'Quantities must be more than zero. Remove the line instead.', 'store-admin' ) );
+			return self::error( __( 'Quantities must be more than zero. Remove the line instead.', 'counterdesk-for-woocommerce' ) );
 		}
-		return (float) wc_stock_amount( $quantity ) === (float) $quantity ? null : self::error( __( 'This store sells whole numbers only.', 'store-admin' ) );
+		return (float) wc_stock_amount( $quantity ) === (float) $quantity ? null : self::error( __( 'This store sells whole numbers only.', 'counterdesk-for-woocommerce' ) );
 	}
 
 	/** Checks a line for a product that is not on the order yet. */
@@ -258,12 +258,12 @@ final class Order_Editor {
 			|| ! current_user_can( 'edit_product', $product->get_id() )
 			|| $product->is_type( 'variation' ) !== ( $variation_id > 0 )
 			|| ( $variation_id && $product->get_parent_id() !== $product_id ) ) {
-			return self::error( __( 'One of the products was not found. Remove it and choose it again.', 'store-admin' ) );
+			return self::error( __( 'One of the products was not found. Remove it and choose it again.', 'counterdesk-for-woocommerce' ) );
 		}
 		$name = self::plain( $product->get_name() );
 		if ( $product->is_type( self::NOT_SOLD ) ) {
 			/* translators: %s: product name. */
-			return self::error( sprintf( __( '%s cannot be ordered by itself. Choose one of its variations or another product.', 'store-admin' ), $name ) );
+			return self::error( sprintf( __( '%s cannot be ordered by itself. Choose one of its variations or another product.', 'counterdesk-for-woocommerce' ), $name ) );
 		}
 		$price = $line['unitPrice'] ?? null;
 		// The lookup shows a rounded price: keep the exact one when it was not changed.
@@ -272,7 +272,7 @@ final class Order_Editor {
 		}
 		if ( null === $price && '' === $product->get_price() ) {
 			/* translators: %s: product name. */
-			return self::error( sprintf( __( '%s has no price. Enter one.', 'store-admin' ), $name ) );
+			return self::error( sprintf( __( '%s has no price. Enter one.', 'counterdesk-for-woocommerce' ), $name ) );
 		}
 		return array(
 			'product'  => $product,
@@ -303,10 +303,10 @@ final class Order_Editor {
 	private static function new_extra( array $extra ): array|WP_Error {
 		$name = sanitize_text_field( $extra['name'] );
 		if ( '' === $name ) {
-			return self::error( __( 'Give every shipping cost and fee a name.', 'store-admin' ) );
+			return self::error( __( 'Give every shipping cost and fee a name.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( (float) $extra['total'] < 0 ) {
-			return self::error( __( 'Amounts cannot be negative.', 'store-admin' ) );
+			return self::error( __( 'Amounts cannot be negative.', 'counterdesk-for-woocommerce' ) );
 		}
 		return array(
 			'kind'  => $extra['kind'],
@@ -401,7 +401,7 @@ final class Order_Editor {
 			return $error;
 		}
 		if ( ! isset( $line['unitPrice'] ) ) {
-			return self::error( __( 'Every line needs a price.', 'store-admin' ) );
+			return self::error( __( 'Every line needs a price.', 'counterdesk-for-woocommerce' ) );
 		}
 		$old      = (float) $item->get_quantity();
 		$quantity = wc_stock_amount( $line['quantity'] );
@@ -413,7 +413,7 @@ final class Order_Editor {
 		}
 		if ( $quantity < abs( (float) $order->get_qty_refunded_for_item( $item->get_id() ) ) ) {
 			/* translators: %s: product name. */
-			return self::error( sprintf( __( 'More of %s was already refunded than that.', 'store-admin' ), self::plain( $item->get_name() ) ) );
+			return self::error( sprintf( __( 'More of %s was already refunded than that.', 'counterdesk-for-woocommerce' ), self::plain( $item->get_name() ) ) );
 		}
 		$subtotal = (float) $item->get_subtotal();
 		$total    = (float) $item->get_total();
@@ -423,14 +423,14 @@ final class Order_Editor {
 			$new_subtotal = (float) $line['unitPrice'] * $quantity;
 			$new_total    = $subtotal > 0 ? $new_subtotal * $total / $subtotal : $new_subtotal;
 			/* translators: 1: old price, 2: new price. */
-			$note[] = sprintf( __( 'price %1$s to %2$s', 'store-admin' ), $shown, Serializer::price( $line['unitPrice'] ) );
+			$note[] = sprintf( __( 'price %1$s to %2$s', 'counterdesk-for-woocommerce' ), $shown, Serializer::price( $line['unitPrice'] ) );
 		} else {
 			$new_subtotal = $subtotal * $scale;
 			$new_total    = $total * $scale;
 		}
 		if ( (float) $quantity !== $old ) {
 			/* translators: 1: old quantity, 2: new quantity. */
-			array_unshift( $note, sprintf( __( 'quantity %1$s to %2$s', 'store-admin' ), Serializer::number( $old ), Serializer::number( $quantity ) ) );
+			array_unshift( $note, sprintf( __( 'quantity %1$s to %2$s', 'counterdesk-for-woocommerce' ), Serializer::number( $old ), Serializer::number( $quantity ) ) );
 		}
 		return array(
 			'quantity' => $quantity,
@@ -448,10 +448,10 @@ final class Order_Editor {
 	 */
 	public static function save_items( WC_Order $order, array $lines, array $extras ): true|WP_Error {
 		if ( ! $order->is_editable() ) {
-			return self::error( __( 'The items of this order can no longer be changed. Refund it instead, or create a new order.', 'store-admin' ) );
+			return self::error( __( 'The items of this order can no longer be changed. Refund it instead, or create a new order.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( ! $lines && ! $extras ) {
-			return self::error( __( 'An order needs at least one item.', 'store-admin' ) );
+			return self::error( __( 'An order needs at least one item.', 'counterdesk-for-woocommerce' ) );
 		}
 
 		// Everything is checked before anything is written.
@@ -472,7 +472,7 @@ final class Order_Editor {
 				continue;
 			}
 			if ( isset( $kept[ $id ] ) || ! ( $items[ $id ] ?? null ) instanceof WC_Order_Item_Product ) {
-				return self::error( __( 'One of the lines is not on this order, or is listed twice. Reload the order and try again.', 'store-admin' ) );
+				return self::error( __( 'One of the lines is not on this order, or is listed twice. Reload the order and try again.', 'counterdesk-for-woocommerce' ) );
 			}
 			$kept[ $id ] = true;
 			$change      = self::line_change( $order, $items[ $id ], $line );
@@ -498,7 +498,7 @@ final class Order_Editor {
 			}
 			$item = $others[ $id ] ?? null;
 			if ( isset( $kept[ $id ] ) || ! $item || $item->get_type() !== $extra['kind'] ) {
-				return self::error( __( 'One of the shipping costs or fees is not on this order, or is listed twice. Reload the order and try again.', 'store-admin' ) );
+				return self::error( __( 'One of the shipping costs or fees is not on this order, or is listed twice. Reload the order and try again.', 'counterdesk-for-woocommerce' ) );
 			}
 			$kept[ $id ] = true;
 			$old_name    = self::plain( $item->get_name() );
@@ -521,30 +521,30 @@ final class Order_Editor {
 			}
 			if ( null !== $total && (float) $total < (float) $order->get_total_refunded_for_item( $id, $item->get_type() ) ) {
 				/* translators: %s: name of a fee or shipping cost. */
-				return self::error( sprintf( __( 'More of %s was already refunded than that.', 'store-admin' ), $old_name ) );
+				return self::error( sprintf( __( 'More of %s was already refunded than that.', 'counterdesk-for-woocommerce' ), $old_name ) );
 			}
 			$changed_extras[ $id ] = array( null === $name ? null : $valid['name'], null === $total ? null : $valid['total'] );
 			$notes[]               = null === $total
 				/* translators: 1: old name, 2: new name. */
-				? sprintf( __( '%1$s renamed to %2$s', 'store-admin' ), $old_name, $valid['name'] )
+				? sprintf( __( '%1$s renamed to %2$s', 'counterdesk-for-woocommerce' ), $old_name, $valid['name'] )
 				: ( $name ? $valid['name'] : $old_name ) . ': ' . $old_total . ' → ' . Serializer::price( $total );
 		}
 		$removed = array_diff_key( $items + $others, $kept );
 		foreach ( $removed as $id => $item ) {
 			if ( $order->get_qty_refunded_for_item( $id, $item->get_type() ) || (float) $order->get_total_refunded_for_item( $id, $item->get_type() ) ) {
 				/* translators: %s: item name. */
-				return self::error( sprintf( __( '%s was partly refunded, so it has to stay on the order.', 'store-admin' ), self::plain( $item->get_name() ) ) );
+				return self::error( sprintf( __( '%s was partly refunded, so it has to stay on the order.', 'counterdesk-for-woocommerce' ), self::plain( $item->get_name() ) ) );
 			}
 			/* translators: %s: item name. */
-			$notes[] = sprintf( __( 'removed %s', 'store-admin' ), self::plain( $item->get_name() ) );
+			$notes[] = sprintf( __( 'removed %s', 'counterdesk-for-woocommerce' ), self::plain( $item->get_name() ) );
 		}
 		foreach ( $added as $line ) {
 			/* translators: 1: product name, 2: quantity. */
-			$notes[] = sprintf( __( 'added %1$s × %2$s', 'store-admin' ), $line['name'], Serializer::number( $line['quantity'] ) );
+			$notes[] = sprintf( __( 'added %1$s × %2$s', 'counterdesk-for-woocommerce' ), $line['name'], Serializer::number( $line['quantity'] ) );
 		}
 		foreach ( $new_extras as $extra ) {
 			/* translators: 1: name, 2: amount. */
-			$notes[] = sprintf( __( 'added %1$s (%2$s)', 'store-admin' ), $extra['name'], Serializer::price( $extra['total'] ) );
+			$notes[] = sprintf( __( 'added %1$s (%2$s)', 'counterdesk-for-woocommerce' ), $extra['name'], Serializer::price( $extra['total'] ) );
 		}
 		if ( ! $notes ) {
 			return true;
@@ -635,17 +635,17 @@ final class Order_Editor {
 				$fresh = wc_get_order( $order_id );
 				self::recalculate( $fresh, array_filter( $taxes, 'is_array' ) );
 				if ( (float) $fresh->get_total() < (float) $fresh->get_total_refunded() ) {
-					return self::error( __( 'More than that was already refunded on this order.', 'store-admin' ) );
+					return self::error( __( 'More than that was already refunded on this order.', 'counterdesk-for-woocommerce' ) );
 				}
 				self::touch( $fresh, $before );
 				$fresh->save();
 				self::assert_saved( $fresh );
 
 				/* translators: %s: list of changes. */
-				$note = sprintf( __( 'Items changed. %s.', 'store-admin' ), implode( '; ', $notes ) );
+				$note = sprintf( __( 'Items changed. %s.', 'counterdesk-for-woocommerce' ), implode( '; ', $notes ) );
 				if ( $stock ) {
 					/* translators: %s: list of products with old and new stock. */
-					$note .= ' ' . sprintf( __( 'Stock: %s.', 'store-admin' ), implode( ', ', $stock ) );
+					$note .= ' ' . sprintf( __( 'Stock: %s.', 'counterdesk-for-woocommerce' ), implode( ', ', $stock ) );
 				}
 				$fresh->add_order_note( esc_html( $note ), 0, true );
 				return true;
@@ -660,7 +660,7 @@ final class Order_Editor {
 	public static function create( array $input ): WC_Order|WP_Error {
 		$customer_id = (int) $input['customerId'];
 		if ( $customer_id && ( ! self::can_see_customers() || ! get_userdata( $customer_id ) ) ) {
-			return self::error( __( 'That customer was not found.', 'store-admin' ) );
+			return self::error( __( 'That customer was not found.', 'counterdesk-for-woocommerce' ) );
 		}
 		$addresses = array();
 		foreach ( array( 'billing', 'shipping' ) as $kind ) {
@@ -670,7 +670,7 @@ final class Order_Editor {
 			}
 		}
 		if ( ! $input['lines'] ) {
-			return self::error( __( 'An order needs at least one item.', 'store-admin' ) );
+			return self::error( __( 'An order needs at least one item.', 'counterdesk-for-woocommerce' ) );
 		}
 		$lines  = array_map( array( self::class, 'new_line' ), $input['lines'] );
 		$extras = array_map( array( self::class, 'new_extra' ), $input['extras'] );
@@ -688,7 +688,7 @@ final class Order_Editor {
 						'status'        => 'pending',
 						'customer_id'   => $customer_id,
 						'customer_note' => sanitize_textarea_field( $input['customerMessage'] ),
-						'created_via'   => 'store-admin',
+						'created_via'   => 'counterdesk',
 					)
 				);
 				if ( is_wp_error( $order ) ) {
@@ -711,7 +711,7 @@ final class Order_Editor {
 				$order->save();
 				self::assert_saved( $order );
 				self::recalculate( $order );
-				$order->add_order_note( esc_html__( 'Order created in Store Admin.', 'store-admin' ), 0, true );
+				$order->add_order_note( esc_html__( 'Order created in Counterdesk.', 'counterdesk-for-woocommerce' ), 0, true );
 				return $order;
 			},
 			static function () use ( &$order_id ): void {
@@ -724,7 +724,7 @@ final class Order_Editor {
 		// Last, so that stock and emails see a complete order.
 		if ( 'pending' !== $input['status'] && ! $order->update_status( $input['status'], '', true ) ) {
 			/* translators: %s: order number. */
-			return self::error( sprintf( __( 'Order %s was created, but its status could not be set. It is still pending.', 'store-admin' ), $order->get_order_number() ), 'store_admin_failed', 500 );
+			return self::error( sprintf( __( 'Order %s was created, but its status could not be set. It is still pending.', 'counterdesk-for-woocommerce' ), $order->get_order_number() ), 'counterdesk_failed', 500 );
 		}
 		return wc_get_order( $order->get_id() ) ?: $order;
 	}

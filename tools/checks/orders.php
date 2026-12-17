@@ -92,7 +92,7 @@ try {
 	$check( 'countries with states', 200 === $s && in_array( 'TX', array_column( $b['US']['states'], 'code' ), true ) && array() === $b['DE']['states'] || count( $b ) > 200, "got $s" );
 
 	// Create: what is refused leaves nothing behind.
-	$o_count = static fn(): int => count( wc_get_orders( array( 'created_via' => 'store-admin', 'limit' => -1, 'return' => 'ids' ) ) );
+	$o_count = static fn(): int => count( wc_get_orders( array( 'created_via' => 'counterdesk', 'limit' => -1, 'return' => 'ids' ) ) );
 	$before  = $o_count();
 	$o_bad   = array(
 		'unknown country'          => array( 'billing' => array( 'country' => 'ZZ' ) + $o_new['billing'] ),
@@ -110,7 +110,7 @@ try {
 	);
 	foreach ( $o_bad as $why => $change ) {
 		list( $s, $b ) = $call( 'POST', '/orders', $change + $o_new );
-		$check( "create refuses $why", 400 === $s && 'store_admin_invalid' === $b['code'], "got $s" );
+		$check( "create refuses $why", 400 === $s && 'counterdesk_invalid' === $b['code'], "got $s" );
 		if ( 200 === $s ) {
 			$o_orders[] = $b['id'];
 		}
@@ -121,7 +121,7 @@ try {
 	$o_id          = $o_orders[] = (int) ( $b['id'] ?? 0 );
 	$order         = wc_get_order( $o_id );
 	$check( 'create on hold, total 25.50', 200 === $s && 'on-hold' === $b['status'] && '25.50' === $b['total'], "got $s " . ( $b['message'] ?? $b['total'] ) );
-	$check( 'created_via, message, no staff IP', 'store-admin' === $order->get_created_via() && "Line one\nLine two" === $order->get_customer_note() && '' === $order->get_customer_ip_address() );
+	$check( 'created_via, message, no staff IP', 'counterdesk' === $order->get_created_via() && "Line one\nLine two" === $order->get_customer_note() && '' === $order->get_customer_ip_address() );
 	$check( 'on hold took stock: 20 to 18', 18 === $o_stock( $o_a ), 'got ' . $o_stock( $o_a ) );
 	list( $s, $b ) = $call( 'POST', '/orders', array( 'customerId' => $o_buyer, 'status' => 'pending', 'lines' => array( array( 'productId' => $o_parent_id, 'variationId' => $o_var_id, 'quantity' => 1, 'unitPrice' => '25.00' ), array( 'productId' => $o_b, 'variationId' => 0, 'quantity' => 1 ) ), 'extras' => array() ) + $o_new );
 	$o_pending     = $o_orders[] = (int) ( $b['id'] ?? 0 );
@@ -131,7 +131,7 @@ try {
 	list( $s, $e ) = $call( 'GET', "/orders/$o_id/editor" );
 	$check( 'editor', 200 === $s && $e['itemsEditable'] && '10.00' === $e['lines'][0]['unitPrice'] && 2 === count( $e['extras'] ), "got $s" );
 	$o_mod = static function () use ( &$o_id ): ?string {
-		return StoreAdmin\Data\Serializer::date( wc_get_order( $o_id )->get_date_modified() );
+		return Counterdesk\Data\Serializer::date( wc_get_order( $o_id )->get_date_modified() );
 	};
 	list( $s, $b ) = $call( 'PUT', "/orders/$o_id/details", array( 'expectedModified' => $e['order']['dateModified'], 'billing' => array( 'city' => 'Dallas' ) + $o_new['billing'], 'customerMessage' => 'Changed' ) );
 	$check( 'details saved, shipping untouched', 200 === $s && 'Dallas' === $b['order']['billing']['city'] && 'Austin' === $b['order']['shipping']['city'] && 'Changed' === $b['order']['customerMessage'], "got $s" );

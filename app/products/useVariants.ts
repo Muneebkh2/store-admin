@@ -147,7 +147,7 @@ export function useVariants( productId: number, active: boolean ) {
 			const row: VariantErrors =
 				regularPrice !== undefined || salePrice !== undefined ? priceErrors( values.regularPrice, values.salePrice ) : {};
 			if ( values.stock === 'tracked' && parseDelta( values.delta ) === null ) {
-				row.delta = __( 'Whole numbers only', 'store-admin' );
+				row.delta = __( 'Whole numbers only', 'counterdesk-for-woocommerce' );
 			}
 			if ( Object.keys( row ).length ) {
 				found[ id ] = row;
@@ -172,7 +172,7 @@ export function useVariants( productId: number, active: boolean ) {
 				const again = result.failed.flatMap( ( { id, code } ) => {
 					const item = batch.find( ( sent ) => sent.id === id );
 					const now = fresh.get( id );
-					return item && now && code === 'store_admin_conflict' && onlyStockMoved( now, drafts[ id ].base )
+					return item && now && code === 'counterdesk_conflict' && onlyStockMoved( now, drafts[ id ].base )
 						? [ { ...item, expectedModified: now.dateModified } ]
 						: [];
 				} );
@@ -182,10 +182,10 @@ export function useVariants( productId: number, active: boolean ) {
 					second.variations.forEach( ( variation ) => fresh.set( variation.id, variation ) );
 					result = { ...second, failed: [ ...result.failed.filter( ( item ) => ! ids.includes( item.id ) ), ...second.failed ] };
 				}
-				const conflicts = result.failed.filter( ( item ) => item.code === 'store_admin_conflict' ).map( ( item ) => item.id );
+				const conflicts = result.failed.filter( ( item ) => item.code === 'counterdesk_conflict' ).map( ( item ) => item.id );
 				result.failed.forEach( ( { id, message } ) => {
 					failed[ id ] = conflicts.includes( id )
-						? __( 'This variant was changed by someone else. Your changes are still here: check them and save again.', 'store-admin' )
+						? __( 'This variant was changed by someone else. Your changes are still here: check them and save again.', 'counterdesk-for-woocommerce' )
 						: message;
 				} );
 				await client.cancelQueries( { queryKey: variantsKey( productId ) } );
@@ -215,7 +215,7 @@ export function useVariants( productId: number, active: boolean ) {
 				const unsure = ! ( error instanceof ApiError ) || error.status === 0 || error.status >= 500;
 				if ( unsure && batch.some( ( item ) => item.stockDelta ) ) {
 					throw new Error(
-						`${ ( error as Error ).message } ${ __( 'Some stock changes may have been saved: reload the variants and check the quantities before trying again.', 'store-admin' ) }`
+						`${ ( error as Error ).message } ${ __( 'Some stock changes may have been saved: reload the variants and check the quantities before trying again.', 'counterdesk-for-woocommerce' ) }`
 					);
 				}
 				throw error;

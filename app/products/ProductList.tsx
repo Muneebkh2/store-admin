@@ -38,14 +38,14 @@ function StatusCell( { row }: { row: ProductRow } ) {
 			refreshCatalog( client );
 			toast.show(
 				/* translators: 1: product name, 2: new status. */
-				sprintf( __( '%1$s: %2$s', 'store-admin' ), fresh.name, statusLabel( fresh.status ) ),
+				sprintf( __( '%1$s: %2$s', 'counterdesk-for-woocommerce' ), fresh.name, statusLabel( fresh.status ) ),
 				{ tone: 'success' }
 			);
 		} catch ( error ) {
 			if ( error instanceof ApiError && error.status === 409 ) {
-				toast.show( __( 'Changed by someone else since you opened it.', 'store-admin' ), {
+				toast.show( __( 'Changed by someone else since you opened it.', 'counterdesk-for-woocommerce' ), {
 					tone: 'error',
-					action: { label: __( 'Reload', 'store-admin' ), onClick: () => refreshCatalog( client ) },
+					action: { label: __( 'Reload', 'counterdesk-for-woocommerce' ), onClick: () => refreshCatalog( client ) },
 				} );
 			} else {
 				toast.show( ( error as Error ).message, { tone: 'error' } );
@@ -56,7 +56,7 @@ function StatusCell( { row }: { row: ProductRow } ) {
 		}
 	};
 
-	const action = published ? __( 'Switch to draft', 'store-admin' ) : __( 'Publish', 'store-admin' );
+	const action = published ? __( 'Switch to draft', 'counterdesk-for-woocommerce' ) : __( 'Publish', 'counterdesk-for-woocommerce' );
 	return (
 		<div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>
 			<Badge tone={ published ? 'success' : 'neutral' }>{ statusLabel( row.status ) }</Badge>
@@ -78,26 +78,26 @@ function StatusCell( { row }: { row: ProductRow } ) {
 
 function RowActions( { row }: { row: ProductRow } ) {
 	const { busy, duplicate, trash } = useProductActions();
-	const name = row.name || __( '(no name)', 'store-admin' );
+	const name = row.name || __( '(no name)', 'counterdesk-for-woocommerce' );
 	return (
 		<div className="sa-product-rowactions">
 			<Button
 				size="sm"
 				variant="ghost"
 				loading={ busy === 'duplicate' }
-				aria-label={ `${ __( 'Duplicate', 'store-admin' ) }: ${ name }` }
+				aria-label={ `${ __( 'Duplicate', 'counterdesk-for-woocommerce' ) }: ${ name }` }
 				onClick={ () => void duplicate( row.id ) }
 			>
-				{ __( 'Duplicate', 'store-admin' ) }
+				{ __( 'Duplicate', 'counterdesk-for-woocommerce' ) }
 			</Button>
 			<Button
 				size="sm"
 				variant="ghost"
 				loading={ busy === 'trash' }
-				aria-label={ `${ __( 'Move to trash', 'store-admin' ) }: ${ name }` }
+				aria-label={ `${ __( 'Move to trash', 'counterdesk-for-woocommerce' ) }: ${ name }` }
 				onClick={ () => void trash( row.id, name ) }
 			>
-				{ __( 'Trash', 'store-admin' ) }
+				{ __( 'Trash', 'counterdesk-for-woocommerce' ) }
 			</Button>
 		</div>
 	);
@@ -120,23 +120,23 @@ export function ProductList() {
 	const filtered = !! ( search || status || stock || category );
 
 	const columns: Column< ProductRow >[] = [
-		{ id: 'name', header: __( 'Product', 'store-admin' ), render: ( row ) => <ProductCell row={ row } /> },
-		{ id: 'status', header: __( 'Status', 'store-admin' ), render: ( row ) => <StatusCell row={ row } /> },
-		{ id: 'price', header: __( 'Price', 'store-admin' ), align: 'end', render: ( row ) => <PriceCell row={ row } /> },
+		{ id: 'name', header: __( 'Product', 'counterdesk-for-woocommerce' ), render: ( row ) => <ProductCell row={ row } /> },
+		{ id: 'status', header: __( 'Status', 'counterdesk-for-woocommerce' ), render: ( row ) => <StatusCell row={ row } /> },
+		{ id: 'price', header: __( 'Price', 'counterdesk-for-woocommerce' ), align: 'end', render: ( row ) => <PriceCell row={ row } /> },
 		{
 			id: 'stock',
-			header: __( 'Stock', 'store-admin' ),
+			header: __( 'Stock', 'counterdesk-for-woocommerce' ),
 			render: ( row ) => <StockBadge product={ row } />,
 		},
 		{
 			id: 'categories',
-			header: __( 'Categories', 'store-admin' ),
+			header: __( 'Categories', 'counterdesk-for-woocommerce' ),
 			hideOnLaptop: true,
 			render: ( row ) => row.categories.join( ', ' ) || '—',
 		},
 		{
 			id: 'actions',
-			header: __( 'Actions', 'store-admin' ),
+			header: __( 'Actions', 'counterdesk-for-woocommerce' ),
 			hideOnMobile: true,
 			render: ( row ) => <RowActions row={ row } />,
 		},
@@ -144,16 +144,16 @@ export function ProductList() {
 
 	return (
 		<Page
-			title={ __( 'Products', 'store-admin' ) }
+			title={ __( 'Products', 'counterdesk-for-woocommerce' ) }
 			actions={
 				<Link className="sa-button sa-button--primary sa-button--md" to="/products/new">
-					{ __( 'Add product', 'store-admin' ) }
+					{ __( 'Add product', 'counterdesk-for-woocommerce' ) }
 				</Link>
 			}
 		>
 			<Tabs
 				tabs={ [
-					{ id: 'all', label: __( 'All', 'store-admin' ) },
+					{ id: 'all', label: __( 'All', 'counterdesk-for-woocommerce' ) },
 					...STATUSES.map( ( id ) => ( { id, label: statusLabel( id ) } ) ),
 				] }
 				active={ status || 'all' }
@@ -165,27 +165,27 @@ export function ProductList() {
 				<SearchField
 					value={ search }
 					onChange={ ( value: string ) => setFilter( 'search', value ) }
-					placeholder={ __( 'Search by name or SKU', 'store-admin' ) }
+					placeholder={ __( 'Search by name or SKU', 'counterdesk-for-woocommerce' ) }
 				/>
 				<SelectField
-					label={ __( 'Category', 'store-admin' ) }
+					label={ __( 'Category', 'counterdesk-for-woocommerce' ) }
 					hideLabel
 					value={ category }
 					options={ [
-						{ value: '', label: __( 'All categories', 'store-admin' ) },
+						{ value: '', label: __( 'All categories', 'counterdesk-for-woocommerce' ) },
 						...boot().productCategories.map( ( { id, name } ) => ( { value: String( id ), label: name } ) ),
 					] }
 					onChange={ ( event ) => setFilter( 'category', event.target.value ) }
 				/>
 				<SelectField
-					label={ __( 'Stock', 'store-admin' ) }
+					label={ __( 'Stock', 'counterdesk-for-woocommerce' ) }
 					hideLabel
 					value={ stock ?? '' }
 					options={ [
-						{ value: '', label: __( 'Any stock', 'store-admin' ) },
-						{ value: 'instock', label: __( 'In stock', 'store-admin' ) },
-						{ value: 'outofstock', label: __( 'Out of stock', 'store-admin' ) },
-						{ value: 'onbackorder', label: __( 'On backorder', 'store-admin' ) },
+						{ value: '', label: __( 'Any stock', 'counterdesk-for-woocommerce' ) },
+						{ value: 'instock', label: __( 'In stock', 'counterdesk-for-woocommerce' ) },
+						{ value: 'outofstock', label: __( 'Out of stock', 'counterdesk-for-woocommerce' ) },
+						{ value: 'onbackorder', label: __( 'On backorder', 'counterdesk-for-woocommerce' ) },
 					] }
 					onChange={ ( event ) => setFilter( 'stock', event.target.value ) }
 				/>
@@ -204,8 +204,8 @@ export function ProductList() {
 				loadingMore={ list.loadingMore }
 				empty={
 					<EmptyState
-						title={ filtered ? __( 'No products match', 'store-admin' ) : __( 'No products yet', 'store-admin' ) }
-						body={ filtered ? __( 'Try another search or filter.', 'store-admin' ) : undefined }
+						title={ filtered ? __( 'No products match', 'counterdesk-for-woocommerce' ) : __( 'No products yet', 'counterdesk-for-woocommerce' ) }
+						body={ filtered ? __( 'Try another search or filter.', 'counterdesk-for-woocommerce' ) : undefined }
 					/>
 				}
 			/>

@@ -38,13 +38,13 @@ function Variant( { row: { variation, values, errors, failure }, selected, onSel
 					type="checkbox"
 					checked={ selected }
 					/* translators: %s: variant name, such as "Small, Red". */
-					aria-label={ sprintf( __( 'Select %s', 'store-admin' ), name ) }
+					aria-label={ sprintf( __( 'Select %s', 'counterdesk-for-woocommerce' ), name ) }
 					onChange={ ( event ) => onSelect( event.target.checked ) }
 				/>
 				<strong>{ name }</strong>
-				<Check label={ __( 'For sale', 'store-admin' ) } checked={ values.enabled } onChange={ ( enabled ) => onEdit( { enabled } ) } />
-				<Button size="sm" variant="ghost" aria-label={ `${ __( 'Delete', 'store-admin' ) }: ${ name }` } onClick={ onDelete }>
-					{ __( 'Delete', 'store-admin' ) }
+				<Check label={ __( 'For sale', 'counterdesk-for-woocommerce' ) } checked={ values.enabled } onChange={ ( enabled ) => onEdit( { enabled } ) } />
+				<Button size="sm" variant="ghost" aria-label={ `${ __( 'Delete', 'counterdesk-for-woocommerce' ) }: ${ name }` } onClick={ onDelete }>
+					{ __( 'Delete', 'counterdesk-for-woocommerce' ) }
 				</Button>
 			</div>
 			{ failure && (
@@ -56,26 +56,26 @@ function Variant( { row: { variation, values, errors, failure }, selected, onSel
 				<ImageField
 					single
 					/* translators: %s: variant name. */
-					label={ sprintf( __( 'Image of %s', 'store-admin' ), name ) }
+					label={ sprintf( __( 'Image of %s', 'counterdesk-for-woocommerce' ), name ) }
 					images={ values.image ? [ values.image ] : [] }
 					onUploading={ onUploading }
 					onChange={ ( update ) => onEdit( ( now ) => ( { image: update( now.image ? [ now.image ] : [] )[ 0 ] ?? null } ) ) }
 				/>
 				<div className="sa-variant__fields">
-					<TextField label={ __( 'SKU', 'store-admin' ) } autoComplete="off" value={ values.sku } error={ errors.sku } onChange={ ( event ) => onEdit( { sku: event.target.value } ) } />
-					<TextField prefix={ currencySign() } label={ __( 'Price', 'store-admin' ) } inputMode="decimal" autoComplete="off" value={ values.regularPrice } error={ errors.regularPrice } onChange={ ( event ) => onEdit( { regularPrice: event.target.value } ) } />
-					<TextField prefix={ currencySign() } label={ __( 'Sale price', 'store-admin' ) } inputMode="decimal" autoComplete="off" value={ values.salePrice } error={ errors.salePrice } onChange={ ( event ) => onEdit( { salePrice: event.target.value } ) } />
+					<TextField label={ __( 'SKU', 'counterdesk-for-woocommerce' ) } autoComplete="off" value={ values.sku } error={ errors.sku } onChange={ ( event ) => onEdit( { sku: event.target.value } ) } />
+					<TextField prefix={ currencySign() } label={ __( 'Price', 'counterdesk-for-woocommerce' ) } inputMode="decimal" autoComplete="off" value={ values.regularPrice } error={ errors.regularPrice } onChange={ ( event ) => onEdit( { regularPrice: event.target.value } ) } />
+					<TextField prefix={ currencySign() } label={ __( 'Sale price', 'counterdesk-for-woocommerce' ) } inputMode="decimal" autoComplete="off" value={ values.salePrice } error={ errors.salePrice } onChange={ ( event ) => onEdit( { salePrice: event.target.value } ) } />
 					<SelectField
-						label={ __( 'Stock', 'store-admin' ) }
+						label={ __( 'Stock', 'counterdesk-for-woocommerce' ) }
 						value={ values.stock }
-						options={ [ ...( boot().stockManaged || values.stock === 'tracked' ? [ { value: 'tracked', label: __( 'Track quantity', 'store-admin' ) } ] : [] ), ...stockOptions() ] }
+						options={ [ ...( boot().stockManaged || values.stock === 'tracked' ? [ { value: 'tracked', label: __( 'Track quantity', 'counterdesk-for-woocommerce' ) } ] : [] ), ...stockOptions() ] }
 						onChange={ ( event ) => onEdit( { stock: event.target.value as VariantValues[ 'stock' ] } ) }
 					/>
 					{ values.stock === 'tracked' && (
 						<div>
 							<TextField
 								/* translators: %d: quantity in stock now. */
-								label={ sprintf( __( 'Change stock (now %d)', 'store-admin' ), quantity ) }
+								label={ sprintf( __( 'Change stock (now %d)', 'counterdesk-for-woocommerce' ), quantity ) }
 								inputMode="numeric"
 								autoComplete="off"
 								placeholder="+0"
@@ -129,7 +129,7 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 		try {
 			await apiDelete( `/products/${ saved.id }/variations/${ deleting.id }` );
 			await query.refetch();
-			toast.show( __( 'Variant deleted.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Variant deleted.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 		} catch ( error ) {
 			toast.show( ( error as Error ).message, { tone: 'error' } );
 		} finally {
@@ -150,19 +150,19 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 
 	return (
 		<Card
-			title={ __( 'Variants', 'store-admin' ) }
+			title={ __( 'Variants', 'counterdesk-for-woocommerce' ) }
 			actions={
 				saved && (
 					<Button size="sm" loading={ working === 'generate' } disabled={ combinations === 0 || combinations > MOST } onClick={ generate }>
-						{ __( 'Create variants', 'store-admin' ) }
+						{ __( 'Create variants', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				)
 			}
 		>
 			<div className="sa-product-stack">
 				<p className="sa-product-hint">
-					{ ! saved && __( 'Save the product first. Then you can create its variants here.', 'store-admin' ) }
-					{ saved && combinations === 0 && __( 'Add an attribute with options above and mark it “Use for variants”.', 'store-admin' ) }
+					{ ! saved && __( 'Save the product first. Then you can create its variants here.', 'counterdesk-for-woocommerce' ) }
+					{ saved && combinations === 0 && __( 'Add an attribute with options above and mark it “Use for variants”.', 'counterdesk-for-woocommerce' ) }
 					{ saved &&
 						combinations > 0 &&
 						combinations <= MOST &&
@@ -172,21 +172,21 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 								'Your attributes make %d combination. “Create variants” saves the attributes and adds it if it is missing.',
 								'Your attributes make %d combinations. “Create variants” saves the attributes and adds the missing ones.',
 								combinations,
-								'store-admin'
+								'counterdesk-for-woocommerce'
 							),
 							combinations
 						) }
 					{ saved &&
 						combinations > MOST &&
 						/* translators: 1: number of combinations, 2: the limit. */
-						sprintf( __( 'Your attributes make %1$d combinations. At most %2$d can be created, so use fewer options.', 'store-admin' ), combinations, MOST ) }
+						sprintf( __( 'Your attributes make %1$d combinations. At most %2$d can be created, so use fewer options.', 'counterdesk-for-woocommerce' ), combinations, MOST ) }
 				</p>
 				{ query.error && (
 					<Banner
 						tone="danger"
 						actions={
 							<Button size="sm" onClick={ () => void query.refetch() }>
-								{ __( 'Retry', 'store-admin' ) }
+								{ __( 'Retry', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
@@ -198,11 +198,11 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 						tone="warning"
 						actions={
 							<Button size="sm" loading={ query.isFetching } onClick={ () => void reloadRows() }>
-								{ __( 'Reload variants', 'store-admin' ) }
+								{ __( 'Reload variants', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
-						{ __( 'Some variants were not saved. Correct them and save again, or reload to drop the changes to variants.', 'store-admin' ) }
+						{ __( 'Some variants were not saved. Correct them and save again, or reload to drop the changes to variants.', 'counterdesk-for-woocommerce' ) }
 					</Banner>
 				) }
 				{ query.isLoading && <Skeleton lines={ 4 } /> }
@@ -210,7 +210,7 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 					<>
 						<div className="sa-product-inline">
 							<Check
-								label={ __( 'Select all', 'store-admin' ) }
+								label={ __( 'Select all', 'counterdesk-for-woocommerce' ) }
 								checked={ chosen.length === rows.length }
 								onChange={ ( on ) => setSelected( on ? rows.map( ( { variation } ) => variation.id ) : [] ) }
 							/>
@@ -218,10 +218,10 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 						{ chosen.length > 0 && (
 							<div className="sa-bulkbar sa-variant-bulk">
 								<span className="sa-bulkbar__count" role="status">
-									{ /* translators: %d: number of selected variants. */ sprintf( _n( '%d selected', '%d selected', chosen.length, 'store-admin' ), chosen.length ) }
+									{ /* translators: %d: number of selected variants. */ sprintf( _n( '%d selected', '%d selected', chosen.length, 'counterdesk-for-woocommerce' ), chosen.length ) }
 								</span>
 								<TextField
-									label={ __( 'Price', 'store-admin' ) }
+									label={ __( 'Price', 'counterdesk-for-woocommerce' ) }
 									inputMode="decimal"
 									autoComplete="off"
 									value={ price }
@@ -238,7 +238,7 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 									} }
 								/>
 								<Button size="sm" onClick={ applyPrice }>
-									{ __( 'Set price for selected', 'store-admin' ) }
+									{ __( 'Set price for selected', 'counterdesk-for-woocommerce' ) }
 								</Button>
 							</div>
 						) }
@@ -263,10 +263,10 @@ export function VariantsCard( { editor }: { editor: ProductEditor } ) {
 			</div>
 			<ConfirmDialog
 				open={ deleting !== null }
-				title={ __( 'Delete this variant?', 'store-admin' ) }
+				title={ __( 'Delete this variant?', 'counterdesk-for-woocommerce' ) }
 				/* translators: %s: variant name. */
-				body={ sprintf( __( '%s will be deleted for good. Existing orders keep their details.', 'store-admin' ), deleting?.label ?? '' ) }
-				confirmLabel={ __( 'Delete variant', 'store-admin' ) }
+				body={ sprintf( __( '%s will be deleted for good. Existing orders keep their details.', 'counterdesk-for-woocommerce' ), deleting?.label ?? '' ) }
+				confirmLabel={ __( 'Delete variant', 'counterdesk-for-woocommerce' ) }
 				danger
 				loading={ busy }
 				onConfirm={ () => void remove() }

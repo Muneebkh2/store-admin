@@ -61,10 +61,10 @@ export function ProductCell( { row }: { row: ProductRow } ) {
 				<span className="sa-thumb" aria-hidden="true" />
 			) }
 			<div>
-				<Link to={ `/products/${ row.parentId || row.id }` }>{ row.name || __( '(no name)', 'store-admin' ) }</Link>
+				<Link to={ `/products/${ row.parentId || row.id }` }>{ row.name || __( '(no name)', 'counterdesk-for-woocommerce' ) }</Link>
 				{ row.sku && (
 					<div className="sa-product-hint">
-						{ /* translators: %s: product SKU. */ sprintf( __( 'SKU %s', 'store-admin' ), row.sku ) }
+						{ /* translators: %s: product SKU. */ sprintf( __( 'SKU %s', 'counterdesk-for-woocommerce' ), row.sku ) }
 					</div>
 				) }
 			</div>

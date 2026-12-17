@@ -2,12 +2,12 @@
 /** Checks for preferences, notices and the redirect from classic lists. Included by tools/api-smoke.php. */
 defined( 'WP_CLI' ) || exit;
 
-use StoreAdmin\Bootstrap\Classic_Redirect;
-use StoreAdmin\Bootstrap\Notices;
+use Counterdesk\Bootstrap\Classic_Redirect;
+use Counterdesk\Bootstrap\Notices;
 
-$options = array( 'store_admin_preferences', 'store_admin_dismissed_notices' );
+$options = array( 'counterdesk_preferences', 'counterdesk_dismissed_notices' );
 $before  = array_map( 'get_user_option', $options );
-$kept    = get_transient( 'store_admin_notices_' . $admin );
+$kept    = get_transient( 'counterdesk_notices_' . $admin );
 foreach ( $options as $option ) {
 	delete_user_option( $admin, $option );
 }
@@ -68,7 +68,7 @@ remove_all_actions( 'all_admin_notices' );
 add_action( 'admin_notices', static function (): void {
 	ob_start();
 	echo '<div class="notice">Half';
-	throw new Error( 'store-admin check' );
+	throw new Error( 'counterdesk check' );
 } );
 add_action( 'all_admin_notices', static function (): void {
 	echo '<div class="notice notice-warning"><p>Still here</p></div>';
@@ -108,7 +108,7 @@ $cases  = array(
 	'other post type'                 => array( array( 'query' => array( 'post_type' => 'shop_coupon' ) ) + $items, $on, null, false ),
 	'post type given as an array'     => array( array( 'query' => array( 'post_type' => array( 'product' ) ) ) + $items, $on, null, false ),
 	'product edit screen'             => array( array( 'script' => 'post.php', 'query' => array( 'post' => '5', 'action' => 'edit' ) ) + $orders, $on, null, false ),
-	'link from Store Admin'           => array( array( 'referer' => admin_url( 'admin.php?page=store-admin' ) ) + $orders, $on, null, true ),
+	'link from Counterdesk'           => array( array( 'referer' => admin_url( 'admin.php?page=counterdesk' ) ) + $orders, $on, null, true ),
 	'link with the marker'            => array( array( 'query' => array( 'page' => 'wc-orders', Classic_Redirect::MARKER => '1' ), 'referer' => '' ) + $orders, $on, null, true ),
 	'cookie from an earlier link'     => array( array( 'classic' => true ) + $orders, $on, null, true ),
 	'from a classic order'            => array( array( 'referer' => admin_url( 'admin.php?page=wc-orders&action=edit&id=5' ) ) + $orders, $on, null, false ),
@@ -126,4 +126,4 @@ foreach ( $options as $i => $option ) {
 		update_user_option( $admin, $option, $before[ $i ] );
 	}
 }
-false === $kept ? delete_transient( 'store_admin_notices_' . $admin ) : set_transient( 'store_admin_notices_' . $admin, $kept, HOUR_IN_SECONDS );
+false === $kept ? delete_transient( 'counterdesk_notices_' . $admin ) : set_transient( 'counterdesk_notices_' . $admin, $kept, HOUR_IN_SECONDS );

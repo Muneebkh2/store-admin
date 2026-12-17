@@ -10,10 +10,10 @@ import { Icon } from './icons';
 const KEY = [ 'notices' ];
 
 const tones = (): Record< AdminNotice[ 'tone' ], { tone: Tone; label: string } > => ( {
-	error: { tone: 'danger', label: __( 'Error', 'store-admin' ) },
-	warning: { tone: 'warning', label: __( 'Warning', 'store-admin' ) },
-	success: { tone: 'success', label: __( 'Success', 'store-admin' ) },
-	info: { tone: 'info', label: __( 'Information', 'store-admin' ) },
+	error: { tone: 'danger', label: __( 'Error', 'counterdesk-for-woocommerce' ) },
+	warning: { tone: 'warning', label: __( 'Warning', 'counterdesk-for-woocommerce' ) },
+	success: { tone: 'success', label: __( 'Success', 'counterdesk-for-woocommerce' ) },
+	info: { tone: 'info', label: __( 'Information', 'counterdesk-for-woocommerce' ) },
 } );
 
 /** What WordPress and other plugins say in the notices that this screen hides. */
@@ -37,8 +37,8 @@ export function NoticesButton() {
 	const count = notices.length;
 	const label = count
 		? /* translators: %d: number of notices. */
-		  sprintf( _n( '%d notice', '%d notices', count, 'store-admin' ), count )
-		: __( 'Notices', 'store-admin' );
+		  sprintf( _n( '%d notice', '%d notices', count, 'counterdesk-for-woocommerce' ), count )
+		: __( 'Notices', 'counterdesk-for-woocommerce' );
 	const looks = tones();
 
 	return (
@@ -58,11 +58,11 @@ export function NoticesButton() {
 					</span>
 				) }
 			</button>
-			<SidePanel open={ open } title={ __( 'Notices', 'store-admin' ) } onClose={ () => setOpen( false ) }>
+			<SidePanel open={ open } title={ __( 'Notices', 'counterdesk-for-woocommerce' ) } onClose={ () => setOpen( false ) }>
 				{ count === 0 && (
 					<EmptyState
-						title={ __( 'No notices', 'store-admin' ) }
-						body={ __( 'Messages from WordPress and your plugins appear here.', 'store-admin' ) }
+						title={ __( 'No notices', 'counterdesk-for-woocommerce' ) }
+						body={ __( 'Messages from WordPress and your plugins appear here.', 'counterdesk-for-woocommerce' ) }
 					/>
 				) }
 				<ul className="sa-notices">
@@ -82,7 +82,7 @@ export function NoticesButton() {
 									loading={ dismiss.isPending && dismiss.variables === notice.id }
 									onClick={ () => dismiss.mutate( notice.id ) }
 								>
-									{ __( 'Dismiss', 'store-admin' ) }
+									{ __( 'Dismiss', 'counterdesk-for-woocommerce' ) }
 								</Button>
 							</div>
 						</li>

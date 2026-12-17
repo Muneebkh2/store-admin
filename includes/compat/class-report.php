@@ -2,10 +2,10 @@
 /**
  * Turns findings into tiers and plain language.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Compat;
+namespace Counterdesk\Compat;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -48,46 +48,46 @@ final class Report {
 	private static function sentence( string $kind, string $label ): string {
 		return match ( $kind ) {
 			/* translators: %s: box title */
-			'order_box'          => sprintf( __( 'Box on the order page: %s', 'store-admin' ), $label ),
+			'order_box'          => sprintf( __( 'Box on the order page: %s', 'counterdesk-for-woocommerce' ), $label ),
 			/* translators: %s: box title */
-			'product_box'        => sprintf( __( 'Box on the product page: %s', 'store-admin' ), $label ),
+			'product_box'        => sprintf( __( 'Box on the product page: %s', 'counterdesk-for-woocommerce' ), $label ),
 			/* translators: %s: order type name */
-			'order_type'         => sprintf( __( 'Its own kind of order: %s', 'store-admin' ), $label ),
-			'order_box_hook'     => __( 'Boxes on the order page', 'store-admin' ),
-			'product_box_hook'   => __( 'Boxes on the product page', 'store-admin' ),
-			'order_action'       => __( 'Order actions', 'store-admin' ),
-			'order_action_admin' => __( 'Order actions that only load in the classic admin', 'store-admin' ),
-			'order_button'       => __( 'Buttons in the classic orders list', 'store-admin' ),
-			'order_save'         => __( 'Extra details saved with an order', 'store-admin' ),
-			'order_field'        => __( 'Details or fields on the order page', 'store-admin' ),
-			'order_column'       => __( 'Columns in the classic orders list', 'store-admin' ),
-			'order_bulk'         => __( 'Bulk actions in the classic orders list', 'store-admin' ),
-			'product_tab'        => __( 'Tabs in the product data box', 'store-admin' ),
-			'product_save'       => __( 'Extra details saved with a product', 'store-admin' ),
-			'product_field'      => __( 'Fields in the product data box', 'store-admin' ),
-			'product_column'     => __( 'Columns in the classic products list', 'store-admin' ),
-			'product_bulk'       => __( 'Bulk actions in the classic products list', 'store-admin' ),
-			'product_type'       => __( 'Its own product types', 'store-admin' ),
+			'order_type'         => sprintf( __( 'Its own kind of order: %s', 'counterdesk-for-woocommerce' ), $label ),
+			'order_box_hook'     => __( 'Boxes on the order page', 'counterdesk-for-woocommerce' ),
+			'product_box_hook'   => __( 'Boxes on the product page', 'counterdesk-for-woocommerce' ),
+			'order_action'       => __( 'Order actions', 'counterdesk-for-woocommerce' ),
+			'order_action_admin' => __( 'Order actions that only load in the classic admin', 'counterdesk-for-woocommerce' ),
+			'order_button'       => __( 'Buttons in the classic orders list', 'counterdesk-for-woocommerce' ),
+			'order_save'         => __( 'Extra details saved with an order', 'counterdesk-for-woocommerce' ),
+			'order_field'        => __( 'Details or fields on the order page', 'counterdesk-for-woocommerce' ),
+			'order_column'       => __( 'Columns in the classic orders list', 'counterdesk-for-woocommerce' ),
+			'order_bulk'         => __( 'Bulk actions in the classic orders list', 'counterdesk-for-woocommerce' ),
+			'product_tab'        => __( 'Tabs in the product data box', 'counterdesk-for-woocommerce' ),
+			'product_save'       => __( 'Extra details saved with a product', 'counterdesk-for-woocommerce' ),
+			'product_field'      => __( 'Fields in the product data box', 'counterdesk-for-woocommerce' ),
+			'product_column'     => __( 'Columns in the classic products list', 'counterdesk-for-woocommerce' ),
+			'product_bulk'       => __( 'Bulk actions in the classic products list', 'counterdesk-for-woocommerce' ),
+			'product_type'       => __( 'Its own product types', 'counterdesk-for-woocommerce' ),
 			default              => $kind,
 		};
 	}
 
 	private static function advice( string $tier, array $kinds ): string {
 		if ( 'native' === $tier ) {
-			return __( 'Nothing to do.', 'store-admin' );
+			return __( 'Nothing to do.', 'counterdesk-for-woocommerce' );
 		}
 		if ( 'bridged' === $tier ) {
-			return __( 'Run its order actions from the order page here.', 'store-admin' );
+			return __( 'Run its order actions from the order page here.', 'counterdesk-for-woocommerce' );
 		}
 		$names    = implode( ' ', array_keys( $kinds ) );
 		$orders   = str_contains( $names, 'order_' );
 		$products = str_contains( $names, 'product_' );
 		$advice   = match ( true ) {
-			$orders && $products => __( 'Use the classic view of an order or product for what this plugin adds.', 'store-admin' ),
-			$orders              => __( 'Use the classic view of an order for what this plugin adds.', 'store-admin' ),
-			default              => __( 'Use the classic view of a product for what this plugin adds.', 'store-admin' ),
+			$orders && $products => __( 'Use the classic view of an order or product for what this plugin adds.', 'counterdesk-for-woocommerce' ),
+			$orders              => __( 'Use the classic view of an order for what this plugin adds.', 'counterdesk-for-woocommerce' ),
+			default              => __( 'Use the classic view of a product for what this plugin adds.', 'counterdesk-for-woocommerce' ),
 		};
-		return isset( $kinds['order_action'] ) ? $advice . ' ' . __( 'Its order actions also work here.', 'store-admin' ) : $advice;
+		return isset( $kinds['order_action'] ) ? $advice . ' ' . __( 'Its order actions also work here.', 'counterdesk-for-woocommerce' ) : $advice;
 	}
 
 	public static function build(): array {
@@ -95,7 +95,7 @@ final class Report {
 		$findings = self::findings( $snapshot );
 		if ( Scanner::is_complete( $snapshot ) ) {
 			// Only a complete scan may say that a plugin adds nothing.
-			$own = array( plugin_basename( STORE_ADMIN_FILE ), plugin_basename( WC_PLUGIN_FILE ) );
+			$own = array( plugin_basename( COUNTERDESK_FILE ), plugin_basename( WC_PLUGIN_FILE ) );
 			$findings += array_fill_keys( array_diff( Attribution::active_plugins(), $own ), array() );
 		}
 		$plugins = array();

@@ -57,14 +57,14 @@ export function ExportDialog( { filters, onClose }: { filters: OrderFilters; onC
 				setProgress( count );
 			} while ( cursor );
 			if ( count === 0 ) {
-				setError( __( 'No orders match these filters, so there is nothing to export.', 'store-admin' ) );
+				setError( __( 'No orders match these filters, so there is nothing to export.', 'counterdesk-for-woocommerce' ) );
 				setProgress( null );
 				return;
 			}
 			download( parts );
 			toast.show(
 				/* translators: %d: number of orders. */
-				sprintf( _n( '%d order exported.', '%d orders exported.', count, 'store-admin' ), count ),
+				sprintf( _n( '%d order exported.', '%d orders exported.', count, 'counterdesk-for-woocommerce' ), count ),
 				{ tone: 'success' }
 			);
 			onClose();
@@ -79,13 +79,13 @@ export function ExportDialog( { filters, onClose }: { filters: OrderFilters; onC
 	return (
 		<Dialog
 			open
-			title={ __( 'Export orders', 'store-admin' ) }
+			title={ __( 'Export orders', 'counterdesk-for-woocommerce' ) }
 			onClose={ onClose }
 			footer={
 				<>
-					<Button onClick={ onClose }>{ __( 'Cancel', 'store-admin' ) }</Button>
+					<Button onClick={ onClose }>{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }</Button>
 					<Button variant="primary" loading={ running } disabled={ running } data-autofocus onClick={ () => void run() }>
-						{ __( 'Export CSV', 'store-admin' ) }
+						{ __( 'Export CSV', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</>
 			}
@@ -94,8 +94,8 @@ export function ExportDialog( { filters, onClose }: { filters: OrderFilters; onC
 				{ error && <Banner tone="danger">{ error }</Banner> }
 				<div>
 					{ filtered
-						? __( 'Exports every order that matches the current filters.', 'store-admin' )
-						: __( 'Exports every order in the store.', 'store-admin' ) }
+						? __( 'Exports every order that matches the current filters.', 'counterdesk-for-woocommerce' )
+						: __( 'Exports every order in the store.', 'counterdesk-for-woocommerce' ) }
 				</div>
 				<label className="sa-orders-check">
 					<input
@@ -105,16 +105,16 @@ export function ExportDialog( { filters, onClose }: { filters: OrderFilters; onC
 						onChange={ ( event ) => setCustomerDetails( event.target.checked ) }
 					/>
 					<span>
-						{ __( 'Include customer details', 'store-admin' ) }
+						{ __( 'Include customer details', 'counterdesk-for-woocommerce' ) }
 						<span className="sa-orders-muted sa-orders-block">
-							{ __( 'Adds names, emails, phone numbers and addresses. Share the file with care.', 'store-admin' ) }
+							{ __( 'Adds names, emails, phone numbers and addresses. Share the file with care.', 'counterdesk-for-woocommerce' ) }
 						</span>
 					</span>
 				</label>
 				<div role="status" className="sa-orders-muted">
 					{ running &&
 						/* translators: %d: number of orders. */
-						sprintf( _n( '%d order so far…', '%d orders so far…', progress, 'store-admin' ), progress ) }
+						sprintf( _n( '%d order so far…', '%d orders so far…', progress, 'counterdesk-for-woocommerce' ), progress ) }
 				</div>
 			</div>
 		</Dialog>

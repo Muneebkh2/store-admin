@@ -16,7 +16,7 @@ function BackLink() {
 	const state = useLocation().state as { search?: string } | null;
 	return (
 		<Link className="sa-orders-link" to={ `/orders${ state?.search ?? '' }` }>
-			{ __( 'All orders', 'store-admin' ) }
+			{ __( 'All orders', 'counterdesk-for-woocommerce' ) }
 		</Link>
 	);
 }
@@ -25,8 +25,8 @@ export function OrderPage() {
 	const id = Number( useParams().id );
 	if ( ! Number.isInteger( id ) || id <= 0 ) {
 		return (
-			<Page title={ __( 'Order', 'store-admin' ) }>
-				<EmptyState title={ __( 'Order not found', 'store-admin' ) } action={ <BackLink /> } />
+			<Page title={ __( 'Order', 'counterdesk-for-woocommerce' ) }>
+				<EmptyState title={ __( 'Order not found', 'counterdesk-for-woocommerce' ) } action={ <BackLink /> } />
 			</Page>
 		);
 	}
@@ -43,14 +43,14 @@ function OrderView( { id }: { id: number } ) {
 
 	if ( ! order ) {
 		return (
-			<Page title={ __( 'Order', 'store-admin' ) } back={ <BackLink /> }>
+			<Page title={ __( 'Order', 'counterdesk-for-woocommerce' ) } back={ <BackLink /> }>
 				{ query.error ? (
 					<EmptyState
-						title={ __( 'This order could not be loaded', 'store-admin' ) }
+						title={ __( 'This order could not be loaded', 'counterdesk-for-woocommerce' ) }
 						body={ query.error.message }
 						action={
 							<Button loading={ query.isFetching } onClick={ () => void query.refetch() }>
-								{ __( 'Try again', 'store-admin' ) }
+								{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					/>
@@ -65,7 +65,7 @@ function OrderView( { id }: { id: number } ) {
 
 	const classicLink = (
 		<a className="sa-orders-link" href={ order.classicUrl }>
-			{ __( 'Open classic view', 'store-admin' ) }
+			{ __( 'Open classic view', 'counterdesk-for-woocommerce' ) }
 		</a>
 	);
 
@@ -73,7 +73,7 @@ function OrderView( { id }: { id: number } ) {
 		return (
 			<Page title={ orderTitle( order.number ) } back={ <BackLink /> }>
 				<EmptyState
-					title={ __( 'This order type is managed in the classic view', 'store-admin' ) }
+					title={ __( 'This order type is managed in the classic view', 'counterdesk-for-woocommerce' ) }
 					action={ classicLink }
 				/>
 			</Page>
@@ -97,7 +97,7 @@ function OrderView( { id }: { id: number } ) {
 				<div className="sa-orders-actions">
 					{ classicLink }
 					<Link className="sa-button sa-button--secondary sa-button--md" to={ `/orders/${ id }/edit` }>
-						{ __( 'Edit order', 'store-admin' ) }
+						{ __( 'Edit order', 'counterdesk-for-woocommerce' ) }
 					</Link>
 					{ next && (
 						<Button
@@ -111,7 +111,7 @@ function OrderView( { id }: { id: number } ) {
 					) }
 					{ shipFirst && (
 						<Button variant="primary" disabled={ saving || conflict } onClick={ () => setShipping( true ) }>
-							{ __( 'Mark as shipped', 'store-admin' ) }
+							{ __( 'Mark as shipped', 'counterdesk-for-woocommerce' ) }
 						</Button>
 					) }
 				</div>
@@ -124,21 +124,21 @@ function OrderView( { id }: { id: number } ) {
 					<OrderStatusBadge status={ order.status } label={ order.statusLabel } />
 					<span className="sa-orders-muted">{ dateTime( order.dateCreated ) }</span>
 					<Link className="sa-orders-link" to={ `/orders/${ id }/print?doc=packing` }>
-						{ __( 'Print packing slip', 'store-admin' ) }
+						{ __( 'Print packing slip', 'counterdesk-for-woocommerce' ) }
 					</Link>
 					<Link className="sa-orders-link" to={ `/orders/${ id }/print?doc=invoice` }>
-						{ __( 'Print invoice', 'store-admin' ) }
+						{ __( 'Print invoice', 'counterdesk-for-woocommerce' ) }
 					</Link>
 				</div>
 				<div className="sa-orders-columns">
 					<div className="sa-orders-stack">
-						<Card title={ __( 'Items', 'store-admin' ) }>
+						<Card title={ __( 'Items', 'counterdesk-for-woocommerce' ) }>
 							<OrderLines order={ order } />
 							<OrderTotals order={ order } />
 							{ order.refund.allowed && (
 								<div>
 									<Button variant="secondary" disabled={ saving || conflict } onClick={ () => setRefunding( true ) }>
-										{ __( 'Refund', 'store-admin' ) }
+										{ __( 'Refund', 'counterdesk-for-woocommerce' ) }
 									</Button>
 								</div>
 							) }
@@ -150,12 +150,12 @@ function OrderView( { id }: { id: number } ) {
 							disabled={ saving || conflict }
 							onShip={ () => setShipping( true ) }
 						/>
-						<Card title={ __( 'Timeline', 'store-admin' ) }>
+						<Card title={ __( 'Timeline', 'counterdesk-for-woocommerce' ) }>
 							<OrderNotes order={ order } onConflict={ onConflict } />
 						</Card>
 					</div>
 					<div className="sa-orders-stack">
-						<Card title={ __( 'Status', 'store-admin' ) }>
+						<Card title={ __( 'Status', 'counterdesk-for-woocommerce' ) }>
 							<form
 								className="sa-orders-stack"
 								onSubmit={ ( event ) => {
@@ -166,7 +166,7 @@ function OrderView( { id }: { id: number } ) {
 								} }
 							>
 								<SelectField
-									label={ __( 'Order status', 'store-admin' ) }
+									label={ __( 'Order status', 'counterdesk-for-woocommerce' ) }
 									options={ options }
 									value={ target }
 									disabled={ saving || conflict }
@@ -179,28 +179,28 @@ function OrderView( { id }: { id: number } ) {
 										loading={ saving }
 										disabled={ saving || conflict || target === order.status }
 									>
-										{ __( 'Update status', 'store-admin' ) }
+										{ __( 'Update status', 'counterdesk-for-woocommerce' ) }
 									</Button>
 								</div>
 							</form>
 						</Card>
 						<OrderExtensions orderId={ id } />
-						<Card title={ __( 'Customer', 'store-admin' ) }>
+						<Card title={ __( 'Customer', 'counterdesk-for-woocommerce' ) }>
 							<OrderCustomer order={ order } />
 						</Card>
-						<Card title={ __( 'Payment', 'store-admin' ) }>
+						<Card title={ __( 'Payment', 'counterdesk-for-woocommerce' ) }>
 							<dl className="sa-orders-totals">
 								<div>
-									<dt>{ __( 'Method', 'store-admin' ) }</dt>
+									<dt>{ __( 'Method', 'counterdesk-for-woocommerce' ) }</dt>
 									<dd>{ order.paymentMethodTitle || '—' }</dd>
 								</div>
 								<div>
-									<dt>{ __( 'Paid', 'store-admin' ) }</dt>
-									<dd>{ order.datePaid ? dateTime( order.datePaid ) : __( 'Not paid', 'store-admin' ) }</dd>
+									<dt>{ __( 'Paid', 'counterdesk-for-woocommerce' ) }</dt>
+									<dd>{ order.datePaid ? dateTime( order.datePaid ) : __( 'Not paid', 'counterdesk-for-woocommerce' ) }</dd>
 								</div>
 								{ order.dateCompleted && (
 									<div>
-										<dt>{ __( 'Completed', 'store-admin' ) }</dt>
+										<dt>{ __( 'Completed', 'counterdesk-for-woocommerce' ) }</dt>
 										<dd>{ dateTime( order.dateCompleted ) }</dd>
 									</div>
 								) }

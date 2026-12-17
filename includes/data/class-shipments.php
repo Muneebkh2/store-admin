@@ -2,10 +2,10 @@
 /**
  * Shipments, kept in WooCommerce's own Order Fulfillments and reached through its wc/v3 routes.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use Automattic\WooCommerce\Utilities\FeaturesUtil;
 use WC_Order;
@@ -20,7 +20,7 @@ final class Shipments {
 	/** WooCommerce's marker for a provider that staff typed in; the name is kept next to it. */
 	private const OTHER = 'other';
 
-	private static function error( string $message, string $code = 'store_admin_invalid', int $status = 400 ): WP_Error {
+	private static function error( string $message, string $code = 'counterdesk_invalid', int $status = 400 ): WP_Error {
 		return new WP_Error( $code, $message, array( 'status' => $status ) );
 	}
 
@@ -44,9 +44,9 @@ final class Shipments {
 		if ( $response->get_status() < 400 ) {
 			return (array) $data;
 		}
-		$message = self::plain( (string) ( $data['message'] ?? '' ) ) ?: __( 'WooCommerce could not save the shipment.', 'store-admin' );
+		$message = self::plain( (string) ( $data['message'] ?? '' ) ) ?: __( 'WooCommerce could not save the shipment.', 'counterdesk-for-woocommerce' );
 		return in_array( $response->get_status(), array( 401, 403 ), true )
-			? self::error( $message, 'store_admin_forbidden', 403 )
+			? self::error( $message, 'counterdesk_forbidden', 403 )
 			: self::error( $message );
 	}
 
@@ -141,7 +141,7 @@ final class Shipments {
 			foreach ( (array) ( $meta['_items'] ?? array() ) as $item ) {
 				$items[] = array(
 					'itemId'   => (int) $item['item_id'],
-					'name'     => isset( $lines[ $item['item_id'] ] ) ? self::plain( $lines[ $item['item_id'] ]['name'] ) : __( 'Removed item', 'store-admin' ),
+					'name'     => isset( $lines[ $item['item_id'] ] ) ? self::plain( $lines[ $item['item_id'] ]['name'] ) : __( 'Removed item', 'counterdesk-for-woocommerce' ),
 					'quantity' => Serializer::number( $item['qty'] ),
 				);
 			}
@@ -153,7 +153,7 @@ final class Shipments {
 				'items'          => $items,
 				'provider'       => $provider,
 				'providerName'   => self::OTHER === $provider
-					? ( self::plain( $text( '_provider_name' ) ) ?: __( 'Other', 'store-admin' ) )
+					? ( self::plain( $text( '_provider_name' ) ) ?: __( 'Other', 'counterdesk-for-woocommerce' ) )
 					: ( isset( $providers[ $provider ] ) ? self::plain( $providers[ $provider ]->get_name() ) : $provider ),
 				'trackingNumber' => $text( '_tracking_number' ),
 				// Other plugins may have stored anything here.
@@ -192,7 +192,7 @@ final class Shipments {
 		if ( '' !== $url ) {
 			$clean = esc_url_raw( $url, array( 'http', 'https' ) );
 			if ( '' === $clean || ! wp_parse_url( $clean, PHP_URL_HOST ) ) {
-				return self::error( __( 'The tracking link must be a web address that starts with https:// or http://.', 'store-admin' ) );
+				return self::error( __( 'The tracking link must be a web address that starts with https:// or http://.', 'counterdesk-for-woocommerce' ) );
 			}
 			$url = $clean;
 		}
@@ -220,14 +220,14 @@ final class Shipments {
 	/** Whether the order may be completed once everything in $remaining is gone. */
 	private static function completion_error( WC_Order $order, array $remaining, array $records ): ?WP_Error {
 		if ( in_array( $order->get_status(), self::CLOSED, true ) ) {
-			return self::error( __( 'An order with this status cannot be completed here.', 'store-admin' ) );
+			return self::error( __( 'An order with this status cannot be completed here.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( $remaining ) {
-			return self::error( __( 'Some items are not shipped yet, so the order cannot be completed.', 'store-admin' ) );
+			return self::error( __( 'Some items are not shipped yet, so the order cannot be completed.', 'counterdesk-for-woocommerce' ) );
 		}
 		foreach ( $records as $record ) {
 			if ( ! $record['is_fulfilled'] ) {
-				return self::error( __( 'Another shipment on this order is not marked as shipped yet, so the order cannot be completed.', 'store-admin' ) );
+				return self::error( __( 'Another shipment on this order is not marked as shipped yet, so the order cannot be completed.', 'counterdesk-for-woocommerce' ) );
 			}
 		}
 		return null;
@@ -239,7 +239,7 @@ final class Shipments {
 		if ( $order instanceof WC_Order && ( 'completed' === $order->get_status() || $order->update_status( 'completed', '', true ) ) ) {
 			return true;
 		}
-		return self::error( __( 'The shipment was saved, but the order could not be marked as completed. Reload the order before trying again.', 'store-admin' ), 'store_admin_complete_failed', 500 );
+		return self::error( __( 'The shipment was saved, but the order could not be marked as completed. Reload the order before trying again.', 'counterdesk-for-woocommerce' ), 'counterdesk_complete_failed', 500 );
 	}
 
 	private static function meta_list( array $meta ): array {
@@ -257,7 +257,7 @@ final class Shipments {
 	public static function create( WC_Order $order, array $input ): true|WP_Error {
 		if ( in_array( $order->get_status(), self::CLOSED, true ) ) {
 			/* translators: %s: order status. */
-			return self::error( sprintf( __( 'Orders with the status "%s" cannot be shipped.', 'store-admin' ), wc_get_order_status_name( $order->get_status() ) ) );
+			return self::error( sprintf( __( 'Orders with the status "%s" cannot be shipped.', 'counterdesk-for-woocommerce' ), wc_get_order_status_name( $order->get_status() ) ) );
 		}
 		$records = self::records( $order->get_id() );
 		if ( is_wp_error( $records ) ) {
@@ -269,13 +269,13 @@ final class Shipments {
 			$id       = (int) $item['itemId'];
 			$quantity = (float) $item['quantity'];
 			if ( isset( $items[ $id ] ) ) {
-				return self::error( __( 'Each item can be listed once.', 'store-admin' ) );
+				return self::error( __( 'Each item can be listed once.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( $quantity <= 0 || (float) wc_stock_amount( $quantity ) !== $quantity ) {
-				return self::error( __( 'Enter how many of each item are in this shipment.', 'store-admin' ) );
+				return self::error( __( 'Enter how many of each item are in this shipment.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( ! isset( $remaining[ $id ] ) || $quantity > $remaining[ $id ] + 0.000001 ) {
-				return self::error( __( 'Part of this selection was already shipped or refunded, or is not on this order. Reload the order and try again.', 'store-admin' ) );
+				return self::error( __( 'Part of this selection was already shipped or refunded, or is not on this order. Reload the order and try again.', 'counterdesk-for-woocommerce' ) );
 			}
 			$remaining[ $id ] -= $quantity;
 			$items[ $id ]      = array(
@@ -284,7 +284,7 @@ final class Shipments {
 			);
 		}
 		if ( ! $items ) {
-			return self::error( __( 'Choose at least one item to ship.', 'store-admin' ) );
+			return self::error( __( 'Choose at least one item to ship.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( $input['completeOrder'] ) {
 			$error = self::completion_error( $order, array_filter( $remaining, static fn( float $left ): bool => $left > 0.000001 ), $records );
@@ -321,7 +321,7 @@ final class Shipments {
 		}
 		$record = $records[ $id ] ?? null;
 		if ( ! $record ) {
-			return self::error( __( 'That shipment was not found.', 'store-admin' ), 'store_admin_not_found', 404 );
+			return self::error( __( 'That shipment was not found.', 'counterdesk-for-woocommerce' ), 'counterdesk_not_found', 404 );
 		}
 		if ( $input['completeOrder'] ) {
 			$error = self::completion_error( $order, self::remaining( $order, $records ), $records );
@@ -357,7 +357,7 @@ final class Shipments {
 			return $records;
 		}
 		if ( ! isset( $records[ $id ] ) ) {
-			return self::error( __( 'That shipment was not found.', 'store-admin' ), 'store_admin_not_found', 404 );
+			return self::error( __( 'That shipment was not found.', 'counterdesk-for-woocommerce' ), 'counterdesk_not_found', 404 );
 		}
 		$deleted = self::core( 'DELETE', $order->get_id(), '/' . $id );
 		return is_wp_error( $deleted ) ? $deleted : true;

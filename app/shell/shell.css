@@ -1,33 +1,33 @@
 /* Take over the wp-admin screen. */
-body.store-admin-screen {
+body.counterdesk-screen {
 	min-inline-size: 0;
 	background: var(--sa-bg);
 }
 
-html.wp-toolbar:has(body.store-admin-screen) {
+html.wp-toolbar:has(body.counterdesk-screen) {
 	padding-block-start: 0 !important;
 	background: var(--sa-bg);
 }
 
-body.store-admin-screen #adminmenumain,
-body.store-admin-screen #wpadminbar,
-body.store-admin-screen #wpfooter,
-body.store-admin-screen #screen-meta,
-body.store-admin-screen #screen-meta-links,
-body.store-admin-screen .woocommerce-layout__header,
-body.store-admin-screen #wpbody-content > :is(.notice, .updated, .error, .update-nag, .woocommerce-message) {
+body.counterdesk-screen #adminmenumain,
+body.counterdesk-screen #wpadminbar,
+body.counterdesk-screen #wpfooter,
+body.counterdesk-screen #screen-meta,
+body.counterdesk-screen #screen-meta-links,
+body.counterdesk-screen .woocommerce-layout__header,
+body.counterdesk-screen #wpbody-content > :is(.notice, .updated, .error, .update-nag, .woocommerce-message) {
 	display: none !important;
 }
 
-body.store-admin-screen #wpcontent,
-body.store-admin-screen #wpbody,
-body.store-admin-screen #wpbody-content {
+body.counterdesk-screen #wpcontent,
+body.counterdesk-screen #wpbody,
+body.counterdesk-screen #wpbody-content {
 	float: none;
 	margin: 0 !important;
 	padding: 0 !important;
 }
 
-body.store-admin-screen #wpbody-content > .clear {
+body.counterdesk-screen #wpbody-content > .clear {
 	display: none;
 }
 

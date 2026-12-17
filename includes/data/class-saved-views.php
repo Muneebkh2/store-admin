@@ -2,16 +2,16 @@
 /**
  * Each staff member's saved order views, kept in a user option.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Saved_Views {
 	public const MAX     = 20;
-	private const OPTION = 'store_admin_order_views';
+	private const OPTION = 'counterdesk_order_views';
 
 	/** @return array<int, array{id: string, name: string, filters: array<string, string>}> */
 	public static function all(): array {

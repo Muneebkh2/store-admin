@@ -22,19 +22,19 @@ export function RefundHistory( { order }: { order: OrderDetail } ) {
 	}
 	return (
 		<div>
-			<h3 className="sa-orders-subtitle">{ __( 'Refunds', 'store-admin' ) }</h3>
+			<h3 className="sa-orders-subtitle">{ __( 'Refunds', 'counterdesk-for-woocommerce' ) }</h3>
 			<ul className="sa-orders-lines">
 				{ order.refunds.map( ( refund ) => (
 					<li key={ refund.id }>
 						<div className="sa-orders-grow">
-							<div>{ refund.reason || __( 'No reason given', 'store-admin' ) }</div>
+							<div>{ refund.reason || __( 'No reason given', 'counterdesk-for-woocommerce' ) }</div>
 							<div className="sa-orders-muted">
 								{ [
 									dateTime( refund.dateCreated ),
 									refund.author,
 									refund.viaGateway
-										? __( 'Sent by the payment provider', 'store-admin' )
-										: __( 'Recorded only', 'store-admin' ),
+										? __( 'Sent by the payment provider', 'counterdesk-for-woocommerce' )
+										: __( 'Recorded only', 'counterdesk-for-woocommerce' ),
 								]
 									.filter( Boolean )
 									.join( ' · ' ) }
@@ -99,7 +99,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 			toast.show(
 				sprintf(
 					/* translators: 1: amount, 2: order number. */
-					__( '%1$s refunded on order #%2$s.', 'store-admin' ),
+					__( '%1$s refunded on order #%2$s.', 'counterdesk-for-woocommerce' ),
 					money( body.amount, order.currency ),
 					order.number
 				),
@@ -114,7 +114,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 			} else {
 				setError(
 					outcomeUnknown( failure )
-						? `${ errorMessage( failure ) } ${ __( 'The refund may still have gone through. Close this panel and check the order before you try again.', 'store-admin' ) }`
+						? `${ errorMessage( failure ) } ${ __( 'The refund may still have gone through. Close this panel and check the order before you try again.', 'counterdesk-for-woocommerce' ) }`
 						: errorMessage( failure )
 				);
 				refresh();
@@ -150,16 +150,16 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 		<SidePanel
 			open
 			/* translators: %s: order title, such as "Order #12". */
-			title={ sprintf( __( 'Refund: %s', 'store-admin' ), orderTitle( order.number ) ) }
+			title={ sprintf( __( 'Refund: %s', 'counterdesk-for-woocommerce' ), orderTitle( order.number ) ) }
 			onClose={ close }
 			footer={
 				<>
-					<Button onClick={ close }>{ __( 'Cancel', 'store-admin' ) }</Button>
+					<Button onClick={ close }>{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }</Button>
 					<Button variant="primary" disabled={ amount === null || method === null || quote.isFetching } onClick={ review }>
 						{ amount === null
-							? __( 'Review refund', 'store-admin' )
+							? __( 'Review refund', 'counterdesk-for-woocommerce' )
 							: /* translators: %s: amount. */
-							  sprintf( __( 'Review refund of %s', 'store-admin' ), money( amount, order.currency ) ) }
+							  sprintf( __( 'Review refund of %s', 'counterdesk-for-woocommerce' ), money( amount, order.currency ) ) }
 					</Button>
 				</>
 			}
@@ -169,15 +169,15 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 				<div>
 					{ sprintf(
 						/* translators: %s: amount. */
-						__( '%s can still be refunded.', 'store-admin' ),
+						__( '%s can still be refunded.', 'counterdesk-for-woocommerce' ),
 						money( refund.remaining, order.currency )
 					) }
 				</div>
 				{ refund.items.length > 0 && (
 					<Tabs
 						tabs={ [
-							{ id: 'items', label: __( 'Items', 'store-admin' ) },
-							{ id: 'amount', label: __( 'Custom amount', 'store-admin' ) },
+							{ id: 'items', label: __( 'Items', 'counterdesk-for-woocommerce' ) },
+							{ id: 'amount', label: __( 'Custom amount', 'counterdesk-for-woocommerce' ) },
 						] }
 						active={ mode }
 						onChange={ ( id ) => setMode( id as Mode ) }
@@ -186,7 +186,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 				{ mode === 'items' ? (
 					<div>
 						<Button size="sm" variant="ghost" className="sa-refund-all" onClick={ selectAll }>
-							{ __( 'Select everything', 'store-admin' ) }
+							{ __( 'Select everything', 'counterdesk-for-woocommerce' ) }
 						</Button>
 						<ul className="sa-orders-lines">
 							{ refund.items.map( ( item ) => {
@@ -204,7 +204,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 												{ item.kind === 'line'
 													? sprintf(
 															/* translators: 1: quantity, 2: amount. */
-															__( '%1$s left to refund, %2$s', 'store-admin' ),
+															__( '%1$s left to refund, %2$s', 'counterdesk-for-woocommerce' ),
 															String( item.quantity ),
 															money( item.total, order.currency )
 													  )
@@ -219,7 +219,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 													max={ item.quantity }
 													step={ Number.isInteger( item.quantity ) ? 1 : 'any' }
 													/* translators: %s: product name. */
-													label={ sprintf( __( 'Quantity of %s to refund', 'store-admin' ), item.name ) }
+													label={ sprintf( __( 'Quantity of %s to refund', 'counterdesk-for-woocommerce' ), item.name ) }
 													hideLabel
 													value={ value }
 													onFocus={ ( event ) => event.target.select() }
@@ -230,7 +230,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 											<input
 												type="checkbox"
 												/* translators: %s: shipping or fee name. */
-												aria-label={ sprintf( __( 'Refund %s', 'store-admin' ), item.name ) }
+												aria-label={ sprintf( __( 'Refund %s', 'counterdesk-for-woocommerce' ), item.name ) }
 												checked={ value > 0 }
 												onChange={ ( event ) => set( event.target.checked ? 1 : 0 ) }
 											/>
@@ -243,7 +243,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 						{ hasProducts && (
 							<label className="sa-orders-check">
 								<input type="checkbox" checked={ restock } onChange={ ( event ) => setRestock( event.target.checked ) } />
-								<span>{ __( 'Put refunded products back in stock', 'store-admin' ) }</span>
+								<span>{ __( 'Put refunded products back in stock', 'counterdesk-for-woocommerce' ) }</span>
 							</label>
 						) }
 					</div>
@@ -251,29 +251,29 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 					<TextField
 						prefix={ currencySign( order.currency || boot().currency ) }
 						/* translators: %s: currency code. */
-						label={ sprintf( __( 'Amount (%s)', 'store-admin' ), order.currency || boot().currency ) }
+						label={ sprintf( __( 'Amount (%s)', 'counterdesk-for-woocommerce' ), order.currency || boot().currency ) }
 						inputMode="decimal"
 						autoComplete="off"
 						value={ typed }
 						error={
 							tooMuch
-								? __( 'More than is left to refund', 'store-admin' )
+								? __( 'More than is left to refund', 'counterdesk-for-woocommerce' )
 								: typed.trim() && custom === null
-								? __( 'Enter an amount such as 12.50', 'store-admin' )
+								? __( 'Enter an amount such as 12.50', 'counterdesk-for-woocommerce' )
 								: undefined
 						}
 						onChange={ ( event ) => setTyped( event.target.value ) }
 					/>
 				) }
 				<TextField
-					label={ __( 'Reason (optional, the customer may see it)', 'store-admin' ) }
+					label={ __( 'Reason (optional, the customer may see it)', 'counterdesk-for-woocommerce' ) }
 					maxLength={ 500 }
 					value={ reason }
 					onChange={ ( event ) => setReason( event.target.value ) }
 				/>
 				{ refund.gateway ? (
 					<fieldset className="sa-orders-choice">
-						<legend>{ __( 'How the money goes back', 'store-admin' ) }</legend>
+						<legend>{ __( 'How the money goes back', 'counterdesk-for-woocommerce' ) }</legend>
 						<label className="sa-orders-check">
 							<input
 								type="radio"
@@ -282,7 +282,7 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 								onChange={ () => setMethod( 'gateway' ) }
 							/>
 							{ /* translators: %s: payment provider. */ }
-							<span>{ sprintf( __( 'Send it through %s', 'store-admin' ), refund.gateway ) }</span>
+							<span>{ sprintf( __( 'Send it through %s', 'counterdesk-for-woocommerce' ), refund.gateway ) }</span>
 						</label>
 						<label className="sa-orders-check">
 							<input
@@ -291,14 +291,14 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 								checked={ method === 'manual' }
 								onChange={ () => setMethod( 'manual' ) }
 							/>
-							<span>{ __( 'Record it only. I will pay the customer back myself.', 'store-admin' ) }</span>
+							<span>{ __( 'Record it only. I will pay the customer back myself.', 'counterdesk-for-woocommerce' ) }</span>
 						</label>
 					</fieldset>
 				) : (
 					<Banner tone="info">
 						{ __(
 							'This payment method cannot send money back. The refund is recorded here, and you pay the customer back yourself.',
-							'store-admin'
+							'counterdesk-for-woocommerce'
 						) }
 					</Banner>
 				) }
@@ -307,23 +307,23 @@ export function RefundPanel( { order: live, onClose, onConflict }: Props ) {
 				open={ confirming !== null }
 				danger
 				/* translators: %s: amount. */
-				title={ sprintf( __( 'Refund %s?', 'store-admin' ), shown ) }
+				title={ sprintf( __( 'Refund %s?', 'counterdesk-for-woocommerce' ), shown ) }
 				body={
 					confirming?.method === 'gateway'
 						? sprintf(
 								/* translators: 1: payment provider, 2: amount. */
-								__( '%1$s will send %2$s to the customer, who may be emailed about it. This cannot be undone.', 'store-admin' ),
+								__( '%1$s will send %2$s to the customer, who may be emailed about it. This cannot be undone.', 'counterdesk-for-woocommerce' ),
 								refund.gateway ?? '',
 								shown
 						  )
 						: sprintf(
 								/* translators: %s: amount. */
-								__( '%s will be recorded as refunded and the customer may be emailed. No money is sent: you need to pay it back yourself.', 'store-admin' ),
+								__( '%s will be recorded as refunded and the customer may be emailed. No money is sent: you need to pay it back yourself.', 'counterdesk-for-woocommerce' ),
 								shown
 						  )
 				}
 				/* translators: %s: amount. */
-				confirmLabel={ sprintf( __( 'Refund %s', 'store-admin' ), shown ) }
+				confirmLabel={ sprintf( __( 'Refund %s', 'counterdesk-for-woocommerce' ), shown ) }
 				loading={ mutation.isPending }
 				onConfirm={ () => {
 					if ( confirming && ! mutation.isPending ) {

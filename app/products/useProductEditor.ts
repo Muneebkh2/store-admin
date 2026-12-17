@@ -12,7 +12,7 @@ import { refreshCatalog, replaceCachedRow } from './shared';
 import { productKey } from './useProductActions';
 import { useVariants } from './useVariants';
 
-const isConflict = ( error: unknown ): error is ApiError => error instanceof ApiError && error.code === 'store_admin_conflict';
+const isConflict = ( error: unknown ): error is ApiError => error instanceof ApiError && error.code === 'counterdesk_conflict';
 const isUnsure = ( error: unknown ) => ! ( error instanceof ApiError ) || error.status === 0 || error.status >= 500;
 
 /** Form state and saving. `live` is the newest server copy, null for a new product. */
@@ -97,7 +97,7 @@ export function useProductEditor( live: ProductDetail | null ) {
 
 	const refuse = ( found: FormErrors ) => {
 		setErrors( found );
-		setMessage( __( 'Some fields need attention.', 'store-admin' ) );
+		setMessage( __( 'Some fields need attention.', 'counterdesk-for-woocommerce' ) );
 		setRefused( ( now ) => now + 1 );
 	};
 
@@ -136,13 +136,13 @@ export function useProductEditor( live: ProductDetail | null ) {
 		} catch ( error ) {
 			if ( isUnsure( error ) ) {
 				throw new Error(
-					`${ ( error as Error ).message } ${ __( 'The product may have been created: check the product list before trying again.', 'store-admin' ) }`
+					`${ ( error as Error ).message } ${ __( 'The product may have been created: check the product list before trying again.', 'counterdesk-for-woocommerce' ) }`
 				);
 			}
 			throw error;
 		}
 		client.setQueryData( productKey( fresh.id ), fresh );
-		toast.show( __( 'Product created.', 'store-admin' ), { tone: 'success' } );
+		toast.show( __( 'Product created.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 		allowNext();
 		navigate( `/products/${ fresh.id }`, { replace: true } );
 	};
@@ -169,10 +169,10 @@ export function useProductEditor( live: ProductDetail | null ) {
 				return;
 			}
 			if ( variants.dirty && values.type === 'variable' && ( await variants.save() ) > 0 ) {
-				setMessage( __( 'Some variants were not saved. The reason is shown next to each one.', 'store-admin' ) );
+				setMessage( __( 'Some variants were not saved. The reason is shown next to each one.', 'counterdesk-for-woocommerce' ) );
 				return;
 			}
-			toast.show( __( 'Product saved.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Product saved.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 		} );
 	};
 
@@ -199,8 +199,8 @@ export function useProductEditor( live: ProductDetail | null ) {
 			}
 			toast.show(
 				( data?.length ?? 0 ) > before
-					? __( 'Variants created. Set their prices next.', 'store-admin' )
-					: __( 'Every combination already has a variant.', 'store-admin' ),
+					? __( 'Variants created. Set their prices next.', 'counterdesk-for-woocommerce' )
+					: __( 'Every combination already has a variant.', 'counterdesk-for-woocommerce' ),
 				{ tone: 'success' }
 			);
 		} );

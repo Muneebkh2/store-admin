@@ -235,4 +235,4 @@ wp_set_current_user( $admin );
 wc_get_order( $oid )->delete( true );
 wc_get_product( $pid )->delete( true );
 global $wpdb;
-$wpdb->delete( $wpdb->prefix . 'store_admin_stock_log', array( 'product_id' => $pid ) );
+$wpdb->delete( $wpdb->prefix . 'counterdesk_stock_log', array( 'product_id' => $pid ) );

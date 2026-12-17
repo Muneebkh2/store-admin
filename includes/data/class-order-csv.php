@@ -2,10 +2,10 @@
 /**
  * CSV rows for the orders export.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use WC_Order;
 
@@ -24,29 +24,29 @@ final class Order_Csv {
 		$put    = static fn( array $row ) => fputcsv( $stream, $row, ',', '"', '', "\r\n" );
 		if ( $header ) {
 			$columns = array(
-				__( 'Order number', 'store-admin' ),
-				__( 'Date', 'store-admin' ),
-				__( 'Status', 'store-admin' ),
-				__( 'Items', 'store-admin' ),
-				__( 'Subtotal', 'store-admin' ),
-				__( 'Discount', 'store-admin' ),
-				__( 'Fees', 'store-admin' ),
-				__( 'Shipping', 'store-admin' ),
-				__( 'Tax', 'store-admin' ),
-				__( 'Total', 'store-admin' ),
-				__( 'Refunded', 'store-admin' ),
-				__( 'Currency', 'store-admin' ),
-				__( 'Payment method', 'store-admin' ),
-				__( 'Shipping method', 'store-admin' ),
+				__( 'Order number', 'counterdesk-for-woocommerce' ),
+				__( 'Date', 'counterdesk-for-woocommerce' ),
+				__( 'Status', 'counterdesk-for-woocommerce' ),
+				__( 'Items', 'counterdesk-for-woocommerce' ),
+				__( 'Subtotal', 'counterdesk-for-woocommerce' ),
+				__( 'Discount', 'counterdesk-for-woocommerce' ),
+				__( 'Fees', 'counterdesk-for-woocommerce' ),
+				__( 'Shipping', 'counterdesk-for-woocommerce' ),
+				__( 'Tax', 'counterdesk-for-woocommerce' ),
+				__( 'Total', 'counterdesk-for-woocommerce' ),
+				__( 'Refunded', 'counterdesk-for-woocommerce' ),
+				__( 'Currency', 'counterdesk-for-woocommerce' ),
+				__( 'Payment method', 'counterdesk-for-woocommerce' ),
+				__( 'Shipping method', 'counterdesk-for-woocommerce' ),
 			);
 			if ( $customer_details ) {
 				array_push(
 					$columns,
-					__( 'Customer', 'store-admin' ),
-					__( 'Email', 'store-admin' ),
-					__( 'Phone', 'store-admin' ),
-					__( 'Billing address', 'store-admin' ),
-					__( 'Shipping address', 'store-admin' )
+					__( 'Customer', 'counterdesk-for-woocommerce' ),
+					__( 'Email', 'counterdesk-for-woocommerce' ),
+					__( 'Phone', 'counterdesk-for-woocommerce' ),
+					__( 'Billing address', 'counterdesk-for-woocommerce' ),
+					__( 'Shipping address', 'counterdesk-for-woocommerce' )
 				);
 			}
 			$put( $columns );

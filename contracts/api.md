@@ -1,4 +1,4 @@
-# store-admin/v1 contract
+# counterdesk/v1 contract
 
 All types: `contracts/types.ts`. Cookie auth + `X-WP-Nonce` (wp.apiFetch does it). JSON keys are camelCase exactly as in the types.
 Query params are the camelCase names of the `*ListParams` types. `perPage` default 25, max 100. Bad cursor = 400.
@@ -26,13 +26,13 @@ Query params are the camelCase names of the `*ListParams` types. `perPage` defau
 | GET /home | edit_shop_orders | HomeSummary (omit lowStock data with [] if no edit_products) |
 | GET /search?q= (min 2 chars) | any of the above caps; hits filtered per cap | SearchResponse |
 
-Errors: 400 `store_admin_invalid`, 403 `store_admin_forbidden`, 404 `store_admin_not_found`,
-409 `store_admin_conflict` when expectedModified differs from the live record (data.current = fresh record).
+Errors: 400 `counterdesk_invalid`, 403 `counterdesk_forbidden`, 404 `counterdesk_not_found`,
+409 `counterdesk_conflict` when expectedModified differs from the live record (data.current = fresh record).
 
 Rules: writes only through WooCommerce CRUD/helpers (wc_get_order, wc_get_product, wc_update_product_stock).
 Must work with HPOS. 
 Refunds: only through wc_create_refund, under a per-order lock, after checking expectedModified and expectedRefunded.
-A payment provider error is 422 `store_admin_refund_failed` and leaves no refund record. Setting status "refunded" directly stays a 400.
+A payment provider error is 422 `counterdesk_refund_failed` and leaves no refund record. Setting status "refunded" directly stays a 400.
 CSV: cells that could start a formula are prefixed with an apostrophe. Prepared SQL only; reads may query lookup tables.
 
 ## Stage 2 endpoints

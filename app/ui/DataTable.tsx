@@ -94,7 +94,7 @@ export function DataTable< T >( {
 
 	const retry = onRetry && (
 		<Button size="sm" onClick={ onRetry }>
-			{ __( 'Retry', 'store-admin' ) }
+			{ __( 'Retry', 'counterdesk-for-woocommerce' ) }
 		</Button>
 	);
 
@@ -106,7 +106,7 @@ export function DataTable< T >( {
 		);
 	}
 	if ( ! loading && rows.length === 0 ) {
-		return <>{ empty ?? <EmptyState title={ __( 'Nothing to show', 'store-admin' ) } /> }</>;
+		return <>{ empty ?? <EmptyState title={ __( 'Nothing to show', 'counterdesk-for-woocommerce' ) } /> }</>;
 	}
 
 	const toggle = ( id: number ) => {
@@ -138,13 +138,13 @@ export function DataTable< T >( {
 					<span className="sa-bulkbar__count" role="status">
 						{ sprintf(
 							/* translators: %d: number of selected rows */
-							_n( '%d selected', '%d selected', selected.length, 'store-admin' ),
+							_n( '%d selected', '%d selected', selected.length, 'counterdesk-for-woocommerce' ),
 							selected.length
 						) }
 					</span>
 					{ bulkActions }
 					<Button variant="ghost" size="sm" onClick={ () => onSelectedChange?.( [] ) }>
-						{ __( 'Clear selection', 'store-admin' ) }
+						{ __( 'Clear selection', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</div>
 			) }
@@ -157,7 +157,7 @@ export function DataTable< T >( {
 				ref={ scroller }
 				className={ `sa-table-scroll${ overflowing ? ' is-overflowing' : '' }` }
 				{ ...( overflowing
-					? { tabIndex: 0, role: 'region', 'aria-label': __( 'Table, scrolls sideways', 'store-admin' ) }
+					? { tabIndex: 0, role: 'region', 'aria-label': __( 'Table, scrolls sideways', 'counterdesk-for-woocommerce' ) }
 					: {} ) }
 			>
 				<table className="sa-table" aria-busy={ loading || undefined }>
@@ -171,7 +171,7 @@ export function DataTable< T >( {
 										checked={ allChosen }
 										disabled={ loading }
 										onChange={ toggleAll }
-										aria-label={ __( 'Select all loaded rows', 'store-admin' ) }
+										aria-label={ __( 'Select all loaded rows', 'counterdesk-for-woocommerce' ) }
 									/>
 								</th>
 							) }
@@ -210,7 +210,7 @@ export function DataTable< T >( {
 														onChange={ () => toggle( id ) }
 														aria-label={ sprintf(
 															/* translators: %d: record ID */
-															__( 'Select row %d', 'store-admin' ),
+															__( 'Select row %d', 'counterdesk-for-woocommerce' ),
 															id
 														) }
 													/>
@@ -235,13 +235,13 @@ export function DataTable< T >( {
 			</div>
 			{ loading && (
 				<span className="sa-sr-only" role="status">
-					{ __( 'Loading', 'store-admin' ) }
+					{ __( 'Loading', 'counterdesk-for-woocommerce' ) }
 				</span>
 			) }
 			{ hasMore && onLoadMore && (
 				<div className="sa-datatable__more">
 					<Button onClick={ onLoadMore } loading={ loadingMore }>
-						{ loadingMore ? __( 'Loading more', 'store-admin' ) : __( 'Load more', 'store-admin' ) }
+						{ loadingMore ? __( 'Loading more', 'counterdesk-for-woocommerce' ) : __( 'Load more', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</div>
 			) }

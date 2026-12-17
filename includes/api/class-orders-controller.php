@@ -2,14 +2,14 @@
 /**
  * Orders: list, detail, status changes and notes.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Order_Csv;
-use StoreAdmin\Data\Order_Query;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Order_Csv;
+use Counterdesk\Data\Order_Query;
+use Counterdesk\Data\Serializer;
 use WC_Order;
 use WP_Error;
 use WP_REST_Request;
@@ -143,13 +143,13 @@ final class Orders_Controller extends Controller {
 		if ( '' !== $status ) {
 			$status = 'wc-' . preg_replace( '/^wc-/', '', $status );
 			if ( ! in_array( $status, Order_Query::statuses(), true ) ) {
-				return self::invalid( __( 'Unknown order status.', 'store-admin' ) );
+				return self::invalid( __( 'Unknown order status.', 'counterdesk-for-woocommerce' ) );
 			}
 		}
 		$period = (string) $request['period'];
 		if ( '' !== $period ) {
 			if ( $request['dateFrom'] || $request['dateTo'] ) {
-				return self::invalid( __( 'Use a period or dates, not both.', 'store-admin' ) );
+				return self::invalid( __( 'Use a period or dates, not both.', 'counterdesk-for-woocommerce' ) );
 			}
 			$from = self::day( current_datetime()->modify( '-' . ( self::PERIODS[ $period ] - 1 ) . ' days' )->format( 'Y-m-d' ) );
 			$to   = '';
@@ -215,7 +215,7 @@ final class Orders_Controller extends Controller {
 		}
 		$date = \DateTimeImmutable::createFromFormat( '!Y-m-d', $day, wp_timezone() );
 		if ( ! $date || $date->format( 'Y-m-d' ) !== $day ) {
-			return self::invalid( __( 'Dates must be real dates, as YYYY-MM-DD.', 'store-admin' ) );
+			return self::invalid( __( 'Dates must be real dates, as YYYY-MM-DD.', 'counterdesk-for-woocommerce' ) );
 		}
 		return $date->modify( "+{$add_days} days" )->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
 	}
@@ -229,17 +229,17 @@ final class Orders_Controller extends Controller {
 	private static function target_status( string $status ): string|WP_Error {
 		$status = preg_replace( '/^wc-/', '', $status );
 		if ( ! in_array( 'wc-' . $status, Order_Query::statuses(), true ) ) {
-			return self::invalid( __( 'Unknown order status.', 'store-admin' ) );
+			return self::invalid( __( 'Unknown order status.', 'counterdesk-for-woocommerce' ) );
 		}
 		// WooCommerce creates a refund record when an order is set to "refunded".
 		if ( 'refunded' === $status ) {
-			return self::invalid( __( 'Use Refund on the order page instead.', 'store-admin' ) );
+			return self::invalid( __( 'Use Refund on the order page instead.', 'counterdesk-for-woocommerce' ) );
 		}
 		return $status;
 	}
 
 	public function update( WP_REST_Request $request ): array|WP_Error {
-		return \StoreAdmin\Data\Order_Editor::locked( (int) $request['id'], fn(): array|WP_Error => $this->update_locked( $request ) );
+		return \Counterdesk\Data\Order_Editor::locked( (int) $request['id'], fn(): array|WP_Error => $this->update_locked( $request ) );
 	}
 
 	private function update_locked( WP_REST_Request $request ): array|WP_Error {
@@ -267,7 +267,7 @@ final class Orders_Controller extends Controller {
 	public function add_note( WP_REST_Request $request ): array|WP_Error {
 		$content = trim( (string) $request['content'] );
 		if ( '' === $content ) {
-			return self::invalid( __( 'Write a note first.', 'store-admin' ) );
+			return self::invalid( __( 'Write a note first.', 'counterdesk-for-woocommerce' ) );
 		}
 		$order = self::find_order( (int) $request['id'] );
 		if ( ! $order ) {
@@ -286,7 +286,7 @@ final class Orders_Controller extends Controller {
 		$updated = array();
 		$failed  = array();
 		foreach ( array_unique( array_map( 'intval', $request['ids'] ) ) as $id ) {
-			$error = \StoreAdmin\Data\Order_Editor::locked(
+			$error = \Counterdesk\Data\Order_Editor::locked(
 				$id,
 				static function () use ( $id, $status ): ?WP_Error {
 					$order = self::find_order( $id );

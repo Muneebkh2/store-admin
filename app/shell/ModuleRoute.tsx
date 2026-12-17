@@ -22,7 +22,7 @@ export function ModuleRoute( { module }: { module: ShellModule } ) {
 
 	const classicLink = (
 		<a className="sa-button sa-button--secondary sa-button--md" href={ module.classicUrl }>
-			{ __( 'Open classic view', 'store-admin' ) }
+			{ __( 'Open classic view', 'counterdesk-for-woocommerce' ) }
 		</a>
 	);
 
@@ -30,8 +30,8 @@ export function ModuleRoute( { module }: { module: ShellModule } ) {
 		return (
 			<Page title={ module.label }>
 				<EmptyState
-					title={ __( 'You do not have access to this page', 'store-admin' ) }
-					body={ __( 'Ask a store administrator to change your role.', 'store-admin' ) }
+					title={ __( 'You do not have access to this page', 'counterdesk-for-woocommerce' ) }
+					body={ __( 'Ask a store administrator to change your role.', 'counterdesk-for-woocommerce' ) }
 				/>
 			</Page>
 		);
@@ -51,14 +51,14 @@ export function ModuleRoute( { module }: { module: ShellModule } ) {
 					<EmptyState
 						title={ sprintf(
 							/* translators: %s: page name, for example Orders */
-							__( '%s could not be shown', 'store-admin' ),
+							__( '%s could not be shown', 'counterdesk-for-woocommerce' ),
 							module.label
 						) }
-						body={ __( 'Try again. If it keeps failing, use the classic view.', 'store-admin' ) }
+						body={ __( 'Try again. If it keeps failing, use the classic view.', 'counterdesk-for-woocommerce' ) }
 						action={
 							<>
 								<Button variant="primary" onClick={ retry }>
-									{ __( 'Retry', 'store-admin' ) }
+									{ __( 'Retry', 'counterdesk-for-woocommerce' ) }
 								</Button>
 								{ classicLink }
 							</>

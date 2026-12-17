@@ -13,20 +13,20 @@ export function UnsavedPrompt() {
 	return (
 		<Dialog
 			open={ blocker.state === 'blocked' }
-			title={ __( 'Leave without saving?', 'store-admin' ) }
+			title={ __( 'Leave without saving?', 'counterdesk-for-woocommerce' ) }
 			onClose={ stay }
 			footer={
 				<>
 					<Button onClick={ stay } data-autofocus>
-						{ __( 'Stay', 'store-admin' ) }
+						{ __( 'Stay', 'counterdesk-for-woocommerce' ) }
 					</Button>
 					<Button variant="danger" onClick={ () => blocker.proceed?.() }>
-						{ __( 'Leave', 'store-admin' ) }
+						{ __( 'Leave', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</>
 			}
 		>
-			{ __( 'Your changes on this page have not been saved and will be lost.', 'store-admin' ) }
+			{ __( 'Your changes on this page have not been saved and will be lost.', 'counterdesk-for-woocommerce' ) }
 		</Dialog>
 	);
 }

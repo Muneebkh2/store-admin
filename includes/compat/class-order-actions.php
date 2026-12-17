@@ -2,10 +2,10 @@
 /**
  * Runs the order actions other plugins add to WooCommerce's "Order actions" box.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Compat;
+namespace Counterdesk\Compat;
 
 use Throwable;
 use WC_Order;

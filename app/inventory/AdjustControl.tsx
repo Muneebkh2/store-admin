@@ -52,7 +52,7 @@ export function AdjustControl( { row }: { row: ProductRow } ) {
 			setReason( '' );
 			toast.show(
 				/* translators: 1: product name, 2: stock quantity. */
-				sprintf( __( '%1$s: stock is now %2$d.', 'store-admin' ), row.name, entry.quantityAfter ),
+				sprintf( __( '%1$s: stock is now %2$d.', 'counterdesk-for-woocommerce' ), row.name, entry.quantityAfter ),
 				{ tone: 'success' }
 			);
 		} catch ( error ) {
@@ -62,7 +62,7 @@ export function AdjustControl( { row }: { row: ProductRow } ) {
 				unsure
 					? sprintf(
 							/* translators: %s: error message. */
-							__( '%s The change may have been saved: check the quantity before trying again.', 'store-admin' ),
+							__( '%s The change may have been saved: check the quantity before trying again.', 'counterdesk-for-woocommerce' ),
 							( error as Error ).message
 					  )
 					: ( error as Error ).message,
@@ -86,26 +86,26 @@ export function AdjustControl( { row }: { row: ProductRow } ) {
 				}
 			} }
 			/* translators: %s: product name. */
-			aria-label={ sprintf( __( 'Adjust stock of %s', 'store-admin' ), row.name ) }
+			aria-label={ sprintf( __( 'Adjust stock of %s', 'counterdesk-for-woocommerce' ), row.name ) }
 			style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }
 		>
-			<Button type="button" size="sm" disabled={ saving } aria-label={ __( 'Decrease by one', 'store-admin' ) } onClick={ () => step( -1 ) }>
+			<Button type="button" size="sm" disabled={ saving } aria-label={ __( 'Decrease by one', 'counterdesk-for-woocommerce' ) } onClick={ () => step( -1 ) }>
 				−
 			</Button>
 			<div style={ { inlineSize: 80 } }>
 				<TextField
-					label={ __( 'Change in quantity', 'store-admin' ) }
+					label={ __( 'Change in quantity', 'counterdesk-for-woocommerce' ) }
 					hideLabel
 					inputMode="numeric"
 					autoComplete="off"
 					placeholder="0"
 					value={ text }
 					readOnly={ saving }
-					error={ delta === null && text.trim().length > 1 ? __( 'Whole numbers only', 'store-admin' ) : undefined }
+					error={ delta === null && text.trim().length > 1 ? __( 'Whole numbers only', 'counterdesk-for-woocommerce' ) : undefined }
 					onChange={ ( event ) => setText( event.target.value ) }
 				/>
 			</div>
-			<Button type="button" size="sm" disabled={ saving } aria-label={ __( 'Increase by one', 'store-admin' ) } onClick={ () => step( 1 ) }>
+			<Button type="button" size="sm" disabled={ saving } aria-label={ __( 'Increase by one', 'counterdesk-for-woocommerce' ) } onClick={ () => step( 1 ) }>
 				+
 			</Button>
 			<span aria-live="polite" style={ { fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } }>
@@ -114,15 +114,15 @@ export function AdjustControl( { row }: { row: ProductRow } ) {
 			{ !! delta && (
 				<>
 					<SelectField
-						label={ __( 'Reason', 'store-admin' ) }
+						label={ __( 'Reason', 'counterdesk-for-woocommerce' ) }
 						hideLabel
 						value={ reason }
 						disabled={ saving }
-						options={ [ { value: '', label: __( 'Reason (optional)', 'store-admin' ) }, ...reasonOptions() ] }
+						options={ [ { value: '', label: __( 'Reason (optional)', 'counterdesk-for-woocommerce' ) }, ...reasonOptions() ] }
 						onChange={ ( event ) => setReason( event.target.value ) }
 					/>
 					<Button type="submit" size="sm" variant="primary" loading={ saving }>
-						{ __( 'Save', 'store-admin' ) }
+						{ __( 'Save', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</>
 			) }

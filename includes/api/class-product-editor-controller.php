@@ -2,13 +2,13 @@
 /**
  * Product editor: create, edit, duplicate, trash, variations and categories.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Product_Editor;
-use StoreAdmin\Data\Product_Variations;
+use Counterdesk\Data\Product_Editor;
+use Counterdesk\Data\Product_Variations;
 use WC_Data_Exception;
 use WC_Product;
 use WC_Product_Variable;
@@ -83,7 +83,7 @@ final class Product_Editor_Controller extends Controller {
 		if ( ! current_user_can( 'delete_product', $product->get_id() ) ) {
 			return self::forbidden();
 		}
-		return $product->is_type( 'variation' ) ? self::invalid( __( 'Delete a variation from its product.', 'store-admin' ) ) : true;
+		return $product->is_type( 'variation' ) ? self::invalid( __( 'Delete a variation from its product.', 'counterdesk-for-woocommerce' ) ) : true;
 	}
 
 	public function show( WP_REST_Request $request ): array|WP_Error {
@@ -93,7 +93,7 @@ final class Product_Editor_Controller extends Controller {
 	public function create( WP_REST_Request $request ): array|WP_Error {
 		$sent = self::sent( $request );
 		if ( ! isset( $sent['name'] ) ) {
-			return self::invalid( __( 'Enter a product name.', 'store-admin' ) );
+			return self::invalid( __( 'Enter a product name.', 'counterdesk-for-woocommerce' ) );
 		}
 		$sent += array( 'status' => 'draft' );
 		return self::attempt(
@@ -169,7 +169,7 @@ final class Product_Editor_Controller extends Controller {
 		}
 		if ( ! EMPTY_TRASH_DAYS ) {
 			// WordPress would delete it for good.
-			return self::invalid( __( 'The trash is turned off on this site, so this would delete the product for good. Use the classic view.', 'store-admin' ) );
+			return self::invalid( __( 'The trash is turned off on this site, so this would delete the product for good. Use the classic view.', 'counterdesk-for-woocommerce' ) );
 		}
 		$product->delete( false ); // Also resets the object's id.
 		return 'trash' === get_post_status( $id ) ? array(
@@ -181,7 +181,7 @@ final class Product_Editor_Controller extends Controller {
 	public function restore( WP_REST_Request $request ): array|WP_Error {
 		$id = (int) $request['id'];
 		if ( 'trash' !== get_post_status( $id ) ) {
-			return self::invalid( __( 'This product is not in the trash.', 'store-admin' ) );
+			return self::invalid( __( 'This product is not in the trash.', 'counterdesk-for-woocommerce' ) );
 		}
 		return wp_untrash_post( $id ) ? array(
 			'id'      => $id,
@@ -201,7 +201,7 @@ final class Product_Editor_Controller extends Controller {
 		}
 		$ids = array_column( $request['variations'], 'id' );
 		if ( count( $ids ) !== count( array_unique( $ids ) ) ) {
-			return self::invalid( __( 'Each variation can be sent only once.', 'store-admin' ) );
+			return self::invalid( __( 'Each variation can be sent only once.', 'counterdesk-for-woocommerce' ) );
 		}
 		$failed = array();
 		foreach ( $request['variations'] as $sent ) {
@@ -254,7 +254,7 @@ final class Product_Editor_Controller extends Controller {
 			$adjust = new WP_REST_Request();
 			$adjust->set_param( 'id', $variation->get_id() );
 			$adjust->set_param( 'delta', (int) $sent['stockDelta'] );
-			$adjust->set_param( 'reason', __( 'Product editor', 'store-admin' ) );
+			$adjust->set_param( 'reason', __( 'Product editor', 'counterdesk-for-woocommerce' ) );
 			$result = ( new Inventory_Controller() )->adjust( $adjust );
 			if ( is_wp_error( $result ) ) {
 				return $result;
@@ -282,7 +282,7 @@ final class Product_Editor_Controller extends Controller {
 				}
 			)
 		);
-		return $result ?? self::invalid( __( 'Variations are already being created for this product. Reload it in a moment.', 'store-admin' ) );
+		return $result ?? self::invalid( __( 'Variations are already being created for this product. Reload it in a moment.', 'counterdesk-for-woocommerce' ) );
 	}
 
 	public function delete_variation( WP_REST_Request $request ): array|WP_Error {
@@ -305,11 +305,11 @@ final class Product_Editor_Controller extends Controller {
 	public function create_category( WP_REST_Request $request ): array|WP_Error {
 		$name = trim( $request['name'] );
 		if ( '' === $name ) {
-			return self::invalid( __( 'Enter a category name.', 'store-admin' ) );
+			return self::invalid( __( 'Enter a category name.', 'counterdesk-for-woocommerce' ) );
 		}
 		$parent = (int) $request['parent'];
 		if ( $parent && ! term_exists( $parent, 'product_cat' ) ) {
-			return self::invalid( __( 'The parent category no longer exists.', 'store-admin' ) );
+			return self::invalid( __( 'The parent category no longer exists.', 'counterdesk-for-woocommerce' ) );
 		}
 		$term = wp_insert_term( wp_slash( $name ), 'product_cat', array( 'parent' => $parent ) );
 		if ( is_wp_error( $term ) ) {
@@ -341,7 +341,7 @@ final class Product_Editor_Controller extends Controller {
 		} catch ( WC_Data_Exception $e ) {
 			return 403 === $e->getCode() ? self::forbidden() : self::invalid( Product_Editor::plain( $e->getMessage() ) );
 		} catch ( \Exception $e ) {
-			wc_get_logger()->error( 'Product could not be saved: ' . $e->getMessage(), array( 'source' => 'store-admin' ) );
+			wc_get_logger()->error( 'Product could not be saved: ' . $e->getMessage(), array( 'source' => 'counterdesk' ) );
 			return self::failed();
 		}
 	}
@@ -352,7 +352,7 @@ final class Product_Editor_Controller extends Controller {
 	}
 
 	private static function not_editable(): WP_Error {
-		return self::invalid( __( 'This product type is edited in the classic view.', 'store-admin' ) );
+		return self::invalid( __( 'This product type is edited in the classic view.', 'counterdesk-for-woocommerce' ) );
 	}
 
 	private static function variable( WP_REST_Request $request ): WC_Product_Variable|WP_Error {
@@ -360,7 +360,7 @@ final class Product_Editor_Controller extends Controller {
 		if ( ! $product || ! Product_Editor::editable( $product ) ) {
 			return self::not_editable();
 		}
-		return $product instanceof WC_Product_Variable ? $product : self::invalid( __( 'Save this as a variable product first.', 'store-admin' ) );
+		return $product instanceof WC_Product_Variable ? $product : self::invalid( __( 'Save this as a variable product first.', 'counterdesk-for-woocommerce' ) );
 	}
 
 	/** Only the fields that were in the request. */

@@ -10,10 +10,10 @@ const NEXT_STATUS: Record< string, string > = {
 	processing: 'completed',
 };
 
-export const isConflict = ( error: unknown ): boolean => error instanceof ApiError && error.code === 'store_admin_conflict';
+export const isConflict = ( error: unknown ): boolean => error instanceof ApiError && error.code === 'counterdesk_conflict';
 
 export const errorMessage = ( error: unknown ): string =>
-	error instanceof Error && error.message ? error.message : __( 'Something went wrong. Try again.', 'store-admin' );
+	error instanceof Error && error.message ? error.message : __( 'Something went wrong. Try again.', 'counterdesk-for-woocommerce' );
 
 export const isStandardOrder = ( order: Pick< OrderRow, 'type' > ): boolean => order.type === 'shop_order';
 
@@ -31,12 +31,12 @@ export function nextStatus( current: string ): string | null {
 
 export const markAsLabel = ( slug: string ): string =>
 	slug === 'completed'
-		? __( 'Mark completed', 'store-admin' )
+		? __( 'Mark completed', 'counterdesk-for-woocommerce' )
 		: /* translators: %s: order status. */
-		  sprintf( __( 'Mark as %s', 'store-admin' ), statusLabel( slug ) );
+		  sprintf( __( 'Mark as %s', 'counterdesk-for-woocommerce' ), statusLabel( slug ) );
 
 /* translators: %s: order number. */
-export const orderTitle = ( number: string ): string => sprintf( __( 'Order #%s', 'store-admin' ), number );
+export const orderTitle = ( number: string ): string => sprintf( __( 'Order #%s', 'counterdesk-for-woocommerce' ), number );
 
 /** Plain text of a note. DOMParser documents are inert: no scripts run and no images load. */
 export function plainText( html: string ): string {
@@ -73,4 +73,4 @@ export function webUrl( value: string ): string | null {
 /** True when the request may have reached the store even though no clear answer came back. Our own errors say what happened. */
 export const outcomeUnknown = ( error: unknown ): boolean =>
 	! ( error instanceof ApiError ) ||
-	( ! error.code.startsWith( 'store_admin_' ) && ( error.status === 0 || error.status >= 500 ) );
+	( ! error.code.startsWith( 'counterdesk_' ) && ( error.status === 0 || error.status >= 500 ) );

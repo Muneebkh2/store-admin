@@ -36,7 +36,7 @@ function AltEditor( { image, onSaved, onTyped }: { image: ImageRef; onSaved: ( a
 	return (
 		<form className="sa-media-alt" noValidate onSubmit={ save }>
 			<TextField
-				label={ __( 'Alt text: describe the image for people who cannot see it', 'store-admin' ) }
+				label={ __( 'Alt text: describe the image for people who cannot see it', 'counterdesk-for-woocommerce' ) }
 				value={ text }
 				error={ error }
 				readOnly={ saving }
@@ -46,10 +46,10 @@ function AltEditor( { image, onSaved, onTyped }: { image: ImageRef; onSaved: ( a
 				} }
 			/>
 			<Button type="submit" loading={ saving } disabled={ text === image.alt }>
-				{ __( 'Save alt text', 'store-admin' ) }
+				{ __( 'Save alt text', 'counterdesk-for-woocommerce' ) }
 			</Button>
 			<span role="status" className="sa-media-muted">
-				{ saved ? __( 'Alt text saved', 'store-admin' ) : '' }
+				{ saved ? __( 'Alt text saved', 'counterdesk-for-woocommerce' ) : '' }
 			</span>
 		</form>
 	);
@@ -96,27 +96,27 @@ export function ImageViewer( { images, imageId, onShow, onAltSaved, onClose }: P
 	}
 
 	return (
-		<Dialog open title={ image.name || __( 'Image', 'store-admin' ) } onClose={ () => leave( onClose ) }>
+		<Dialog open title={ image.name || __( 'Image', 'counterdesk-for-woocommerce' ) } onClose={ () => leave( onClose ) }>
 			<div className="sa-media-viewer">
 				<div className="sa-media-viewer__stage">
 					<img key={ image.id } src={ image.url } alt={ image.alt || image.name } />
 				</div>
 				<div className="sa-media-viewer__nav">
 					{ many && (
-						<Button aria-label={ __( 'Previous image', 'store-admin' ) } onClick={ () => go( -1 ) }>
+						<Button aria-label={ __( 'Previous image', 'counterdesk-for-woocommerce' ) } onClick={ () => go( -1 ) }>
 							<Icon name="back" />
 						</Button>
 					) }
 					<span role="status">
 						{ sprintf(
 							/* translators: 1: position of the image, 2: number of images. */
-							__( '%1$d of %2$d', 'store-admin' ),
+							__( '%1$d of %2$d', 'counterdesk-for-woocommerce' ),
 							index + 1,
 							images.length
 						) }
 					</span>
 					{ many && (
-						<Button aria-label={ __( 'Next image', 'store-admin' ) } onClick={ () => go( 1 ) }>
+						<Button aria-label={ __( 'Next image', 'counterdesk-for-woocommerce' ) } onClick={ () => go( 1 ) }>
 							<Icon name="forward" />
 						</Button>
 					) }
@@ -125,9 +125,9 @@ export function ImageViewer( { images, imageId, onShow, onAltSaved, onClose }: P
 			</div>
 			<ConfirmDialog
 				open={ leaving !== null }
-				title={ __( 'Discard the alt text?', 'store-admin' ) }
-				body={ __( 'What you typed has not been saved.', 'store-admin' ) }
-				confirmLabel={ __( 'Discard', 'store-admin' ) }
+				title={ __( 'Discard the alt text?', 'counterdesk-for-woocommerce' ) }
+				body={ __( 'What you typed has not been saved.', 'counterdesk-for-woocommerce' ) }
+				confirmLabel={ __( 'Discard', 'counterdesk-for-woocommerce' ) }
 				onConfirm={ () => {
 					typed.current = false;
 					setLeaving( null );

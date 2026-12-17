@@ -4,8 +4,8 @@
 
 **Decision.** Look during real admin page loads, store the result, and let REST read it.
 
-- **Passive:** in `admin_footer`, for users with `manage_woocommerce`, only on order and product screens, the Plugins page and Store Admin. It reads the hook registry and the boxes already registered. It calls no other plugin's code and writes only when something changed.
-- **Scan now:** a link with a nonce to a Store Admin page. It calls other plugins' `add_meta_boxes` callbacks one by one, each in a try/catch, with the latest order and product. Those callbacks only register boxes. Boxes are never rendered.
+- **Passive:** in `admin_footer`, for users with `manage_woocommerce`, only on order and product screens, the Plugins page and Counterdesk. It reads the hook registry and the boxes already registered. It calls no other plugin's code and writes only when something changed.
+- **Scan now:** a link with a nonce to a Counterdesk page. It calls other plugins' `add_meta_boxes` callbacks one by one, each in a try/catch, with the latest order and product. Those callbacks only register boxes. Boxes are never rendered.
 - **Live:** REST adds what is registered in its own request, so something shows even before a scan.
 
 The scan is one non-autoloaded option. It is ignored when the active plugins, their versions, WooCommerce, the theme or order storage change. Passive passes add to it because some boxes only appear on some orders; "Scan now" starts over. Until a scan is complete the report never says that a plugin is fine.

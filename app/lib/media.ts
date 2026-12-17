@@ -35,12 +35,12 @@ const toError = ( error: unknown ) => ( error instanceof ApiError ? error : new 
 export function imageProblem( file: File ): string | null {
 	if ( ! IMAGE_TYPES.includes( file.type ) ) {
 		/* translators: %s: file name. */
-		return sprintf( __( '%s is not a JPEG, PNG, GIF, WebP or AVIF image.', 'store-admin' ), file.name );
+		return sprintf( __( '%s is not a JPEG, PNG, GIF, WebP or AVIF image.', 'counterdesk-for-woocommerce' ), file.name );
 	}
 	const limit = boot().maxUploadBytes;
 	if ( limit && file.size > limit ) {
 		/* translators: 1: file name, 2: size in megabytes. */
-		return sprintf( __( '%1$s is larger than %2$s MB, the limit on this site.', 'store-admin' ), file.name, String( Math.floor( limit / 1048576 ) ) );
+		return sprintf( __( '%1$s is larger than %2$s MB, the limit on this site.', 'counterdesk-for-woocommerce' ), file.name, String( Math.floor( limit / 1048576 ) ) );
 	}
 	return null;
 }
@@ -48,7 +48,7 @@ export function imageProblem( file: File ): string | null {
 export async function uploadImage( file: File, signal?: AbortSignal ): Promise< ImageRef > {
 	const problem = imageProblem( file );
 	if ( problem ) {
-		throw new ApiError( { code: 'store_admin_invalid', message: problem, data: { status: 400 } } );
+		throw new ApiError( { code: 'counterdesk_invalid', message: problem, data: { status: 400 } } );
 	}
 	const body = new FormData();
 	body.append( 'file', file, file.name );

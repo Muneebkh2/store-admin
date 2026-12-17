@@ -40,31 +40,31 @@ export function MediaLibrary( { multiple, used, onChoose, onClose }: Props ) {
 	return (
 		<Dialog
 			open
-			title={ __( 'Media library', 'store-admin' ) }
+			title={ __( 'Media library', 'counterdesk-for-woocommerce' ) }
 			onClose={ onClose }
 			footer={
 				<>
-					<Button onClick={ onClose }>{ __( 'Cancel', 'store-admin' ) }</Button>
+					<Button onClick={ onClose }>{ __( 'Cancel', 'counterdesk-for-woocommerce' ) }</Button>
 					<Button variant="primary" disabled={ chosen.length === 0 } onClick={ () => onChoose( chosen ) }>
 						{ multiple && chosen.length > 0
 							? sprintf(
 									/* translators: %d: number of images. */
-									_n( 'Add %d image', 'Add %d images', chosen.length, 'store-admin' ),
+									_n( 'Add %d image', 'Add %d images', chosen.length, 'counterdesk-for-woocommerce' ),
 									chosen.length
 							  )
-							: __( 'Use image', 'store-admin' ) }
+							: __( 'Use image', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</>
 			}
 		>
 			<div className="sa-media-library">
-				<SearchField value={ search } onChange={ setSearch } placeholder={ __( 'Search images', 'store-admin' ) } />
+				<SearchField value={ search } onChange={ setSearch } placeholder={ __( 'Search images', 'counterdesk-for-woocommerce' ) } />
 				{ query.error && (
 					<Banner
 						tone="danger"
 						actions={
 							<Button size="sm" onClick={ () => void ( query.data ? query.fetchNextPage() : query.refetch() ) }>
-								{ __( 'Retry', 'store-admin' ) }
+								{ __( 'Retry', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
@@ -74,8 +74,8 @@ export function MediaLibrary( { multiple, used, onChoose, onClose }: Props ) {
 				{ query.isPending && <Skeleton lines={ 6 } /> }
 				{ query.data && images.length === 0 && (
 					<EmptyState
-						title={ search ? __( 'No images match', 'store-admin' ) : __( 'No images yet', 'store-admin' ) }
-						body={ search ? __( 'Try another search.', 'store-admin' ) : undefined }
+						title={ search ? __( 'No images match', 'counterdesk-for-woocommerce' ) : __( 'No images yet', 'counterdesk-for-woocommerce' ) }
+						body={ search ? __( 'Try another search.', 'counterdesk-for-woocommerce' ) : undefined }
 					/>
 				) }
 				<ul className="sa-media-library__grid">
@@ -94,7 +94,7 @@ export function MediaLibrary( { multiple, used, onChoose, onClose }: Props ) {
 								>
 									<img src={ image.thumbnail } alt="" loading="lazy" />
 									<span className="sa-media-pick__name">{ name }</span>
-									{ already && <span className="sa-media-pick__used">{ __( 'Already added', 'store-admin' ) }</span> }
+									{ already && <span className="sa-media-pick__used">{ __( 'Already added', 'counterdesk-for-woocommerce' ) }</span> }
 									{ position >= 0 && (
 										<span className="sa-media-pick__mark" aria-hidden="true">
 											{ multiple ? position + 1 : '✓' }
@@ -108,7 +108,7 @@ export function MediaLibrary( { multiple, used, onChoose, onClose }: Props ) {
 				{ query.hasNextPage && (
 					<div className="sa-media-library__more">
 						<Button loading={ query.isFetchingNextPage } onClick={ () => void query.fetchNextPage() }>
-							{ __( 'Load more', 'store-admin' ) }
+							{ __( 'Load more', 'counterdesk-for-woocommerce' ) }
 						</Button>
 					</div>
 				) }

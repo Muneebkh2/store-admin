@@ -2,12 +2,12 @@
 /**
  * Preferences, notices and session of the current user.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Bootstrap;
+namespace Counterdesk\Bootstrap;
 
-use StoreAdmin\Api\Controller;
+use Counterdesk\Api\Controller;
 use WP_REST_Request;
 
 defined( 'ABSPATH' ) || exit;

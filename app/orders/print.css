@@ -93,7 +93,7 @@
 
 	html,
 	body,
-	body.store-admin-screen,
+	body.counterdesk-screen,
 	.sa-app.sa-shell {
 		background: #fff !important;
 		color: #000 !important;

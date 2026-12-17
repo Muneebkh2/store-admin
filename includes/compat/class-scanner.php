@@ -5,18 +5,18 @@
  * Why there is a stored scan: docs/decisions/0004-compatibility-scan.md.
  * A finding is array( source, kind, label ); kinds are explained in Report.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Compat;
+namespace Counterdesk\Compat;
 
 use Throwable;
 
 defined( 'ABSPATH' ) || exit;
 
 final class Scanner {
-	private const OPTION = 'store_admin_compat_scan';
-	private const ACTION = 'store_admin_compat_scan';
+	private const OPTION = 'counterdesk_compat_scan';
+	private const ACTION = 'counterdesk_compat_scan';
 	/** HPOS (two variants, depending on the WooCommerce menu) and legacy. */
 	private const ORDER_SCREENS = array( 'woocommerce_page_wc-orders', 'admin_page_wc-orders', 'shop_order' );
 	private const PARTS         = array( 'hooks', 'order', 'product' );
@@ -26,7 +26,7 @@ final class Scanner {
 	public static function register(): void {
 		if ( is_admin() && ! wp_doing_ajax() ) {
 			add_action( 'admin_footer', array( self::class, 'observe' ), PHP_INT_MAX );
-			add_action( 'load-toplevel_page_store-admin', array( self::class, 'handle_scan_link' ), PHP_INT_MAX );
+			add_action( 'load-toplevel_page_counterdesk', array( self::class, 'handle_scan_link' ), PHP_INT_MAX );
 		}
 	}
 
@@ -39,7 +39,7 @@ final class Scanner {
 		try {
 			$screen = get_current_screen()?->id ?? '';
 			$is_edit = in_array( $screen, array( ...self::ORDER_SCREENS, 'product', 'edit-product', 'edit-shop_order' ), true );
-			if ( ( ! $is_edit && ! in_array( $screen, array( 'toplevel_page_store-admin', 'plugins' ), true ) ) || ! current_user_can( 'manage_woocommerce' ) ) {
+			if ( ( ! $is_edit && ! in_array( $screen, array( 'toplevel_page_counterdesk', 'plugins' ), true ) ) || ! current_user_can( 'manage_woocommerce' ) ) {
 				return;
 			}
 			$found = self::registered();
@@ -59,7 +59,7 @@ final class Scanner {
 	public static function scan_url(): string {
 		return add_query_arg(
 			array(
-				'page'       => 'store-admin',
+				'page'       => 'counterdesk',
 				self::ACTION => '1',
 				'_wpnonce'   => wp_create_nonce( self::ACTION ),
 			),
@@ -74,10 +74,10 @@ final class Scanner {
 		}
 		check_admin_referer( self::ACTION );
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do that.', 'store-admin' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'You are not allowed to do that.', 'counterdesk-for-woocommerce' ), '', array( 'response' => 403 ) );
 		}
 		self::scan();
-		wp_safe_redirect( admin_url( 'admin.php?page=store-admin#/extensions' ) );
+		wp_safe_redirect( admin_url( 'admin.php?page=counterdesk#/extensions' ) );
 		exit;
 	}
 
@@ -292,6 +292,6 @@ final class Scanner {
 	}
 
 	public static function log( Throwable $e ): void {
-		wc_get_logger()->error( $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine(), array( 'source' => 'store-admin' ) );
+		wc_get_logger()->error( $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine(), array( 'source' => 'counterdesk' ) );
 	}
 }

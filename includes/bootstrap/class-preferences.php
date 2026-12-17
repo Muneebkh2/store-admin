@@ -2,10 +2,10 @@
 /**
  * Each staff member's preferences and dismissed notices, kept in user options.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Bootstrap;
+namespace Counterdesk\Bootstrap;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,8 +14,8 @@ final class Preferences {
 		'openOrdersHere'   => false,
 		'openProductsHere' => false,
 	);
-	private const OPTION          = 'store_admin_preferences';
-	private const DISMISSED       = 'store_admin_dismissed_notices';
+	private const OPTION          = 'counterdesk_preferences';
+	private const DISMISSED       = 'counterdesk_dismissed_notices';
 	private const MAX_DISMISSED   = 200;
 
 	/** @return array{openOrdersHere: bool, openProductsHere: bool} */

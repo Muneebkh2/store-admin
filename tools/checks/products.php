@@ -63,7 +63,7 @@ try {
 		}
 	}
 	wp_set_current_user( $sa_staff );
-	$mod = static fn(): ?string => StoreAdmin\Data\Serializer::date( wc_get_product( $id )->get_date_modified() );
+	$mod = static fn(): ?string => Counterdesk\Data\Serializer::date( wc_get_product( $id )->get_date_modified() );
 	$put = static fn( array $body ): array => $call( 'PUT', "/products/$id", $body + array( 'expectedModified' => $mod() ) );
 	$sa_is( 'staff without publish cannot publish', $put( array( 'status' => 'publish' ) ), 403 );
 	$sa_is( 'staff without publish cannot create published', $call( 'POST', '/products', array( 'name' => 'No', 'status' => 'private' ) ), 403 );
@@ -142,7 +142,7 @@ try {
 	$sa_is( 'trash refuses a variation', $call( 'POST', "/products/{$vars[0]['id']}/trash" ), 400 );
 
 	$vids = array_column( $vars, 'id' );
-	$v    = static fn( int $i, array $body ): array => array( 'id' => $vids[ $i ], 'expectedModified' => StoreAdmin\Data\Serializer::date( wc_get_product( $vids[ $i ] )->get_date_modified() ) ) + $body;
+	$v    = static fn( int $i, array $body ): array => array( 'id' => $vids[ $i ], 'expectedModified' => Counterdesk\Data\Serializer::date( wc_get_product( $vids[ $i ] )->get_date_modified() ) ) + $body;
 	$r    = $call( 'PUT', "/products/$id/variations", array( 'variations' => array(
 		$v( 0, array( 'regularPrice' => '10', 'salePrice' => '8', 'sku' => "$sku-1", 'manageStock' => true, 'stockDelta' => 5, 'imageId' => $sa_image ) ),
 		$v( 1, array( 'sku' => $sku ) ),
@@ -153,7 +153,7 @@ try {
 	$by = array_column( $r[1]['variations'] ?? array(), null, 'id' );
 	$sa_is( 'variations: good ones are saved', $r, 200, '8.00' === $by[ $vids[0] ]['salePrice'] && 5 === $by[ $vids[0] ]['stockQuantity'] && $sa_image === $by[ $vids[0] ]['image']['id'] && false === $by[ $vids[2] ]['enabled'] );
 	$sa_is( 'variations: SKU clash, conflict and stranger fail alone', $r, 200, array( $vids[1], $vids[3], $gid ) === array_column( $r[1]['failed'], 'id' ) && '' === $by[ $vids[3] ]['regularPrice'] );
-	$log = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . StoreAdmin\Data\Schema::table() . ' WHERE product_id = %d', $vids[0] ) );
+	$log = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . Counterdesk\Data\Schema::table() . ' WHERE product_id = %d', $vids[0] ) );
 	$check( 'variation stock change is logged', $log && 5 === (int) $log->delta && 5 === (int) $log->quantity_after );
 	$check( 'parent price follows its variations', '8' === (string) (float) wc_get_product( $id )->get_price( 'edit' ), (string) wc_get_product( $id )->get_price( 'edit' ) );
 	$check( 'no second sync is left for after the response', ! in_array( $id, (array) ( $GLOBALS['wc_deferred_product_sync'] ?? array() ), false ) );
@@ -214,7 +214,7 @@ try {
 	foreach ( array_filter( $sa_made ) as $made ) {
 		$product = wc_get_product( $made );
 		$ids     = array_merge( array( $made ), $product ? $product->get_children() : array(), $vids ?? array() );
-		$wpdb->query( 'DELETE FROM ' . StoreAdmin\Data\Schema::table() . ' WHERE product_id IN (' . implode( ',', array_map( 'intval', $ids ) ) . ')' );
+		$wpdb->query( 'DELETE FROM ' . Counterdesk\Data\Schema::table() . ' WHERE product_id IN (' . implode( ',', array_map( 'intval', $ids ) ) . ')' );
 		$product && $product->delete( true );
 	}
 	foreach ( $sa_terms as list( $term, $taxonomy ) ) {

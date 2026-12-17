@@ -114,11 +114,11 @@ apiFetch.use( async ( options, next ) => {
 	}
 	// Our own code, because core would retry its own.
 	throw {
-		code: 'store_admin_session',
+		code: 'counterdesk_session',
 		message:
 			state === 'unreachable'
-				? __( 'The store could not be reached. Nothing was saved. Try again.', 'store-admin' )
-				: __( 'Your session ended, so this was not done. Log in again and retry.', 'store-admin' ),
+				? __( 'The store could not be reached. Nothing was saved. Try again.', 'counterdesk-for-woocommerce' )
+				: __( 'Your session ended, so this was not done. Log in again and retry.', 'counterdesk-for-woocommerce' ),
 		data: { status: state === 'unreachable' ? 0 : 401 },
 	};
 } );

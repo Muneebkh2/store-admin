@@ -2,10 +2,10 @@
 /**
  * Read-only order queries with keyset paging, for HPOS and for legacy post storage.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use Automattic\WooCommerce\Utilities\OrderUtil;
 use WC_Order;
@@ -209,15 +209,18 @@ final class Order_Query {
 				+ COALESCE( ( SELECT SUM( CAST( rm.meta_value AS DECIMAL(26,8) ) ) FROM {$wpdb->posts} r JOIN {$wpdb->postmeta} rm ON rm.post_id = r.ID AND rm.meta_key = '_order_total' WHERE r.post_parent = o.ID AND r.post_type = 'shop_order_refund' ), 0 )";
 		$args   = array_merge( $args, $statuses, array( $bounds[0], $bounds[ $periods ] ) );
 
-		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB
+		$in = self::placeholders( $statuses );
+		// phpcs:disable WordPress.DB, PluginCheck.Security.DirectDB -- Only table and column names, fixed SQL and %s placeholders are interpolated. Every value goes through prepare().
+		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT period, COUNT(*) AS orders, SUM( amount ) AS sales FROM (
 					SELECT CASE {$case} END AS period, {$amount} AS amount FROM {$c['table']} o
-					WHERE o.{$c['type']} = 'shop_order' AND o.{$c['status']} IN (" . self::placeholders( $statuses ) . ") AND o.{$c['date']} >= %s AND o.{$c['date']} < %s
-				) t GROUP BY period", // phpcs:ignore WordPress.DB
+					WHERE o.{$c['type']} = 'shop_order' AND o.{$c['status']} IN ({$in}) AND o.{$c['date']} >= %s AND o.{$c['date']} < %s
+				) t GROUP BY period",
 				$args
 			)
 		);
+		// phpcs:enable
 		foreach ( $rows as $row ) {
 			$out[ (int) $row->period ] = array(
 				'sales'  => Serializer::money( $row->sales ),

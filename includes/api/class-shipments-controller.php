@@ -2,13 +2,13 @@
 /**
  * Shipments of one order, and switching WooCommerce's feature on.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Order_Editor;
-use StoreAdmin\Data\Shipments;
+use Counterdesk\Data\Order_Editor;
+use Counterdesk\Data\Shipments;
 use WC_Order;
 use WP_Error;
 use WP_REST_Request;
@@ -118,7 +118,7 @@ final class Shipments_Controller extends Controller {
 
 	private function save( WP_REST_Request $request, callable $save ): array|WP_Error {
 		if ( ! Shipments::enabled() ) {
-			return self::invalid( __( 'Shipments are switched off in WooCommerce.', 'store-admin' ) );
+			return self::invalid( __( 'Shipments are switched off in WooCommerce.', 'counterdesk-for-woocommerce' ) );
 		}
 		$id = (int) $request['id'];
 		return Order_Editor::locked(

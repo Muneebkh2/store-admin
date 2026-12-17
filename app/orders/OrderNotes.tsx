@@ -38,8 +38,8 @@ function NoteForm( { order, onConflict }: { order: OrderDetail; onConflict: () =
 			refresh();
 			toast.show(
 				note.customerNote
-					? __( 'Note sent to the customer.', 'store-admin' )
-					: __( 'Private note added.', 'store-admin' ),
+					? __( 'Note sent to the customer.', 'counterdesk-for-woocommerce' )
+					: __( 'Private note added.', 'counterdesk-for-woocommerce' ),
 				{ tone: 'success' }
 			);
 		},
@@ -75,7 +75,7 @@ function NoteForm( { order, onConflict }: { order: OrderDetail; onConflict: () =
 	return (
 		<>
 			<form className="sa-orders-noteform" onSubmit={ submit }>
-				<label htmlFor={ fieldId }>{ __( 'Add a note', 'store-admin' ) }</label>
+				<label htmlFor={ fieldId }>{ __( 'Add a note', 'counterdesk-for-woocommerce' ) }</label>
 				<textarea
 					id={ fieldId }
 					rows={ 3 }
@@ -91,11 +91,11 @@ function NoteForm( { order, onConflict }: { order: OrderDetail; onConflict: () =
 						onChange={ ( event ) => setToCustomer( event.target.checked ) }
 					/>
 					<span>
-						{ __( 'Send to customer', 'store-admin' ) }
+						{ __( 'Send to customer', 'counterdesk-for-woocommerce' ) }
 						<span className="sa-orders-muted sa-orders-block">
 							{ email
-								? __( 'Emails this note to the customer. Otherwise only staff can see it.', 'store-admin' )
-								: __( 'This order has no email address, so notes are private.', 'store-admin' ) }
+								? __( 'Emails this note to the customer. Otherwise only staff can see it.', 'counterdesk-for-woocommerce' )
+								: __( 'This order has no email address, so notes are private.', 'counterdesk-for-woocommerce' ) }
 						</span>
 					</span>
 				</label>
@@ -107,19 +107,19 @@ function NoteForm( { order, onConflict }: { order: OrderDetail; onConflict: () =
 						disabled={ ! content.trim() || mutation.isPending }
 					>
 						{ sendToCustomer
-							? __( 'Email note to customer', 'store-admin' )
-							: __( 'Add private note', 'store-admin' ) }
+							? __( 'Email note to customer', 'counterdesk-for-woocommerce' )
+							: __( 'Add private note', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</div>
 			</form>
 			<ConfirmDialog
 				open={ confirming }
-				title={ __( 'Email this note to the customer?', 'store-admin' ) }
+				title={ __( 'Email this note to the customer?', 'counterdesk-for-woocommerce' ) }
 				body={
 					/* translators: %s: customer email address. */
-					sprintf( __( 'The note will be emailed to %s. This cannot be undone.', 'store-admin' ), email )
+					sprintf( __( 'The note will be emailed to %s. This cannot be undone.', 'counterdesk-for-woocommerce' ), email )
 				}
-				confirmLabel={ __( 'Send email', 'store-admin' ) }
+				confirmLabel={ __( 'Send email', 'counterdesk-for-woocommerce' ) }
 				loading={ mutation.isPending }
 				onConfirm={ save }
 				onCancel={ () => {
@@ -140,18 +140,18 @@ export function OrderNotes( { order, onConflict }: { order: OrderDetail; onConfl
 		<div className="sa-orders-stack">
 			<NoteForm order={ order } onConflict={ onConflict } />
 			{ notes.length === 0 ? (
-				<p className="sa-orders-muted">{ __( 'No notes yet.', 'store-admin' ) }</p>
+				<p className="sa-orders-muted">{ __( 'No notes yet.', 'counterdesk-for-woocommerce' ) }</p>
 			) : (
 				<ol className="sa-orders-timeline">
 					{ notes.map( ( note ) => (
 						<li key={ note.id }>
 							<p className="sa-orders-text">{ plainText( note.content ) }</p>
 							<div className="sa-orders-meta sa-orders-muted">
-								<span>{ note.author || __( 'System', 'store-admin' ) }</span>
+								<span>{ note.author || __( 'System', 'counterdesk-for-woocommerce' ) }</span>
 								<time dateTime={ note.dateCreated ?? undefined } title={ dateTime( note.dateCreated ) }>
 									{ timeAgo( note.dateCreated ) }
 								</time>
-								{ note.customerNote && <Badge tone="info">{ __( 'Sent to customer', 'store-admin' ) }</Badge> }
+								{ note.customerNote && <Badge tone="info">{ __( 'Sent to customer', 'counterdesk-for-woocommerce' ) }</Badge> }
 							</div>
 						</li>
 					) ) }

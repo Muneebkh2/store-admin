@@ -84,7 +84,7 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 		} );
 		setAnnouncement(
 			/* translators: 1: image name, 2: position, 3: number of images. */
-			sprintf( __( '%1$s is now %2$d of %3$d.', 'store-admin' ), images[ from ].name, to + 1, images.length )
+			sprintf( __( '%1$s is now %2$d of %3$d.', 'counterdesk-for-woocommerce' ), images[ from ].name, to + 1, images.length )
 		);
 	};
 
@@ -93,7 +93,7 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 		nextFocus.current = neighbour ? `[data-image="${ neighbour.id }"] [data-do="remove"]` : '[data-do="add"]';
 		onChange( ( now ) => now.filter( ( item ) => item.id !== image.id ) );
 		/* translators: %s: image name. */
-		setAnnouncement( sprintf( __( '%s removed.', 'store-admin' ), image.name ) );
+		setAnnouncement( sprintf( __( '%s removed.', 'counterdesk-for-woocommerce' ), image.name ) );
 	};
 
 	const dropZone = canUpload && {
@@ -151,12 +151,12 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 					}
 				} }
 			>
-				<button type="button" className="sa-media-tile__image" { ...act( __( 'View full size', 'store-admin' ) ) } onClick={ () => setViewing( image.id ) }>
+				<button type="button" className="sa-media-tile__image" { ...act( __( 'View full size', 'counterdesk-for-woocommerce' ) ) } onClick={ () => setViewing( image.id ) }>
 					<img src={ image.thumbnail } alt={ image.alt } loading="lazy" draggable={ false } />
 				</button>
 				{ ! single && index === 0 && (
 					<span className="sa-media-tile__main">
-						<Badge tone="info">{ __( 'Main image', 'store-admin' ) }</Badge>
+						<Badge tone="info">{ __( 'Main image', 'counterdesk-for-woocommerce' ) }</Badge>
 					</span>
 				) }
 				<div className="sa-media-tile__actions">
@@ -167,7 +167,7 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 								className="sa-iconbutton"
 								data-do="earlier"
 								aria-disabled={ index === 0 }
-								{ ...act( __( 'Move earlier', 'store-admin' ) ) }
+								{ ...act( __( 'Move earlier', 'counterdesk-for-woocommerce' ) ) }
 								onClick={ () => move( image.id, index - 1, 'earlier' ) }
 							>
 								<Icon name="back" />
@@ -177,7 +177,7 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 								className="sa-iconbutton"
 								data-do="later"
 								aria-disabled={ index === images.length - 1 }
-								{ ...act( __( 'Move later', 'store-admin' ) ) }
+								{ ...act( __( 'Move later', 'counterdesk-for-woocommerce' ) ) }
 								onClick={ () => move( image.id, index + 1, 'later' ) }
 							>
 								<Icon name="forward" />
@@ -187,7 +187,7 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 								className="sa-iconbutton"
 								data-do="main"
 								aria-disabled={ index === 0 }
-								{ ...act( __( 'Set as main image', 'store-admin' ) ) }
+								{ ...act( __( 'Set as main image', 'counterdesk-for-woocommerce' ) ) }
 								onClick={ () => move( image.id, 0, 'main' ) }
 							>
 								<Icon name="star" />
@@ -198,22 +198,22 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 						type="button"
 						className="sa-iconbutton"
 						data-do="remove"
-						{ ...act( __( 'Remove', 'store-admin' ) ) }
+						{ ...act( __( 'Remove', 'counterdesk-for-woocommerce' ) ) }
 						onClick={ () => remove( image, index ) }
 					>
 						<Icon name="remove" />
 					</button>
 				</div>
 				{ ! single && (
-					<button type="button" className="sa-rowlink sa-media-tile__alt" onClick={ () => setViewing( image.id ) } aria-label={ `${ __( 'Edit alt text', 'store-admin' ) }: ${ name }` }>
-						{ image.alt || __( 'Add alt text', 'store-admin' ) }
+					<button type="button" className="sa-rowlink sa-media-tile__alt" onClick={ () => setViewing( image.id ) } aria-label={ `${ __( 'Edit alt text', 'counterdesk-for-woocommerce' ) }: ${ name }` }>
+						{ image.alt || __( 'Add alt text', 'counterdesk-for-woocommerce' ) }
 					</button>
 				) }
 			</li>
 		);
 	};
 
-	const chooseLabel = __( 'Choose from library', 'store-admin' );
+	const chooseLabel = __( 'Choose from library', 'counterdesk-for-woocommerce' );
 	return (
 		<div
 			ref={ root }
@@ -232,20 +232,20 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 								<span>{ job.file.name }</span>
 								<span>
 									{ job.status === 'error' && job.error }
-									{ job.status === 'waiting' && __( 'Waiting', 'store-admin' ) }
-									{ job.status === 'uploading' && __( 'Uploading…', 'store-admin' ) }
-									{ job.status === 'done' && __( 'Uploaded', 'store-admin' ) }
+									{ job.status === 'waiting' && __( 'Waiting', 'counterdesk-for-woocommerce' ) }
+									{ job.status === 'uploading' && __( 'Uploading…', 'counterdesk-for-woocommerce' ) }
+									{ job.status === 'done' && __( 'Uploaded', 'counterdesk-for-woocommerce' ) }
 								</span>
 							</span>
 							{ job.status === 'error' && (
 								<>
 									{ job.canRetry && (
-										<Button size="sm" aria-label={ `${ __( 'Retry', 'store-admin' ) }: ${ job.file.name }` } onClick={ () => uploads.retry( job.key ) }>
-											{ __( 'Retry', 'store-admin' ) }
+										<Button size="sm" aria-label={ `${ __( 'Retry', 'counterdesk-for-woocommerce' ) }: ${ job.file.name }` } onClick={ () => uploads.retry( job.key ) }>
+											{ __( 'Retry', 'counterdesk-for-woocommerce' ) }
 										</Button>
 									) }
-									<Button size="sm" variant="ghost" aria-label={ `${ __( 'Dismiss', 'store-admin' ) }: ${ job.file.name }` } onClick={ () => uploads.dismiss( job.key ) }>
-										{ __( 'Dismiss', 'store-admin' ) }
+									<Button size="sm" variant="ghost" aria-label={ `${ __( 'Dismiss', 'counterdesk-for-woocommerce' ) }: ${ job.file.name }` } onClick={ () => uploads.dismiss( job.key ) }>
+										{ __( 'Dismiss', 'counterdesk-for-woocommerce' ) }
 									</Button>
 								</>
 							) }
@@ -268,8 +268,8 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 								event.target.value = '';
 							} }
 						/>
-						<Button size="sm" data-do="add" aria-label={ single ? `${ __( 'Upload image', 'store-admin' ) }: ${ label }` : undefined } onClick={ () => input.current?.click() }>
-							{ single ? __( 'Upload', 'store-admin' ) : __( 'Upload images', 'store-admin' ) }
+						<Button size="sm" data-do="add" aria-label={ single ? `${ __( 'Upload image', 'counterdesk-for-woocommerce' ) }: ${ label }` : undefined } onClick={ () => input.current?.click() }>
+							{ single ? __( 'Upload', 'counterdesk-for-woocommerce' ) : __( 'Upload images', 'counterdesk-for-woocommerce' ) }
 						</Button>
 					</>
 				) }
@@ -280,9 +280,9 @@ export function ImageField( { label, images, onChange, single = false, onUploadi
 					aria-label={ single ? `${ chooseLabel }: ${ label }` : undefined }
 					onClick={ () => setLibrary( true ) }
 				>
-					{ single ? __( 'Library', 'store-admin' ) : chooseLabel }
+					{ single ? __( 'Library', 'counterdesk-for-woocommerce' ) : chooseLabel }
 				</Button>
-				{ canUpload && ! single && <span className="sa-media-muted">{ __( 'or drop images here', 'store-admin' ) }</span> }
+				{ canUpload && ! single && <span className="sa-media-muted">{ __( 'or drop images here', 'counterdesk-for-woocommerce' ) }</span> }
 			</div>
 			<span className="sa-sr-only" aria-live="polite">
 				{ announcement }

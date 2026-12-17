@@ -1,13 +1,13 @@
 <?php
 /**
- * Sample data for a local test store: dev wp store-admin eval-file wp-content/plugins/store-admin/tools/seed.php
+ * Sample data for a local test store: dev wp store-admin eval-file wp-content/plugins/counterdesk-for-woocommerce/tools/seed.php
  * All people are invented and use example.com addresses. Emails are switched off while it runs.
  */
 defined( 'ABSPATH' ) && defined( 'WP_CLI' ) || exit;
 if ( 'store-admin.test' !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
 	WP_CLI::error( 'Seed data is only for store-admin.test.' );
 }
-if ( get_option( 'store_admin_seeded' ) ) {
+if ( get_option( 'counterdesk_seeded' ) ) {
 	WP_CLI::error( 'Already seeded.' );
 }
 add_filter( 'pre_wp_mail', '__return_true' );
@@ -120,5 +120,5 @@ for ( $i = 0; $i < 220; $i++ ) {
 foreach ( $products as $i => $p ) {
 	wc_update_product_stock( $p->get_id(), 0 === $i % 7 ? mt_rand( 0, 2 ) : mt_rand( 8, 90 ) );
 }
-update_option( 'store_admin_seeded', 1, false );
+update_option( 'counterdesk_seeded', 1, false );
 WP_CLI::success( 'Seeded 220 orders, 25 products, 40 people.' );

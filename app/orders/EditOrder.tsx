@@ -56,27 +56,27 @@ export function EditOrder() {
 	} );
 	const back = (
 		<Link className="sa-orders-link" to={ valid ? `/orders/${ id }` : '/orders' }>
-			{ valid ? __( 'Back to the order', 'store-admin' ) : __( 'All orders', 'store-admin' ) }
+			{ valid ? __( 'Back to the order', 'counterdesk-for-woocommerce' ) : __( 'All orders', 'counterdesk-for-woocommerce' ) }
 		</Link>
 	);
 
 	if ( ! valid ) {
 		return (
-			<Page title={ __( 'Edit order', 'store-admin' ) }>
-				<EmptyState title={ __( 'Order not found', 'store-admin' ) } action={ back } />
+			<Page title={ __( 'Edit order', 'counterdesk-for-woocommerce' ) }>
+				<EmptyState title={ __( 'Order not found', 'counterdesk-for-woocommerce' ) } action={ back } />
 			</Page>
 		);
 	}
 	if ( ! query.data ) {
 		return (
-			<Page title={ __( 'Edit order', 'store-admin' ) } back={ back }>
+			<Page title={ __( 'Edit order', 'counterdesk-for-woocommerce' ) } back={ back }>
 				{ query.error ? (
 					<EmptyState
-						title={ __( 'This order could not be loaded', 'store-admin' ) }
+						title={ __( 'This order could not be loaded', 'counterdesk-for-woocommerce' ) }
 						body={ query.error.message }
 						action={
 							<Button loading={ query.isFetching } onClick={ () => void query.refetch() }>
-								{ __( 'Try again', 'store-admin' ) }
+								{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					/>
@@ -92,10 +92,10 @@ export function EditOrder() {
 		return (
 			<Page title={ orderTitle( query.data.order.number ) } back={ back }>
 				<EmptyState
-					title={ __( 'This order type is managed in the classic view', 'store-admin' ) }
+					title={ __( 'This order type is managed in the classic view', 'counterdesk-for-woocommerce' ) }
 					action={
 						<a className="sa-orders-link" href={ query.data.order.classicUrl }>
-							{ __( 'Open classic view', 'store-admin' ) }
+							{ __( 'Open classic view', 'counterdesk-for-woocommerce' ) }
 						</a>
 					}
 				/>
@@ -197,20 +197,20 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 				void client.invalidateQueries( { queryKey: [ 'inventory' ] } );
 			}
 			setAttempted( false );
-			toast.show( __( 'Order saved.', 'store-admin' ), { tone: 'success' } );
+			toast.show( __( 'Order saved.', 'counterdesk-for-woocommerce' ), { tone: 'success' } );
 		} catch ( error ) {
 			const conflict = isConflict( error );
 			const reason = conflict
-				? __( 'This order was changed by someone else since you opened it.', 'store-admin' )
+				? __( 'This order was changed by someone else since you opened it.', 'counterdesk-for-woocommerce' )
 				: errorMessage( error );
-			let outcome = __( 'Nothing was saved.', 'store-admin' );
+			let outcome = __( 'Nothing was saved.', 'counterdesk-for-woocommerce' );
 			if ( detailsSaved ) {
-				outcome = __( 'The addresses and message were saved. The items were not saved.', 'store-admin' );
+				outcome = __( 'The addresses and message were saved. The items were not saved.', 'counterdesk-for-woocommerce' );
 			} else if ( detailsDirty && itemsDirty ) {
-				outcome = __( 'The addresses, message and items were not saved.', 'store-admin' );
+				outcome = __( 'The addresses, message and items were not saved.', 'counterdesk-for-woocommerce' );
 			}
 			if ( outcomeUnknown( error ) ) {
-				outcome = __( 'Your changes may or may not have been saved. Open the order in another tab and check before you try again.', 'store-admin' );
+				outcome = __( 'Your changes may or may not have been saved. Open the order in another tab and check before you try again.', 'counterdesk-for-woocommerce' );
 			}
 			setProblem( { conflict, text: `${ outcome } ${ reason }` } );
 		} finally {
@@ -222,13 +222,13 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 	return (
 		<Page
 			/* translators: %s: order title, such as "Order #12". */
-			title={ sprintf( __( 'Edit %s', 'store-admin' ), orderTitle( order.number ) ) }
-			back={ <Link to={ `/orders/${ order.id }` }>{ __( 'Back to the order', 'store-admin' ) }</Link> }
+			title={ sprintf( __( 'Edit %s', 'counterdesk-for-woocommerce' ), orderTitle( order.number ) ) }
+			back={ <Link to={ `/orders/${ order.id }` }>{ __( 'Back to the order', 'counterdesk-for-woocommerce' ) }</Link> }
 			actions={
 				<div className="sa-orders-actions">
 					<OrderStatusBadge status={ order.status } label={ order.statusLabel } />
 					<a className="sa-orders-link" href={ order.classicUrl }>
-						{ __( 'Open classic view', 'store-admin' ) }
+						{ __( 'Open classic view', 'counterdesk-for-woocommerce' ) }
 					</a>
 				</div>
 			}
@@ -240,7 +240,7 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 						actions={
 							problem.conflict && (
 								<Button size="sm" loading={ reloading } onClick={ () => void reload() }>
-									{ __( 'Reload', 'store-admin' ) }
+									{ __( 'Reload', 'counterdesk-for-woocommerce' ) }
 								</Button>
 							)
 						}
@@ -248,13 +248,13 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 						{ problem.text }
 						{ problem.conflict && (
 							<div>
-								{ __( 'What you typed is still here. Reloading replaces it with the latest version.', 'store-admin' ) }
+								{ __( 'What you typed is still here. Reloading replaces it with the latest version.', 'counterdesk-for-woocommerce' ) }
 							</div>
 						) }
 					</Banner>
 				) }
 				<fieldset className="sa-orders-choice sa-orders-stack" disabled={ saving }>
-					<Card title={ __( 'Items', 'store-admin' ) }>
+					<Card title={ __( 'Items', 'counterdesk-for-woocommerce' ) }>
 						{ base.itemsEditable ? (
 							<ItemsEditor
 								value={ items }
@@ -262,7 +262,7 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 								currency={ order.currency }
 								problems={ problems }
 								pickerError={
-									attempted && itemsDirty && nothingLeft ? __( 'An order needs at least one item', 'store-admin' ) : undefined
+									attempted && itemsDirty && nothingLeft ? __( 'An order needs at least one item', 'counterdesk-for-woocommerce' ) : undefined
 								}
 							/>
 						) : (
@@ -272,27 +272,27 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 										/* translators: %s: order status. */
 										__(
 											'Items can only change while an order is pending payment or on hold. This one is %s.',
-											'store-admin'
+											'counterdesk-for-woocommerce'
 										),
 										order.statusLabel
 									) }{ ' ' }
 									{ order.refund.allowed &&
-										__( 'To take something off it, go back to the order and choose Refund.', 'store-admin' ) }
+										__( 'To take something off it, go back to the order and choose Refund.', 'counterdesk-for-woocommerce' ) }
 								</Banner>
 								<OrderLines order={ order } />
 							</>
 						) }
 					</Card>
-					<Card title={ __( 'Saved totals', 'store-admin' ) }>
+					<Card title={ __( 'Saved totals', 'counterdesk-for-woocommerce' ) }>
 						<OrderTotals order={ order } />
 						{ itemsDirty && (
 							<p className="sa-orders-muted">
-								{ __( 'These do not include your changes until you save.', 'store-admin' ) }
+								{ __( 'These do not include your changes until you save.', 'counterdesk-for-woocommerce' ) }
 							</p>
 						) }
 					</Card>
 					<div className="sa-orders-halves">
-						<Card title={ __( 'Billing address', 'store-admin' ) }>
+						<Card title={ __( 'Billing address', 'counterdesk-for-woocommerce' ) }>
 							<AddressFields
 								kind="billing"
 								value={ details.billing }
@@ -301,14 +301,14 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 							/>
 						</Card>
 						<Card
-							title={ __( 'Shipping address', 'store-admin' ) }
+							title={ __( 'Shipping address', 'counterdesk-for-woocommerce' ) }
 							actions={
 								<Button
 									size="sm"
 									variant="ghost"
 									onClick={ () => setDetails( { ...details, shipping: asShipping( details.billing ) } ) }
 								>
-									{ __( 'Copy billing to shipping', 'store-admin' ) }
+									{ __( 'Copy billing to shipping', 'counterdesk-for-woocommerce' ) }
 								</Button>
 							}
 						>
@@ -328,7 +328,7 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 				</fieldset>
 				{ ( dirty || saving ) && (
 					<div className="sa-orders-savebar">
-						<span className="sa-orders-grow">{ __( 'Unsaved changes', 'store-admin' ) }</span>
+						<span className="sa-orders-grow">{ __( 'Unsaved changes', 'counterdesk-for-woocommerce' ) }</span>
 						<Button
 							disabled={ saving }
 							onClick={ () => {
@@ -337,10 +337,10 @@ function EditForm( { initial, reload, reloading }: FormProps ) {
 								setAttempted( false );
 							} }
 						>
-							{ __( 'Discard', 'store-admin' ) }
+							{ __( 'Discard', 'counterdesk-for-woocommerce' ) }
 						</Button>
 						<Button type="submit" variant="primary" loading={ saving } disabled={ problem?.conflict }>
-							{ __( 'Save', 'store-admin' ) }
+							{ __( 'Save', 'counterdesk-for-woocommerce' ) }
 						</Button>
 					</div>
 				) }

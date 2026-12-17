@@ -10,35 +10,35 @@ import { Check, ChipInput, ChoiceField } from './inputs';
 export function VisibilityCard( { form, set, errors, saved }: CardProps ) {
 	const options = statusOptions( form, saved );
 	return (
-		<Card title={ __( 'Status', 'store-admin' ) }>
+		<Card title={ __( 'Status', 'counterdesk-for-woocommerce' ) }>
 			<div className="sa-product-stack">
-				<ChoiceField< string > label={ __( 'Status', 'store-admin' ) } value={ form.status } options={ options } onChange={ ( value ) => set( 'status', value as ProductForm[ 'status' ] ) } />
-				{ ! options.some( ( { value } ) => value === 'publish' ) && <p className="sa-product-hint">{ __( 'Your role cannot publish products.', 'store-admin' ) }</p> }
+				<ChoiceField< string > label={ __( 'Status', 'counterdesk-for-woocommerce' ) } value={ form.status } options={ options } onChange={ ( value ) => set( 'status', value as ProductForm[ 'status' ] ) } />
+				{ ! options.some( ( { value } ) => value === 'publish' ) && <p className="sa-product-hint">{ __( 'Your role cannot publish products.', 'counterdesk-for-woocommerce' ) }</p> }
 				<ChoiceField
-					label={ __( 'Shown in', 'store-admin' ) }
+					label={ __( 'Shown in', 'counterdesk-for-woocommerce' ) }
 					value={ form.catalogVisibility }
 					options={ [
-						{ value: 'visible', label: __( 'Shop and search', 'store-admin' ) },
-						{ value: 'catalog', label: __( 'Shop only', 'store-admin' ) },
-						{ value: 'search', label: __( 'Search only', 'store-admin' ) },
-						{ value: 'hidden', label: __( 'Hidden', 'store-admin' ) },
+						{ value: 'visible', label: __( 'Shop and search', 'counterdesk-for-woocommerce' ) },
+						{ value: 'catalog', label: __( 'Shop only', 'counterdesk-for-woocommerce' ) },
+						{ value: 'search', label: __( 'Search only', 'counterdesk-for-woocommerce' ) },
+						{ value: 'hidden', label: __( 'Hidden', 'counterdesk-for-woocommerce' ) },
 					] }
 					onChange={ ( value ) => set( 'catalogVisibility', value ) }
 				/>
-				<Check label={ __( 'Featured product', 'store-admin' ) } checked={ form.featured } onChange={ ( value ) => set( 'featured', value ) } />
+				<Check label={ __( 'Featured product', 'counterdesk-for-woocommerce' ) } checked={ form.featured } onChange={ ( value ) => set( 'featured', value ) } />
 				<ChoiceField
-					label={ __( 'Product type', 'store-admin' ) }
+					label={ __( 'Product type', 'counterdesk-for-woocommerce' ) }
 					value={ form.type }
 					options={ [
-						{ value: 'simple', label: __( 'One product', 'store-admin' ) },
-						{ value: 'variable', label: __( 'With variants, such as sizes', 'store-admin' ) },
+						{ value: 'simple', label: __( 'One product', 'counterdesk-for-woocommerce' ) },
+						{ value: 'variable', label: __( 'With variants, such as sizes', 'counterdesk-for-woocommerce' ) },
 					] }
 					onChange={ ( value ) => set( 'type', value ) }
 				/>
 				<TextField
-					label={ __( 'Web address ending', 'store-admin' ) }
+					label={ __( 'Web address ending', 'counterdesk-for-woocommerce' ) }
 					autoComplete="off"
-					placeholder={ __( 'Made from the name', 'store-admin' ) }
+					placeholder={ __( 'Made from the name', 'counterdesk-for-woocommerce' ) }
 					value={ form.slug }
 					error={ errors.slug }
 					onChange={ ( event ) => set( 'slug', event.target.value ) }
@@ -87,18 +87,18 @@ export function CategoriesCard( { form, set }: CardProps ) {
 	};
 
 	return (
-		<Card title={ __( 'Categories', 'store-admin' ) }>
+		<Card title={ __( 'Categories', 'counterdesk-for-woocommerce' ) }>
 			<div className="sa-product-stack">
-				{ all.length > 8 && <TextField label={ __( 'Find a category', 'store-admin' ) } type="search" autoComplete="off" value={ search } onChange={ ( event ) => setSearch( event.target.value ) } /> }
-				<div className="sa-product-checklist" role="group" aria-label={ __( 'Categories', 'store-admin' ) }>
+				{ all.length > 8 && <TextField label={ __( 'Find a category', 'counterdesk-for-woocommerce' ) } type="search" autoComplete="off" value={ search } onChange={ ( event ) => setSearch( event.target.value ) } /> }
+				<div className="sa-product-checklist" role="group" aria-label={ __( 'Categories', 'counterdesk-for-woocommerce' ) }>
 					{ shown.map( ( category ) => (
 						<Check key={ category.id } label={ category.name } checked={ form.categoryIds.includes( category.id ) } onChange={ ( on ) => toggle( category.id, on ) } />
 					) ) }
-					{ shown.length === 0 && <p className="sa-product-hint">{ all.length ? __( 'No category matches.', 'store-admin' ) : __( 'No categories yet.', 'store-admin' ) }</p> }
+					{ shown.length === 0 && <p className="sa-product-hint">{ all.length ? __( 'No category matches.', 'counterdesk-for-woocommerce' ) : __( 'No categories yet.', 'counterdesk-for-woocommerce' ) }</p> }
 				</div>
 				<div className="sa-product-addrow">
 					<TextField
-						label={ __( 'New category', 'store-admin' ) }
+						label={ __( 'New category', 'counterdesk-for-woocommerce' ) }
 						autoComplete="off"
 						value={ name }
 						error={ error }
@@ -111,7 +111,7 @@ export function CategoriesCard( { form, set }: CardProps ) {
 						} }
 					/>
 					<Button loading={ adding } disabled={ ! name.trim() } onClick={ () => void create() }>
-						{ __( 'Add category', 'store-admin' ) }
+						{ __( 'Add category', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</div>
 			</div>
@@ -121,8 +121,8 @@ export function CategoriesCard( { form, set }: CardProps ) {
 
 export function TagsCard( { form, set }: CardProps ) {
 	return (
-		<Card title={ __( 'Tags', 'store-admin' ) }>
-			<ChipInput label={ __( 'Tags', 'store-admin' ) } values={ form.tags } onChange={ ( value ) => set( 'tags', value ) } />
+		<Card title={ __( 'Tags', 'counterdesk-for-woocommerce' ) }>
+			<ChipInput label={ __( 'Tags', 'counterdesk-for-woocommerce' ) } values={ form.tags } onChange={ ( value ) => set( 'tags', value ) } />
 		</Card>
 	);
 }

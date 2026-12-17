@@ -2,10 +2,10 @@
 /**
  * Variations of one variable product: reading, changing and generating them.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use WC_Product;
 use WC_Product_Attribute;
@@ -60,7 +60,7 @@ final class Product_Variations {
 				'option' => $option,
 			);
 			/* translators: %s: attribute name, such as Size. */
-			$label[] = '' === $option ? sprintf( __( 'Any %s', 'store-admin' ), $name ) : $option;
+			$label[] = '' === $option ? sprintf( __( 'Any %s', 'counterdesk-for-woocommerce' ), $name ) : $option;
 		}
 		$manages  = true === $variation->get_manage_stock();
 		$quantity = $manages ? $variation->get_stock_quantity( 'edit' ) : null;
@@ -112,10 +112,10 @@ final class Product_Variations {
 		}
 		if ( $delta ) {
 			if ( ! $variation->get_manage_stock( 'edit' ) || ! $variation->managing_stock() ) {
-				Product_Editor::fail( __( 'Stock is not tracked for this variation.', 'store-admin' ) );
+				Product_Editor::fail( __( 'Stock is not tracked for this variation.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( $delta < 0 && ! $variation->backorders_allowed() && $variation->get_stock_quantity( 'edit' ) + $delta < 0 ) {
-				Product_Editor::fail( __( 'There is not enough stock to remove that many.', 'store-admin' ) );
+				Product_Editor::fail( __( 'There is not enough stock to remove that many.', 'counterdesk-for-woocommerce' ) );
 			}
 		}
 		if ( $changes ) {
@@ -138,10 +138,10 @@ final class Product_Variations {
 			$total          *= count( $options[ $key ] );
 		}
 		if ( ! $options || ! $total ) {
-			Product_Editor::fail( __( 'First add an attribute with options and mark it as used for variations.', 'store-admin' ) );
+			Product_Editor::fail( __( 'First add an attribute with options and mark it as used for variations.', 'counterdesk-for-woocommerce' ) );
 		}
 		/* translators: %d: highest number of variations. */
-		$too_many = sprintf( __( 'That would make more than %d variations. Use fewer options, or add variations in the classic view.', 'store-admin' ), self::MAX_GENERATE );
+		$too_many = sprintf( __( 'That would make more than %d variations. Use fewer options, or add variations in the classic view.', 'counterdesk-for-woocommerce' ), self::MAX_GENERATE );
 		if ( $total > self::MAX_COMBINATIONS ) {
 			Product_Editor::fail( $too_many );
 		}

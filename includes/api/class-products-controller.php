@@ -2,13 +2,13 @@
 /**
  * Products: list and quick edits of price and status.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Api;
+namespace Counterdesk\Api;
 
-use StoreAdmin\Data\Product_Query;
-use StoreAdmin\Data\Serializer;
+use Counterdesk\Data\Product_Query;
+use Counterdesk\Data\Serializer;
 use WC_Product;
 use WP_Error;
 use WP_REST_Request;
@@ -92,7 +92,7 @@ final class Products_Controller extends Controller {
 
 		$status = $request['status'];
 		if ( null === $status && null === $request['regularPrice'] && null === $request['salePrice'] ) {
-			return self::invalid( __( 'Nothing to change.', 'store-admin' ) );
+			return self::invalid( __( 'Nothing to change.', 'counterdesk-for-woocommerce' ) );
 		}
 		$error = self::apply_prices( $product, $request['regularPrice'], $request['salePrice'] );
 		if ( $error ) {
@@ -100,7 +100,7 @@ final class Products_Controller extends Controller {
 		}
 		if ( null !== $status && $status !== $product->get_status() ) {
 			if ( $product->is_type( 'variation' ) ) {
-				return self::invalid( __( 'Change the status on the parent product.', 'store-admin' ) );
+				return self::invalid( __( 'Change the status on the parent product.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( 'draft' !== $status && ! current_user_can( 'publish_products' ) ) {
 				return self::forbidden();
@@ -123,19 +123,19 @@ final class Products_Controller extends Controller {
 			return null;
 		}
 		if ( ! Serializer::price_editable( $product ) ) {
-			return self::invalid( __( 'The price of this product type is edited in the classic view.', 'store-admin' ) );
+			return self::invalid( __( 'The price of this product type is edited in the classic view.', 'counterdesk-for-woocommerce' ) );
 		}
 		$regular_new = null === $regular ? (string) $product->get_regular_price( 'edit' ) : trim( $regular );
 		$sale_new    = null === $sale ? (string) $product->get_sale_price( 'edit' ) : trim( $sale );
 		$decimal     = '/^\d{1,12}(\.\d{1,6})?$/D';
 		if ( null !== $regular && ! preg_match( $decimal, $regular_new ) ) {
-			return self::invalid( __( 'The regular price must be a number, zero or more.', 'store-admin' ) );
+			return self::invalid( __( 'The regular price must be a number, zero or more.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( null !== $sale && '' !== $sale_new && ! preg_match( $decimal, $sale_new ) ) {
-			return self::invalid( __( 'The sale price must be a number, zero or more.', 'store-admin' ) );
+			return self::invalid( __( 'The sale price must be a number, zero or more.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( '' !== $sale_new && ( '' === $regular_new || (float) $sale_new >= (float) $regular_new ) ) {
-			return self::invalid( __( 'The sale price must be lower than the regular price.', 'store-admin' ) );
+			return self::invalid( __( 'The sale price must be lower than the regular price.', 'counterdesk-for-woocommerce' ) );
 		}
 
 		if ( null !== $regular ) {

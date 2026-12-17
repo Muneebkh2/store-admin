@@ -10,4 +10,6 @@ Known limits:
 - Shipments need `manage_woocommerce`, as WooCommerce's own routes do.
 
 Not built: rich-text description editor, coupons on orders, custom panels for other plugins, index tables, background jobs.
+Checked with Plugin Check 2.2.0 (WordPress.org): 0 errors; the warnings left are table names in SQL and hooks and globals that belong to WooCommerce.
+
 Not tested: real payment provider, real emails, real third-party plugins, logging back in after a session ends, actual printing, drag and drop, legacy order storage, 100k-order speed, version matrix, full accessibility review. No unit or end-to-end tests; REST checks are in tools/checks.

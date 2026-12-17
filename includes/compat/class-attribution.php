@@ -4,10 +4,10 @@
  *
  * Only reads where code is defined. It never calls anything.
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Compat;
+namespace Counterdesk\Compat;
 
 use Throwable;
 
@@ -31,7 +31,7 @@ final class Attribution {
 		$sources[ self::real( ABSPATH . 'wp-includes' ) . '/' ] = self::IGNORED;
 		$sources[ self::real( ABSPATH . 'wp-admin' ) . '/' ]    = self::IGNORED;
 		$sources[ self::real( WC_ABSPATH ) . '/' ]              = self::IGNORED;
-		$sources[ self::real( STORE_ADMIN_DIR ) . '/' ]         = self::IGNORED;
+		$sources[ self::real( COUNTERDESK_DIR ) . '/' ]         = self::IGNORED;
 		foreach ( array_unique( array( get_stylesheet(), get_template() ) ) as $theme ) {
 			$sources[ self::real( wp_get_theme( $theme )->get_stylesheet_directory() ) . '/' ] = 'theme/' . $theme;
 		}
@@ -60,7 +60,7 @@ final class Attribution {
 		return untrailingslashit( wp_normalize_path( realpath( $path ) ?: $path ) );
 	}
 
-	/** @return string|null Source id, or null when it is core, WooCommerce, Store Admin or cannot be told. */
+	/** @return string|null Source id, or null when it is core, WooCommerce, Counterdesk or cannot be told. */
 	public function of_callback( mixed $callback ): ?string {
 		try {
 			if ( is_string( $callback ) && str_contains( $callback, '::' ) ) {
@@ -113,7 +113,7 @@ final class Attribution {
 	public static function describe( string $source ): array {
 		if ( 'other' === $source ) {
 			return array(
-				'name'    => __( 'Custom code', 'store-admin' ),
+				'name'    => __( 'Custom code', 'counterdesk-for-woocommerce' ),
 				'version' => '',
 			);
 		}
@@ -121,7 +121,7 @@ final class Attribution {
 			$theme = wp_get_theme( substr( $source, 6 ) );
 			return array(
 				/* translators: %s: theme name */
-				'name'    => sprintf( __( 'Theme: %s', 'store-admin' ), wp_strip_all_tags( $theme->get( 'Name' ) ?: substr( $source, 6 ) ) ),
+				'name'    => sprintf( __( 'Theme: %s', 'counterdesk-for-woocommerce' ), wp_strip_all_tags( $theme->get( 'Name' ) ?: substr( $source, 6 ) ) ),
 				'version' => (string) $theme->get( 'Version' ),
 			);
 		}
@@ -131,7 +131,7 @@ final class Attribution {
 		$name  = $data['name'] ?: ( str_contains( $slug, '/' ) ? dirname( $slug ) : basename( $slug, '.php' ) );
 		return array(
 			/* translators: %s: plugin name */
-			'name'    => $is_mu ? sprintf( __( 'Must-use plugin: %s', 'store-admin' ), $name ) : $name,
+			'name'    => $is_mu ? sprintf( __( 'Must-use plugin: %s', 'counterdesk-for-woocommerce' ), $name ) : $name,
 			'version' => $data['version'],
 		);
 	}
@@ -153,7 +153,7 @@ final class Attribution {
 
 	/** Changes when a plugin is added, removed or updated, when the theme changes, or with order storage. */
 	public static function fingerprint(): string {
-		$parts = array( STORE_ADMIN_VERSION, WC_VERSION, get_stylesheet(), wp_get_theme()->get( 'Version' ), get_option( 'woocommerce_custom_orders_table_enabled' ) );
+		$parts = array( COUNTERDESK_VERSION, WC_VERSION, get_stylesheet(), wp_get_theme()->get( 'Version' ), get_option( 'woocommerce_custom_orders_table_enabled' ) );
 		foreach ( self::active_plugins() as $file ) {
 			$parts[] = $file . '@' . self::headers( self::plugin_path( $file ) )['version'];
 		}

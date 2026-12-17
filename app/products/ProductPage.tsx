@@ -15,19 +15,19 @@ function ReadOnlyProduct( { product }: { product: ProductDetail } ) {
 	const { row } = product;
 	const classic = (
 		<a className="sa-button sa-button--primary sa-button--md" href={ product.classicUrl }>
-			{ __( 'Open classic view', 'store-admin' ) }
+			{ __( 'Open classic view', 'counterdesk-for-woocommerce' ) }
 		</a>
 	);
 	return (
-		<Page title={ row.name || __( '(no name)', 'store-admin' ) } back={ <Link to="/products">{ __( 'All products', 'store-admin' ) }</Link> } actions={ classic }>
+		<Page title={ row.name || __( '(no name)', 'counterdesk-for-woocommerce' ) } back={ <Link to="/products">{ __( 'All products', 'counterdesk-for-woocommerce' ) }</Link> } actions={ classic }>
 			<ProductExtensions productId={ product.id } />
-			<Banner>{ __( 'This kind of product has settings that Store Admin cannot edit yet. Use the classic view to change it, so nothing gets lost.', 'store-admin' ) }</Banner>
+			<Banner>{ __( 'This kind of product has settings that Counterdesk cannot edit yet. Use the classic view to change it, so nothing gets lost.', 'counterdesk-for-woocommerce' ) }</Banner>
 			<Card>
 				<div className="sa-product-sizes">
-					<Stat label={ __( 'Status', 'store-admin' ) } value={ <Badge>{ statusLabel( row.status ) }</Badge> } />
-					<Stat label={ __( 'Type', 'store-admin' ) } value={ row.type } />
-					<Stat label={ __( 'Price', 'store-admin' ) } value={ <PriceText row={ row } /> } />
-					<Stat label={ __( 'Stock', 'store-admin' ) } value={ <StockBadge product={ row } /> } hint={ row.sku } />
+					<Stat label={ __( 'Status', 'counterdesk-for-woocommerce' ) } value={ <Badge>{ statusLabel( row.status ) }</Badge> } />
+					<Stat label={ __( 'Type', 'counterdesk-for-woocommerce' ) } value={ row.type } />
+					<Stat label={ __( 'Price', 'counterdesk-for-woocommerce' ) } value={ <PriceText row={ row } /> } />
+					<Stat label={ __( 'Stock', 'counterdesk-for-woocommerce' ) } value={ <StockBadge product={ row } /> } hint={ row.sku } />
 				</div>
 			</Card>
 		</Page>
@@ -54,14 +54,14 @@ export function EditProductPage() {
 	}
 	const missing = id === 0 || ( query.error instanceof ApiError && query.error.status === 404 );
 	return (
-		<Page title={ __( 'Product', 'store-admin' ) } back={ <Link to="/products">{ __( 'All products', 'store-admin' ) }</Link> }>
-			{ missing && <EmptyState title={ __( 'Product not found', 'store-admin' ) } body={ __( 'It may have been deleted or moved to trash.', 'store-admin' ) } /> }
+		<Page title={ __( 'Product', 'counterdesk-for-woocommerce' ) } back={ <Link to="/products">{ __( 'All products', 'counterdesk-for-woocommerce' ) }</Link> }>
+			{ missing && <EmptyState title={ __( 'Product not found', 'counterdesk-for-woocommerce' ) } body={ __( 'It may have been deleted or moved to trash.', 'counterdesk-for-woocommerce' ) } /> }
 			{ ! missing && query.error && (
 				<Banner
 					tone="danger"
 					actions={
 						<Button size="sm" loading={ query.isFetching } onClick={ () => void query.refetch() }>
-							{ __( 'Retry', 'store-admin' ) }
+							{ __( 'Retry', 'counterdesk-for-woocommerce' ) }
 						</Button>
 					}
 				>

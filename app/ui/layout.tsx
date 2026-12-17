@@ -86,7 +86,7 @@ export function EmptyState( { title, body, action }: { title: ReactNode; body?: 
 export function Skeleton( { lines = 3 }: { lines?: number } ) {
 	return (
 		<div className="sa-skeleton" role="status">
-			<span className="sa-sr-only">{ __( 'Loading', 'store-admin' ) }</span>
+			<span className="sa-sr-only">{ __( 'Loading', 'counterdesk-for-woocommerce' ) }</span>
 			{ Array.from( { length: lines }, ( _, index ) => (
 				<span key={ index } className="sa-skeleton__line" aria-hidden="true" />
 			) ) }

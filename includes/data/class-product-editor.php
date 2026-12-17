@@ -3,10 +3,10 @@
  * The product editor's fields: reading them from a product and validating changes onto one.
  * Problems are thrown as WC_Data_Exception with a message for staff; code 403 means "not allowed".
  *
- * @package StoreAdmin
+ * @package Counterdesk
  */
 
-namespace StoreAdmin\Data;
+namespace Counterdesk\Data;
 
 use WC_Data_Exception;
 use WC_Product;
@@ -130,7 +130,7 @@ final class Product_Editor {
 				'fields'      => 'ids',
 			)
 		) ) {
-			self::fail( __( 'Delete the variations before changing this to a simple product.', 'store-admin' ) );
+			self::fail( __( 'Delete the variations before changing this to a simple product.', 'counterdesk-for-woocommerce' ) );
 		}
 		return wc_get_product_object( $type, $product->get_id() );
 	}
@@ -195,7 +195,7 @@ final class Product_Editor {
 		if ( isset( $changes['categoryIds'] ) ) {
 			foreach ( $changes['categoryIds'] as $id ) {
 				if ( ! term_exists( (int) $id, 'product_cat' ) ) {
-					self::fail( __( 'One of the categories no longer exists.', 'store-admin' ) );
+					self::fail( __( 'One of the categories no longer exists.', 'counterdesk-for-woocommerce' ) );
 				}
 			}
 			$product->set_category_ids( $changes['categoryIds'] );
@@ -226,13 +226,13 @@ final class Product_Editor {
 		$regular = $changes['regularPrice'] ?? (string) $product->get_regular_price( 'edit' );
 		$sale    = $changes['salePrice'] ?? (string) $product->get_sale_price( 'edit' );
 		if ( isset( $changes['regularPrice'] ) ) {
-			$regular = self::decimal( $regular, __( 'The regular price must be a number, zero or more.', 'store-admin' ) );
+			$regular = self::decimal( $regular, __( 'The regular price must be a number, zero or more.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( isset( $changes['salePrice'] ) ) {
-			$sale = self::decimal( $sale, __( 'The sale price must be a number, zero or more.', 'store-admin' ) );
+			$sale = self::decimal( $sale, __( 'The sale price must be a number, zero or more.', 'counterdesk-for-woocommerce' ) );
 		}
 		if ( '' !== $sale && ( '' === $regular || (float) $sale >= (float) $regular ) ) {
-			self::fail( __( 'The sale price must be lower than the regular price.', 'store-admin' ) );
+			self::fail( __( 'The sale price must be lower than the regular price.', 'counterdesk-for-woocommerce' ) );
 		}
 		$product->set_regular_price( $regular );
 		$product->set_sale_price( $sale );
@@ -240,12 +240,12 @@ final class Product_Editor {
 		$dates = array_intersect_key( $changes, array_flip( array( 'saleFrom', 'saleTo' ) ) );
 		foreach ( $dates as $day ) {
 			if ( '' !== $day && ( ! preg_match( '/^(\d{4})-(\d\d)-(\d\d)$/D', $day, $m ) || ! checkdate( (int) $m[2], (int) $m[3], (int) $m[1] ) ) ) {
-				self::fail( __( 'Enter sale dates as year-month-day.', 'store-admin' ) );
+				self::fail( __( 'Enter sale dates as year-month-day.', 'counterdesk-for-woocommerce' ) );
 			}
 		}
 		if ( '' === $sale ) {
 			if ( array_filter( $dates ) ) {
-				self::fail( __( 'Enter a sale price to schedule a sale.', 'store-admin' ) );
+				self::fail( __( 'Enter a sale price to schedule a sale.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( $dates || isset( $changes['salePrice'] ) ) {
 				$product->set_date_on_sale_from( null );
@@ -264,7 +264,7 @@ final class Product_Editor {
 		$first = $dates['saleFrom'] ?? ( $from ? $from->date( 'Y-m-d' ) : '' );
 		$last  = $dates['saleTo'] ?? ( $to ? $to->date( 'Y-m-d' ) : '' );
 		if ( '' !== $first && '' !== $last && $first > $last ) {
-			self::fail( __( 'The sale must end on or after the day it starts.', 'store-admin' ) );
+			self::fail( __( 'The sale must end on or after the day it starts.', 'counterdesk-for-woocommerce' ) );
 		}
 		// WooCommerce reads dates without an offset in the store's timezone.
 		if ( isset( $dates['saleFrom'] ) ) {
@@ -291,19 +291,19 @@ final class Product_Editor {
 	public static function check_images( array $ids, array $existing ): void {
 		foreach ( $ids as $id ) {
 			if ( ! wp_attachment_is_image( $id ) || ( ! in_array( $id, $existing, true ) && ! current_user_can( 'read_post', $id ) ) ) {
-				self::fail( __( 'One of the images cannot be used. Choose another image.', 'store-admin' ) );
+				self::fail( __( 'One of the images cannot be used. Choose another image.', 'counterdesk-for-woocommerce' ) );
 			}
 		}
 	}
 
 	/** @throws WC_Data_Exception Always. */
 	public static function fail( string $message ): never {
-		throw new WC_Data_Exception( 'store_admin_invalid', $message, 400 ); // phpcs:ignore WordPress.Security.EscapeOutput
+		throw new WC_Data_Exception( 'counterdesk_invalid', $message, 400 ); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 
 	/** @throws WC_Data_Exception Always. */
 	private static function deny(): never {
-		throw new WC_Data_Exception( 'store_admin_forbidden', '', 403 );
+		throw new WC_Data_Exception( 'counterdesk_forbidden', '', 403 );
 	}
 
 	/** @return int[] Main image first. */
@@ -336,7 +336,7 @@ final class Product_Editor {
 		if ( isset( $changes['name'] ) ) {
 			$name = sanitize_text_field( $changes['name'] );
 			if ( '' === $name ) {
-				self::fail( __( 'Enter a product name.', 'store-admin' ) );
+				self::fail( __( 'Enter a product name.', 'counterdesk-for-woocommerce' ) );
 			}
 			$product->set_name( $name );
 		}
@@ -376,7 +376,7 @@ final class Product_Editor {
 		}
 		if ( isset( $changes['taxClass'] ) ) {
 			if ( '' !== $changes['taxClass'] && ! in_array( $changes['taxClass'], \WC_Tax::get_tax_class_slugs(), true ) ) {
-				self::fail( __( 'That tax class does not exist.', 'store-admin' ) );
+				self::fail( __( 'That tax class does not exist.', 'counterdesk-for-woocommerce' ) );
 			}
 			$product->set_tax_class( $changes['taxClass'] );
 		}
@@ -384,10 +384,10 @@ final class Product_Editor {
 			$product->set_virtual( $changes['virtual'] );
 		}
 		foreach ( array(
-			'weight' => __( 'The weight must be a number, zero or more.', 'store-admin' ),
-			'length' => __( 'The length must be a number, zero or more.', 'store-admin' ),
-			'width'  => __( 'The width must be a number, zero or more.', 'store-admin' ),
-			'height' => __( 'The height must be a number, zero or more.', 'store-admin' ),
+			'weight' => __( 'The weight must be a number, zero or more.', 'counterdesk-for-woocommerce' ),
+			'length' => __( 'The length must be a number, zero or more.', 'counterdesk-for-woocommerce' ),
+			'width'  => __( 'The width must be a number, zero or more.', 'counterdesk-for-woocommerce' ),
+			'height' => __( 'The height must be a number, zero or more.', 'counterdesk-for-woocommerce' ),
 		) as $key => $message ) {
 			if ( isset( $changes[ $key ] ) ) {
 				$product->{"set_$key"}( self::decimal( trim( $changes[ $key ] ), $message ) );
@@ -396,7 +396,7 @@ final class Product_Editor {
 		if ( isset( $changes['shippingClass'] ) ) {
 			$term = '' === $changes['shippingClass'] ? null : get_term_by( 'slug', $changes['shippingClass'], 'product_shipping_class' );
 			if ( false === $term ) {
-				self::fail( __( 'That shipping class does not exist.', 'store-admin' ) );
+				self::fail( __( 'That shipping class does not exist.', 'counterdesk-for-woocommerce' ) );
 			}
 			$product->set_shipping_class_id( $term ? $term->term_id : 0 );
 		}
@@ -431,13 +431,13 @@ final class Product_Editor {
 			$name   = $global ? $row['taxonomy'] : sanitize_text_field( $row['name'] );
 			$key    = sanitize_title( $name );
 			if ( $global && ( ! taxonomy_exists( $name ) || ! in_array( $name, wc_get_attribute_taxonomy_names(), true ) ) ) {
-				self::fail( __( 'One of the attributes no longer exists.', 'store-admin' ) );
+				self::fail( __( 'One of the attributes no longer exists.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( '' === $key ) {
-				self::fail( __( 'Enter a name for every attribute.', 'store-admin' ) );
+				self::fail( __( 'Enter a name for every attribute.', 'counterdesk-for-woocommerce' ) );
 			}
 			if ( isset( $out[ $key ] ) ) {
-				self::fail( __( 'Each attribute can be used only once.', 'store-admin' ) );
+				self::fail( __( 'Each attribute can be used only once.', 'counterdesk-for-woocommerce' ) );
 			}
 			$old     = ( $existing[ $key ] ?? null ) instanceof WC_Product_Attribute ? $existing[ $key ] : null;
 			$kept    = $old && ! $global ? $old->get_options() : array();
@@ -447,14 +447,14 @@ final class Product_Editor {
 				$option = in_array( $option, $kept, true ) ? $option : sanitize_text_field( $option );
 				if ( ! $global && str_contains( $option, WC_DELIMITER ) ) {
 					/* translators: %s: a separator character. */
-					self::fail( sprintf( __( 'Attribute options cannot contain "%s".', 'store-admin' ), WC_DELIMITER ) );
+					self::fail( sprintf( __( 'Attribute options cannot contain "%s".', 'counterdesk-for-woocommerce' ), WC_DELIMITER ) );
 				}
 				if ( '' !== $option ) {
 					$options[] = $option;
 				}
 			}
 			if ( ! $options ) {
-				self::fail( __( 'Add at least one option to every attribute.', 'store-admin' ) );
+				self::fail( __( 'Add at least one option to every attribute.', 'counterdesk-for-woocommerce' ) );
 			}
 			// A copy keeps data other plugins attached to it.
 			$attribute = $old ? clone $old : new WC_Product_Attribute();
@@ -502,7 +502,7 @@ final class Product_Editor {
 			$id = $own[ $name ] ?? ( get_term_by( 'name', $name, $taxonomy )->term_id ?? 0 );
 			if ( ! $id && ! $create ) {
 				/* translators: %s: option name. */
-				self::fail( sprintf( __( '"%s" does not exist yet, and you are not allowed to add it.', 'store-admin' ), $name ) );
+				self::fail( sprintf( __( '"%s" does not exist yet, and you are not allowed to add it.', 'counterdesk-for-woocommerce' ), $name ) );
 			}
 			if ( ! $id && ! $check_only ) {
 				$term = wp_insert_term( wp_slash( $name ), $taxonomy );

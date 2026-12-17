@@ -32,7 +32,7 @@ async function loadOrders( ids: number[], signal: AbortSignal ): Promise< Loaded
 				if ( isStandardOrder( order ) ) {
 					found.set( id, order );
 				} else {
-					failed.push( { id, message: __( 'This order type is managed in the classic view.', 'store-admin' ) } );
+					failed.push( { id, message: __( 'This order type is managed in the classic view.', 'counterdesk-for-woocommerce' ) } );
 				}
 			} catch ( error ) {
 				if ( signal.aborted ) {
@@ -72,7 +72,7 @@ export function PrintOrders() {
 		refetchOnWindowFocus: false,
 	} );
 	const data = query.data;
-	const title = doc === 'invoice' ? __( 'Invoice', 'store-admin' ) : __( 'Packing slip', 'store-admin' );
+	const title = doc === 'invoice' ? __( 'Invoice', 'counterdesk-for-woocommerce' ) : __( 'Packing slip', 'counterdesk-for-woocommerce' );
 	const fileName = data?.orders.length === 1 ? `${ title } ${ data.orders[ 0 ].number }` : title;
 
 	// The browser suggests the page title as the name of a saved PDF.
@@ -93,10 +93,10 @@ export function PrintOrders() {
 				<h1 className="sa-page__title">{ title }</h1>
 				<div className="sa-page__actions">
 					<Link className="sa-orders-link" to={ single ? `/orders/${ single }` : `/orders${ back?.search ?? '' }` }>
-						{ single ? __( 'Back to the order', 'store-admin' ) : __( 'All orders', 'store-admin' ) }
+						{ single ? __( 'Back to the order', 'counterdesk-for-woocommerce' ) : __( 'All orders', 'counterdesk-for-woocommerce' ) }
 					</Link>
 					<Button variant="primary" disabled={ ! ready } onClick={ () => window.print() }>
-						{ __( 'Print', 'store-admin' ) }
+						{ __( 'Print', 'counterdesk-for-woocommerce' ) }
 					</Button>
 				</div>
 			</header>
@@ -104,7 +104,7 @@ export function PrintOrders() {
 				{ wanted.length > MAX_PRINT && (
 					<Banner tone="warning">
 						{ /* translators: %d: number of orders. */ }
-						{ sprintf( __( 'Only the first %d orders are shown.', 'store-admin' ), MAX_PRINT ) }
+						{ sprintf( __( 'Only the first %d orders are shown.', 'counterdesk-for-woocommerce' ), MAX_PRINT ) }
 					</Banner>
 				) }
 				{ data && data.failed.length > 0 && (
@@ -112,7 +112,7 @@ export function PrintOrders() {
 						tone="danger"
 						actions={
 							<Button size="sm" loading={ query.isFetching } onClick={ () => void query.refetch() }>
-								{ __( 'Try again', 'store-admin' ) }
+								{ __( 'Try again', 'counterdesk-for-woocommerce' ) }
 							</Button>
 						}
 					>
@@ -122,7 +122,7 @@ export function PrintOrders() {
 								'%d order could not be loaded and is missing below.',
 								'%d orders could not be loaded and are missing below.',
 								data.failed.length,
-								'store-admin'
+								'counterdesk-for-woocommerce'
 							),
 							data.failed.length
 						) }
@@ -139,12 +139,12 @@ export function PrintOrders() {
 					<Banner tone="warning">
 						{ sprintf(
 							/* translators: %s: list of order numbers. */
-							__( 'Refunded quantities are left off. Refunds made as a plain amount do not change the slip, so check these orders: %s', 'store-admin' ),
+							__( 'Refunded quantities are left off. Refunds made as a plain amount do not change the slip, so check these orders: %s', 'counterdesk-for-woocommerce' ),
 							refunded.map( ( order ) => `#${ order.number }` ).join( ', ' )
 						) }
 					</Banner>
 				) }
-				{ ids.length === 0 && <EmptyState title={ __( 'No orders to print', 'store-admin' ) } /> }
+				{ ids.length === 0 && <EmptyState title={ __( 'No orders to print', 'counterdesk-for-woocommerce' ) } /> }
 				{ ids.length > 0 && ! data && (
 					<Card>
 						<Skeleton lines={ 10 } />
@@ -200,24 +200,24 @@ function Sheet( { order, doc, title, countries }: SheetProps ) {
 						<dd>#{ order.number }</dd>
 					</div>
 					<div>
-						<dt>{ __( 'Order date', 'store-admin' ) }</dt>
+						<dt>{ __( 'Order date', 'counterdesk-for-woocommerce' ) }</dt>
 						<dd>{ dateShort( order.dateCreated ) }</dd>
 					</div>
 					{ invoice && order.paymentMethodTitle && (
 						<div>
-							<dt>{ __( 'Payment', 'store-admin' ) }</dt>
+							<dt>{ __( 'Payment', 'counterdesk-for-woocommerce' ) }</dt>
 							<dd>{ order.paymentMethodTitle }</dd>
 						</div>
 					) }
 					{ invoice && (
 						<div>
-							<dt>{ __( 'Paid', 'store-admin' ) }</dt>
-							<dd>{ order.datePaid ? dateShort( order.datePaid ) : __( 'Not paid', 'store-admin' ) }</dd>
+							<dt>{ __( 'Paid', 'counterdesk-for-woocommerce' ) }</dt>
+							<dd>{ order.datePaid ? dateShort( order.datePaid ) : __( 'Not paid', 'counterdesk-for-woocommerce' ) }</dd>
 						</div>
 					) }
 					{ ! invoice && order.shippingMethod && (
 						<div>
-							<dt>{ __( 'Shipping', 'store-admin' ) }</dt>
+							<dt>{ __( 'Shipping', 'counterdesk-for-woocommerce' ) }</dt>
 							<dd>{ order.shippingMethod }</dd>
 						</div>
 					) }
@@ -225,26 +225,26 @@ function Sheet( { order, doc, title, countries }: SheetProps ) {
 			</header>
 			<div className="sa-print-addresses">
 				{ ( invoice || ! hasShipping ) && (
-					<AddressPart title={ __( 'Bill to', 'store-admin' ) } address={ order.billing } countries={ countries } />
+					<AddressPart title={ __( 'Bill to', 'counterdesk-for-woocommerce' ) } address={ order.billing } countries={ countries } />
 				) }
 				{ hasShipping && (
-					<AddressPart title={ __( 'Ship to', 'store-admin' ) } address={ order.shipping } countries={ countries } />
+					<AddressPart title={ __( 'Ship to', 'counterdesk-for-woocommerce' ) } address={ order.shipping } countries={ countries } />
 				) }
 			</div>
 			<table>
 				<thead>
 					<tr>
-						<th scope="col">{ __( 'Item', 'store-admin' ) }</th>
+						<th scope="col">{ __( 'Item', 'counterdesk-for-woocommerce' ) }</th>
 						<th scope="col" className="is-end">
-							{ __( 'Quantity', 'store-admin' ) }
+							{ __( 'Quantity', 'counterdesk-for-woocommerce' ) }
 						</th>
 						{ invoice && (
 							<>
 								<th scope="col" className="is-end">
-									{ __( 'Unit price', 'store-admin' ) }
+									{ __( 'Unit price', 'counterdesk-for-woocommerce' ) }
 								</th>
 								<th scope="col" className="is-end">
-									{ __( 'Amount', 'store-admin' ) }
+									{ __( 'Amount', 'counterdesk-for-woocommerce' ) }
 								</th>
 							</>
 						) }
@@ -274,11 +274,11 @@ function Sheet( { order, doc, title, countries }: SheetProps ) {
 				</div>
 			) }
 			{ invoice && boot().taxesEnabled && (
-				<p>{ __( 'Item, shipping and fee amounts are shown before tax.', 'store-admin' ) }</p>
+				<p>{ __( 'Item, shipping and fee amounts are shown before tax.', 'counterdesk-for-woocommerce' ) }</p>
 			) }
 			{ ! invoice && order.customerMessage && (
 				<div>
-					<h3>{ __( 'Message from the customer', 'store-admin' ) }</h3>
+					<h3>{ __( 'Message from the customer', 'counterdesk-for-woocommerce' ) }</h3>
 					<p className="sa-orders-text">{ order.customerMessage }</p>
 				</div>
 			) }
